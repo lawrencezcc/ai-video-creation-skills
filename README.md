@@ -1,100 +1,94 @@
-# cinema-ai-video-prompt-director
+# ai-video-creation-skills
 
-跨 Agent 通用电影级 AI 视频提示词生成、参考资产依赖评估与外科级诊断优化 Skill，基于对 95 分钟开源 AI 长片《Hell Grind》公开画布、工作区及官方指令集的实证调研构建。
-
----
-
-## 核心能力
-
-- **三模式智能路由**：
-  - **Mode A（引导直出模式）**：面向快速上手与创意初稿，单句创意或粗纲即可交付完整分镜包。
-  - **Mode B（剧本拆镜与资产库模式）**：构建统一 `@tag` 资产圣经、人物表演档案、音色锁与纯空间 `GEO` 地图，保证多镜头长叙事连贯性。
-  - **Mode C（提示词诊断与外科修复）**：依据 `F-*` 故障代码体系定位跨镜漂移、空间穿帮、呆滞表演或审核误杀，执行单变量精确修复。
-- **前置参考依赖评估（必选输出）**：在生成视频提示词前，系统评估 8 类参考资产（无头正面三面板角色表、状态变体、3/4 视角场景板、道具多态表、群演阵容池、首尾关键帧、运镜参考、色调板）的 `P0 / P1 / P2` 优先级与 `inherit / exclude` 契约，并同步输出可直接生图或局部修图的参考资产提示词。
-- **五维电影级质量工程**：空间地理锁定、Meisner 行为表演与 Eye Life、FOV 视场角光学决策树、阴影侧单主光与物理因果链、音画严格隔离。
-- **跨模型适配**：覆盖 Seedance 2.0/2.5、Kling 3.0/Omni、Veo 3、Sora 2、Runway Gen-4、Wan 2.2/2.5 与 Vidu。
-- **零依赖自动预检脚本**：内置 Python 3 静态检查工具，拦截数字年龄、上下文泄漏、运镜冲突、模糊距离、情绪形容词与未封闭音频边界。
+面向跨 Agent 生态的**专业 AI 影视视频创作 Skill 集合库**，沉淀基于工业级制作档案与模型官方架构验证的视频提示词工程、参考资产依赖管理、分镜调度与故障诊断标准。
 
 ---
 
-## 目录结构
+## 包含 Skill 一览
+
+| Skill 名称 | 定位与适用场景 | 核心能力 | 调研依据 |
+|---|---|---|---|
+| **[`cinema-ai-video-prompt-director`](./.agents/skills/cinema-ai-video-prompt-director/SKILL.md)** | **跨模型电影级导演 & 参考依赖引擎**<br>适配 Seedance 2.0/2.5、Kling 3.0/Omni、Veo 3、Sora 2、Runway Gen-4、Wan 2.2/2.5、Vidu | • 先评估 8 类参考依赖并输出可生图/局部修图提示词<br>• 三模式（引导直出 / 剧本建库 / 提示词医生）<br>• GEO 空间地图、Meisner 表演、Eye Life、FOV 光学树<br>• 20 点门禁与零依赖 Python 预检器 | [《Hell Grind》长片画布与工程档案调研](./research/hell-grind-canvas-research-report.md) |
+| **[`magi2-prompt-optimizer`](./.agents/skills/magi2-prompt-optimizer/SKILL.md)** | **Sand.ai MAGI-2（480B）专属架构师**<br>专精 MAGI-2 T2V / I2V / 首尾帧 / 20 素材全能参考 / 4–30s 精密分镜 | • 锁定 `1080p @ 25fps`、6 组像素规格与对齐税规避<br>• T1 官方 PE 双层规范 + T2 长分镜时间码 + T3 反推范式<br>• 4 层声场控制、Omni-Ref 边界锁与 `LABEL LOCK`<br>• 10 点自检与 MAGI-2 专属 Python 预检器 | [MAGI-2 提示词工程调研](./research/magi2-prompt-engineering-research.md) |
+
+---
+
+## 仓库目录结构
 
 ```text
-cinema-ai-video-prompt-director/
+ai-video-creation-skills/
 ├── LICENSE
 ├── README.md
 ├── research/
-│   └── hell-grind-canvas-research-report.md        # 《Hell Grind》画布与工程档案实证调研报告
+│   ├── hell-grind-canvas-research-report.md            # 《Hell Grind》公开画布与工程档案调研
+│   └── magi2-prompt-engineering-research.md            # Sand.ai MAGI-2 模型架构与 T1/T2/T3 调研
 └── .agents/
     └── skills/
-        └── cinema-ai-video-prompt-director/
-            ├── SKILL.md                              # 核心 Skill 入口（跨 Agent 通用）
+        ├── cinema-ai-video-prompt-director/            # 跨模型通用导演 & 参考依赖 Skill
+        │   ├── SKILL.md
+        │   ├── references/
+        │   ├── templates/
+        │   └── scripts/lint_video_prompt.py
+        └── magi2-prompt-optimizer/                     # Sand.ai MAGI-2 专属优化 Skill
+            ├── SKILL.md
             ├── references/
-            │   ├── 01-reference-dependency-matrix.md # 8 类参考依赖矩阵 + 6 套生图/修图模板
-            │   ├── 02-video-prompt-architecture.md   # 14 块导演骨架 + GEO 地图 + 跨模型适配
-            │   ├── 03-acting-emotion-direction.md    # 情绪物理翻译、Eye Life、表演档案与音色锁
-            │   ├── 04-optics-lighting-physics-audio.md # FOV 光学决策树、光影物理与对白规范
-            │   └── 05-qa-audit-and-iteration-playbook.md # 20 点门禁、审核词典、F-* 诊断与止损法
             ├── templates/
-            │   ├── shot-package-template.md          # 单镜标准交付模板
-            │   ├── asset-bible-and-canvas-template.md # 便携式剧本资产圣经模板
-            │   └── worked-examples.md                # Mode A/B/C 三套原创实战示例
-            └── scripts/
-                └── lint_video_prompt.py              # 零依赖 Python 3 预检脚本
+            └── scripts/lint_magi2_prompt.py
 ```
 
 ---
 
 ## 安装与跨 Agent 接入
 
-本 Skill 采用标准 `SKILL.md` 与渐进式披露（Progressive Disclosure）结构，不依赖任何专有平台或外部库。
+所有 Skill 均遵循标准 `SKILL.md` 与渐进式披露（Progressive Disclosure）结构，零外部依赖，可整库安装或按需复制单个 Skill 目录。
 
 ```bash
-git clone https://github.com/lawrencezcc/cinema-ai-video-prompt-director.git
-cd cinema-ai-video-prompt-director
+git clone https://github.com/lawrencezcc/ai-video-creation-skills.git
+cd ai-video-creation-skills
 ```
 
-### Antigravity
-- **项目级**：保留或复制 `.agents/skills/cinema-ai-video-prompt-director/` 至目标项目根目录。
-- **全局级**：
+### 整库安装（全部 Skill）
+- **Antigravity（全局）**：
   ```bash
   mkdir -p ~/.gemini/config/skills
-  cp -R .agents/skills/cinema-ai-video-prompt-director ~/.gemini/config/skills/
+  cp -R .agents/skills/* ~/.gemini/config/skills/
   ```
-
-### Claude Code / Claude Desktop
-- **项目级**：复制到目标项目的 `.claude/skills/cinema-ai-video-prompt-director/`。
-- **全局级**：
+- **Claude Code / Claude Desktop（全局）**：
   ```bash
   mkdir -p ~/.claude/skills
-  cp -R .agents/skills/cinema-ai-video-prompt-director ~/.claude/skills/
+  cp -R .agents/skills/* ~/.claude/skills/
+  ```
+- **OpenAI Codex（全局）**：
+  ```bash
+  mkdir -p ~/.codex/skills
+  cp -R .agents/skills/* ~/.codex/skills/
   ```
 
-### OpenAI Codex / Cursor / Windsurf / Web LLM
-- **Codex**：复制至 `~/.codex/skills/cinema-ai-video-prompt-director/`。
-- **Cursor / Windsurf**：在 `.cursor/rules/` 或 `.windsurf/rules/` 中引入 `SKILL.md` 与 `references/`。
-- **ChatGPT / Claude Projects**：将 `SKILL.md` 写入 Custom Instructions，并上传 `references/` 与 `templates/` 目录下的文档作为项目知识库。
+### 按需集成（项目级 / 其他客户端）
+- **项目级部署**：将 `.agents/skills/<skill-name>/` 复制到目标项目的 `.agents/skills/`（Antigravity）或 `.claude/skills/`（Claude Code）。
+- **Cursor / Windsurf**：在 `.cursor/rules/` 或 `.windsurf/rules/` 中引入对应 Skill 的 `SKILL.md` 及 `references/` 目录。
+- **ChatGPT / Claude Projects**：将目标 `SKILL.md` 写入 Custom Instructions，并上传对应 `references/` 与 `templates/` 文件作为知识库。
 
 ---
 
-## 预检脚本用法
+## 本地预检 CLI（可选）
+
+每个 Skill 均自带零依赖 Python 3 预检脚本，可在调用生成接口前做静态规则校验（支持 `--json` 输出）：
 
 ```bash
+# 校验跨模型通用导演提示词
 python3 .agents/skills/cinema-ai-video-prompt-director/scripts/lint_video_prompt.py --file path/to/prompt.txt
+
+# 校验 MAGI-2 专属提示词
+python3 .agents/skills/magi2-prompt-optimizer/scripts/lint_magi2_prompt.py --file path/to/magi2_prompt.txt
 ```
 
-- 退出码 `0`：无阻塞性错误（`Errors: 0`）。
-- 退出码 `1`：存在 `ERROR` 级风险（如数字年龄、跨镜上下文泄漏、冲突运镜、未闭合音频边界或冗长否定词堆砌），输出附带定位与修复建议；支持 `--json` 输出结构化结果。
-
----
-
-## 调研依据
-
-方法论细节、证据分级及对《Hell Grind》内部 6 处规则冲突的交叉修正见：[research/hell-grind-canvas-research-report.md](./research/hell-grind-canvas-research-report.md)。
+- 退出码 `0`：无阻塞性 `ERROR`。
+- 退出码 `1`：存在 `ERROR` 级规则冲突或参数越界，输出附带证据片段与单变量修复建议。
 
 ---
 
 ## 开源协议与致谢
 
-- 本仓库原创 Skill 文档、模板、示例与脚本采用 [MIT License](./LICENSE) 开源。
-- 方法论部分受 Higgsfield Studio 开源项目 [*Hell Grind*](https://higgsfield.ai/@higgsfield.studio/projects/hell-grind)（适用 `OWL-P-NL-1.0`）公开制作实践启发，本仓库仅提炼通用影视提示词工程规范，不包含或再分发任何第三方角色肖像、原片素材或原始项目提示词。
+- 本仓库所有原创 Skill 文档、参考手册、模板、示例与脚本采用 [MIT License](./LICENSE) 开源。
+- `cinema-ai-video-prompt-director` 方法论部分受 Higgsfield Studio 开源项目 [*Hell Grind*](https://higgsfield.ai/@higgsfield.studio/projects/hell-grind)（适用 `OWL-P-NL-1.0`）公开制作实践启发；`magi2-prompt-optimizer` 参考了 [Sand.ai 官方发布与 `MAGI-2-preview` 开源仓库](https://github.com/SandAI-org/MAGI-2-preview) 及社区公开评测。本仓库不包含或再分发任何第三方角色肖像、原片素材或版权提示词。
