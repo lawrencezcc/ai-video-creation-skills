@@ -1,16 +1,16 @@
 # Worked Examples — All 3 Operating Modes (100% Original Non-IP Cases)
 
-> Note: Every character, location, and story below is 100% original. All prompts follow the 20-Point Quality Gate (zero numeric ages, FOV-degree optics, Eye Life, `inherit`/`exclude` reference contracts, isolated `AUDIO`, and zero context leakage).
+> All examples use original characters and scenes, validated against the 20-Point Quality Gate.
 
 ---
 
-## Example 1 — Mode A (Guided Quick Mode / 小白极简直出): Rainy Convenience Store Breakup Message
+## Example 1 — Mode A (Guided Quick Mode / 引导直出): Rainy Convenience Store Breakup Message
 
-**User Input (Beginner, Chinese)**:
+**User Input (Chinese)**:
 > “帮我生成一个电影感 AI 视频提示词：雨夜里一个女孩站在便利店门口等人，低头看手机收到分手短信，强忍眼泪不哭出来。要光影真实、人物自然、像大银幕电影，顺便告诉我需要准备什么参考图。”
 
 ### 1.1 创作方案摘要
-- **工作模式**：`Mode A (新手极简直出)` — 信息完整（夜雨环境+核心动作+情绪要求），无需反问直接交付全套方案。
+- **工作模式**：`Mode A (引导直出)` — 信息完整（夜雨环境+核心动作+情绪要求），直接交付完整方案。
 - **目标模式与模型**：`Multi-Ref R2V`（适配 **Seedance 2.0/2.5** 或 **Kling Omni**；若用 Runway/Veo I2V，可用下面 P0 场景与人物图先合成首帧）。
 - **镜头叙事功能**：在 10 秒一镜到底特写中，用“指尖骤停擦拭动作 + 眼睛先于表情反应 + 强压呼吸的微动作”让观众感受到“看清现实那一刻却强撑体面”的刺痛感，尾帧停在手机屏幕熄灭、人物独自留在雨夜霓虹边缘。
 
@@ -192,7 +192,7 @@ Exactly 2 people in the corridor, never duplicated. Exactly ONE red handwheel on
 ### 3.2 必须补充的参考依赖建议
 - **P0 `@char_hero_v1`** & **P0 `@char_rival_v1`**：各生成 1 张“无头正面+背面+3/4脸”中性灰底角色表。
 - **P0 `@loc_alley_car`**：生成 1 张 3/4 视角巷道与停靠轿车空间基准图（注明禁止当首帧）。
-*(按模板 Template A / B 即可一键生成，此处略去重复正文，完整交付时需一并附上)*
+*(完整交付时同步按 `01-reference-dependency-matrix.md` Template A / B 生成对应参考图提示词)*
 
 ### 3.3 外科级重写对比 (Before → After)
 ```text

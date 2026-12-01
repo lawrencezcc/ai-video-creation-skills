@@ -1,7 +1,7 @@
 # 《Hell Grind》AI 长片公开画布与全工程档案深度调研报告
 
 > **合规与证据边界声明**  
-> 本报告所有结论均严格基于可直接核验的一手公开页面、实时画布截图、工作区抽样记录、官方附件文档，以及明确标注来源的纪录片/第三方语料统计，**绝不无中生有或脑补未观测数据**。  
+> 本报告所有结论均严格基于可直接核验的一手公开页面、实时画布、工作区抽样记录、官方附件文档，以及明确标注来源的纪录片/第三方语料统计，**不作未经观测的推测**。  
 > 原项目遵循 `OWL-P-NL-1.0` 开源协议（非商业研究与学习用途，禁止直接搬运或再分发原片角色肖像、素材与批量提示词）。本报告及配套通用 Skill 仅提炼**可跨平台复用的通用方法论、结构规范与诊断逻辑**，所有示例均为全新原创。
 
 ---
@@ -28,7 +28,7 @@
 | **官方 3 份 Skill 附件** | 1. `CINEDANCE HIGGSFIELD SKILL.md`（1,330 行，32,974B）<br>2. `ACTING SKILL.md`（444 行，25,608B）<br>3. `LIRA SKILL.md`（619 行，30,368B） | 完整揭示了视频导演（CINEDANCE V4）、表演指导（ACTING SYSTEM）与图像资产/修图路由（LIRA）的工业级指令集 | `[OFFICIAL-DOC]` |
 | **实时公开 Canvas 画布** | `https://higgsfield.ai/zh/canvas/3caa2f3a-52b5-4293-9237-0c8f76c7158a` | 实测确认画布性质、6 大空间分区、无头三视图实拍图、状态叠放柱、人群队列图与置顶 12 行 Style Prefix | `[LIVE-OBS]` |
 | **完整工作区 Folders & Elements** | `https://higgsfield.ai/zh/generate?projectId=3caa2f3a-52b5-4293-9237-0c8f76c7158a` | 约 114 个一级文件夹（含 14 个专项 `Assets*` 子库、`Regenerations` `14,593` 条、约 90 个 `Scene` 目录）与统一 `@tag` 元素注册表 | `[LIVE-OBS]` |
-| **3 条单卡生成记录抽样** | 1. `Asset_Soroh`（`GPT Image 2`）<br>2. `Roko's Shield Asset`（`Nano Banana Pro`）<br>3. `Scene 25 Roko vs Robots`（`Seedance 2`） | 验证了单图局部手术修图语法、道具状态变体衍生、`Seedance 2` 21:9 4 参考图多状态绑定与早期提示词演进痕迹 | `[LIVE-OBS]` |
+| **5 条实测生成记录抽样** | 1. `Asset_Soroh`（`GPT Image 2`）<br>2. `Roko's Shield Asset`（`Nano Banana Pro`）<br>3. `Assets Tibet Sanctum`（`Nano Banana Pro`）<br>4. 公开区无头三视图实测卡（`Nano Banana Pro`）<br>5. `Scene 25 Roko vs Robots`（`Seedance 2`） | 验证了单图局部手术修图语法、道具状态变体衍生、多语言增量编辑、`Seedance 2` 21:9 四参考图多状态绑定与早期提示词演进痕迹 | `[LIVE-OBS]` |
 | **纪录片漏斗 & 语料审计** | 《Road to Cannes》三集披露 & 社区 7,482 条去重提示词统计 | 成片采用率约 **1.0%（图像）/ 1.5%（视频）**；主角锚点前期迭代约 **800 次**；去重提示词中位长度约 **6,380 字符** | `[DOCU-SELF-REPORT]` / `[CORPUS-AUDIT]` |
 
 ---
@@ -37,7 +37,7 @@
 
 ### 2.1 破除常见误区：Higgsfield Canvas 到底是什么？
 
-外界常将 Higgsfield Canvas 误解为类似 ComfyUI 的“节点连线图（Node Graph）”。通过实时访问 `https://higgsfield.ai/zh/canvas/3caa2f3a-52b5-4293-9237-0c8f76c7158a`（`step_64.png`、`step_68_shot_*.png`、`step_75_shot_*.png`）证实：`[LIVE-OBS]`
+外界常将 Higgsfield Canvas 误解为类似 ComfyUI 的“节点连线图（Node Graph）”。通过访问实时画布页面 `https://higgsfield.ai/zh/canvas/3caa2f3a-52b5-4293-9237-0c8f76c7158a` 实测证实：`[LIVE-OBS]`
 
 - **它不是工作流连线图，而是一张“2D 空间化全局资产圣经（Spatialized Asset Bible）”**：整个画布是一个无限平铺的深色点阵白板，没有连线（Edges），也没有运行时的模型参数管道；所有资产按生产职责分区纵向排布，左侧标注统一的 `@tag` 资产 ID，供全团队 15 名导演/提示词工程师在同一坐标系下随时取用、对比状态版本与对齐视觉基准。
 - **画布与生成工作区的分工**：
@@ -76,7 +76,7 @@
 - **专门的重生/返工库**：`Regenerations`（14,593 项）——说明高难度镜头会被专门拉出进行集中外科手术式返工。
 - **结构化场次库**：`1. COLD OPEN` (1,746)、`Flashbacks` (3,190)、`Credits` (1,683)、`Series` (5,636)，以及约 90 个按场次/镜头拆分的 `Scene` 文件夹（如高密度动作/特效场次 `Scene 67` 5,798 项、`Scene 61-66` 5,656 项、`Scene 15-16` 4,880 项、`Scene 72A` 4,763 项、`Scene 51 Statue Assault` 4,555 项；常规精细镜头 `Scene 25 Roko vs Robots` 176 项、`Scene 69 - Fight` 146 项、`Scene 73.6` 20 项）。
 
-### 2.4 模型分工与 3 张实测生成卡的取证剖析
+### 2.4 模型分工与 5 条实测生成记录的取证剖析
 
 官方 `Brief` 明确了全片模型矩阵：`[OFFICIAL-DOC]`
 - **视频与人物语音**：`Seedance 2.0`
@@ -84,7 +84,7 @@
 - **局部修图与质感修复**：`Nano Banana Pro`（首选微创修图）与 `Seedream 4.5`（仅做质感复活 Texture Pass，绝不做点位修改）
 - **画面内文字、道具产品图与场景反打视角**：`GPT Image 2`
 
-我们在工作区实测抽样了 3 张生成详情卡，完整验证了其工程用法：`[LIVE-OBS]`
+工作区与公开资产区实测抽样 5 条生成记录，验证其提示词结构与参考绑定模式：`[LIVE-OBS]`
 
 | 抽样对象 | 模型与实测参数 | 绑定参考图 | 核心工程发现 |
 |---|---|---|---|
@@ -135,7 +135,7 @@
 
 ### 3.4 光学视角、运镜与内部剪辑语法（决定“电影感还是廉价网大感”）
 
-1. **用“对角线视场角（FOV 度数）+ 物理距离 + 可见光学结果”替代毫米/光圈玄学**：`CINEDANCE V4` 明确指出，Seedance 对 `85mm`、`f/1.4`、`ISO 800`、`Cooke S4` 等机身参数响应不稳定，往往会滑回“舒服的中间焦段（Lens Drift）”。因此，视频提示词按内容类型走 **FOV 决策树** `[OFFICIAL-DOC]`：
+1. **用“对角线视场角（FOV 度数）+ 物理距离 + 可见光学结果”替代纯机身参数写法**：`CINEDANCE V4` 明确指出，Seedance 对 `85mm`、`f/1.4`、`ISO 800`、`Cooke S4` 等机身参数响应不稳定，往往会滑回“舒服的中间焦段（Lens Drift）”。因此，视频提示词按内容类型走 **FOV 决策树** `[OFFICIAL-DOC]`：
    - **8° 超长焦偷窥/观察**（20–25m，强制 30–45% 前景暗角遮挡物 + 极致背景压缩色块）
    - **18° 经典长焦情绪特写**（6–8m，极浅景深仅眼部锐利，前后景化为奶油散景）
    - **29° 短长焦中近景肖像**（4–6m，面部比例稳定端正，人物从柔化背景跳出）
@@ -157,7 +157,7 @@
 1. **音画严格隔离**：台词原文、音色、混音规则**只能出现在 `AUDIO` 区块**，严禁把台词写进 `ACTION TIMING`，否则模型乱加拟声词、喘息或让不说话的人同步动嘴 `[OFFICIAL-DOC]`。
 2. **Voice Lock（音色锁定）**：每个角色在前期固定 1–2 句音色描述符（音高、共鸣、口音、语速、压力下音色变化），只在有台词的镜头原样贴入 `AUDIO`，无台词角色明确声明保持闭嘴静止 `[OFFICIAL-DOC]`。
 3. **强制关闭自动配乐与字幕**：`Diegetic SFX only. No music. No subtitles.` 为必写底线（成片配乐全部留给后期，生成的音乐会毁掉剪辑节奏） `[OFFICIAL-DOC]`。
-4. **跨镜接缝黑科技**：下一镜回答上一镜时，在音频上下文中填入 `Prior audio context only, not visual content: "上一句台词尾部"`，帮助模型对齐情绪与开口节奏，同时严防模型把上一句台词里提到的名词“画进当前画面” `[OFFICIAL-DOC]`。
+4. **跨镜音频接缝控制**：下一镜回答上一镜时，在音频上下文中填入 `Prior audio context only, not visual content: "上一句台词尾部"`，帮助模型对齐情绪与开口节奏，同时严防模型把上一句台词里提到的名词“画进当前画面” `[OFFICIAL-DOC]`。
 
 ### 3.7 工业化迭代、内容审核卫生与后期止损
 
@@ -171,7 +171,7 @@
 
 ## 四、批判性复盘：Hell Grind 内部 6 大矛盾点与跨模型泛化修正
 
-在把 Hell Grind 公开资料直接照搬前，深度核查发现其内部文档与早期生成记录之间存在 **6 处显著矛盾**。本调研先做消解与修正，再注入通用 Skill：
+对官方公开文档与工作区实测记录进行交叉核查后，发现 **6 处内部规则冲突**；以下列出冲突根因与通用化裁决方案：
 
 | 维度 | Hell Grind 内部冲突双方 | 冲突根因 | 本报告裁决与通用 Skill 修正方案 |
 |---|---|---|---|
@@ -186,13 +186,13 @@
 
 ## 五、从调研结论到跨 Agent 通用 Skill 的映射设计
 
-基于以上实证，我们在 `.agents/skills/cinema-ai-video-prompt-director/` 构建跨 Agent 通用专业提示词生成与优化 Skill，所有设计一一溯源：
+基于上述实证，`.agents/skills/cinema-ai-video-prompt-director/` 中各模块的映射关系如下：
 
-| 调研核心结论 | Skill 对应落地点 | 解决的用户痛点 |
+| 调研核心结论 | Skill 对应落地点 | 解决的创作痛点 |
 |---|---|---|
-| 画布 `Main Characters/Locations/Props/Secondary` 分类与 `inherit/exclude` 机制 | `references/01-reference-dependency-matrix.md` + 输出层必选“参考依赖评估表” | 彻底解决“小白只知道写视频提示词、不知道该准备什么参考图、也不知道怎么生成参考图”的盲区 |
-| 无头正面全身三图表、Boring Base、单图局部蒙版修图、状态拆分、3/4 视角场景与反打 | `01-reference-dependency-matrix.md` 内置 8 套可直接生图/修图的参考图提示词模板 | 解决跨镜头换脸、服装回退、场景变壁纸、群演克隆军团 |
+| 画布 `Main Characters/Locations/Props/Secondary` 分类与 `inherit/exclude` 机制 | `references/01-reference-dependency-matrix.md` + 输出层必选“参考依赖评估表” | 消除“只写视频提示词、缺少前置参考资产准备与生图指令”的盲区 |
+| 无头正面全身三图表、Boring Base、单图局部蒙版修图、状态拆分、3/4 视角场景与反打 | `01-reference-dependency-matrix.md` 覆盖 8 类参考依赖并内置 6 套即用生图/修图模板 | 解决跨镜头换脸、服装回退、场景变壁纸、群演克隆军团 |
 | `CINEDANCE V4` 12–15 块骨架、GEO 地图、首帧占用、FOV 光学决策树、多镜硬切 | `references/02-video-prompt-architecture.md` & `04-optics-lighting-physics-audio.md` | 解决空间瞬移、焦段漂移、打光平淡、物理漂浮与音画窜台 |
-| `ACTING_SKILL` 5 支柱、肌肉/微动作翻译表、Eye Life、Business、0–5 级双真实 | `references/03-acting-emotion-direction.md` | 解决人物木讷、假笑、死鱼眼、只会按台词做鬼脸 |
-| 6 大矛盾消解 + 审核安全词典 + 单变量外科修复 + 10–15 次止损法 | `references/05-qa-audit-and-iteration-playbook.md` & `scripts/lint_video_prompt.py` | 解决老手返工无头绪、新手被审核误杀、无效盲目抽卡烧钱 |
-| 小白与专业导演双兼容 | `SKILL.md` 三模式路由（引导直出 / 剧本建库 / 提示词医生）+ `templates/` | 小白 1 句话也能出电影级全套方案（含参考图提示词），专业团队可直接建资产库 |
+| `ACTING_SKILL` 5 支柱、肌肉/微动作翻译表、Eye Life、Business、0–5 级双真实 | `references/03-acting-emotion-direction.md` | 解决人物木讷、假笑、眼神呆滞与过度夸张表演 |
+| 6 大矛盾消解 + 审核安全词典 + 单变量外科修复 + 10–15 次止损法 | `references/05-qa-audit-and-iteration-playbook.md` & `scripts/lint_video_prompt.py` | 解决返工无头绪、安全过滤误杀与无效抽卡消耗 |
+| 入门创作者与专业导演双兼容 | `SKILL.md` 三模式路由（引导直出 / 剧本建库 / 提示词医生）+ `templates/` | 入门创作者单句即可产出全套分镜方案（含参考图提示词），专业团队可直接建资产库 |
