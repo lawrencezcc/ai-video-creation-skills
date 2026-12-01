@@ -1,0 +1,86 @@
+# 04 — Optics, Camera, Lighting, Color, Physics & Audio Engineering
+
+> **Core Principle**: Video generators ignore abstract photography jargon (`f/1.4`, `ISO 800`, `"cinematic lighting"`) and drift back to bland defaults. Control the frame through **observable optics (FOV + distance + blur behavior), single-source shadow-side lighting, material-specific speculars, causal physics, and strictly isolated audio**.
+
+---
+
+## 1. Optics & Lens Decision Tree (FOV Degrees Over Millimeters)
+
+Always specify **diagonal Field of View (FOV) + physical camera distance + 3–4 observable visual outcomes**. Never rely on lens brand names or f-stops as primary control.
+
+| Content Class | FOV & Archetype | Physical Distance | Mandatory Observable Outcome Phrases |
+|---|---|---|---|
+| **Distant Observation / Surveillance** | **`8°` Super-Telephoto** | `20–25m` | Extreme background compression into soft color wash; razor focus solely on subject; **mandatory foreground occlusion** (dark blurred objects framing lower 30–45% of frame). |
+| **Tight Emotional Close-Up** | **`18°` Classic Telephoto** | `6–8m` | Close framing achieved by lens reach, not physical proximity; razor-thin focus isolating eyes; background melted into creamy bokeh; distant elements stacked flat behind subject. |
+| **Medium Portrait / Dialogue** | **`29°` Short Telephoto** | `4–6m` | Flattering stable facial proportions; subject pops sharply from softly compressed bokeh background; zero wide-angle nose distortion. |
+| **Natural Documentary / Human Eye** | **`47°` Standard Normal** | `3–5m` | Zero optical distortion; grounded human-eye proportions; comfortable depth of field with readable background context. |
+| **Wide Environmental Action** | **`84°` Classic Wide** | `1–1.5m` | Immediate foreground body presence looms larger; environment remains visible to frame edges; deep readable focus; **straight architectural lines stay rectilinear, no fisheye curve**. |
+| **Epic Architecture / Intimate Wide** | **`107°` Wide Rectilinear** | `0.5–0.8m` | Foreground looms dramatically; wide spatial expansion to all four edges; edge-to-edge focus; rectilinear lines, no circular vignette. |
+
+### Content-FOV Alignment & Anti-Drift Rules
+- **Never mix incompatible content classes inside one single take** (e.g., macro hand detail + wide room geography + tight telephoto portrait). Mixing causes lens drift—split into separate shots with explicit `HARD CUT` and `LENS LOCK SHOT A = 84°` / `LENS LOCK SHOT B = 29°`.
+- **Anti-Drift Lock** (append when needed):
+  - *For Telephoto*: `No part of this shot widens to normal or wide-angle coverage; background stays compressed and dissolved in every frame.`
+  - *For Wide*: `No telephoto portrait compression; camera stays physically close with deep readable environmental context.`
+
+---
+
+## 2. Camera Contract (`camera_start → camera_path → camera_end`)
+
+1. **One Primary Move Only**: Never ask for `locked static + orbit + push-in` in one shot. Choose one clear move (or steady hold).
+2. **Physical Operator Handheld** *(never write `"camera shake"`)*: Describe `shoulder-mounted mass, subtle operator breathing, organic micro-settling, human weight shift`—avoiding digital jitter or gimbal glide unless explicitly desired.
+3. **Mandatory End-State**: State exact final framing and focus target (`camera settles into a steady medium-two-shot holding both faces on the right/left thirds`) so the editor has a clean cut point.
+
+---
+
+## 3. Lighting Priority, Color Hierarchy & Material Physics
+
+### 3.1 Single-Source Motivated Lighting & Shadow Side
+- **Always name the physical light source + direction** (`cold overcast daylight through tall window at frame-RIGHT`, `one warm sodium streetlamp overhead at frame-LEFT`).
+- **Camera on Shadow Side**: Place the camera facing the unlit/shadowed side of the subject so light carves 3D volume across cheekbones and shoulders instead of flat front-flash illumination.
+- **Backlight (`Contre-Jour`) Priority Lock**:
+  ```text
+  Subject stands between camera and the brighter background. Entire shot is exposed for the bright background, NOT for the face. Faces remain in deep natural shadow with only rim light, edge highlights, wet speculars, and eye catchlights revealing detail. No frontal key light, no beauty fill.
+  ```
+- **Avoid Contradictions**: Never pair `"deep shadow"` with `"every pore brightly visible"`, or `"pitch dark"` with `"clear background detail"`. Declare exposure priority (`Exposure protects skin midtones; distant hallway drops into crushed shadow`).
+
+### 3.2 Optional `60:30:10` Color Hierarchy
+Use ONLY when color separation serves narrative clarity (derive hues from scene context, never impose arbitrary palettes):
+- `60%` Dominant world tone (e.g., muted slate concrete)
+- `30%` Secondary separation tone (e.g., faded olive uniform / cool shadow)
+- `10%` Narrative accent (e.g., single amber warning beacon / crimson cuff)
+
+### 3.3 Material Response Differentiation
+Name **material + finish + light interaction** so skin, cloth, and metal do not share the same plastic sheen:
+- **Skin**: visible pores, fine vellus hair, natural oil on T-zone, subtle subsurface warmth, capillary flush—no airbrushed smoothing.
+- **Wet / Rain-Soaked Fabric**: darkens markedly where saturated, clings with heavy folds, sharp narrow speculars on wet leather/nylon.
+- **Metal**: anisotropic brushed reflections, sharp edge highlights, scratches/oxidation—never flat uniform grey.
+- **Glass / Liquid**: refracts background, surface smudges/condensation, parabolic droplet arcs.
+- **Weather Must Interact With World**: Rain darkens ground and coats hair; wind moves hair, coat hems, rain, and dust in **one consistent direction** at different weights/delays; fog/haze lowers background contrast relative to foreground.
+
+---
+
+## 4. Physical Causality Chain & Kinetic Combat Rules
+
+Every physical action must follow a causal chain:
+`Trigger → Weight Shift / Prep → Force → Physical Contact → Recoil & Environmental Feedback → Settled End State`
+
+- **Walking / Running**: Specify `heel strike, hip weight transfer, grounded foot pressure, opposing arm swing, torso lean` (`no frictionless gliding`).
+- **Heavy Props / Weapons**: Specify inertia and wrist/shoulder drag (`blade/shield carries real mass, swings a beat behind torso turn`).
+- **Action/Combat Damage Signals (Critical)**: If a strike lands, specify exact visual evidence on impact (`bright metallic sparks + black fluid spray on armor impact`, `head snaps sideways with airborne droplets`, `dust plume rises on heavy boot plant`).
+
+---
+
+## 5. Audio, Voice Lock & Dialogue Seam Rules
+
+1. **Strict Isolation**: Write dialogue lines and voice profiles **ONLY inside `AUDIO`**. Never put spoken words inside `ACTION TIMING`.
+2. **Verbatim Voice Lock + Exact Quotes**:
+   ```text
+   LIN voice (verbatim): "Crisp, low-register adult voice, steady measured cadence, faintly hoarse when guarded." Her line, and nothing else: "Leave the bag by the door."
+   ```
+3. **Zero Unscripted Mouths & Zero Unwanted Music**:
+   - Explicitly list: `All other characters keep lips completely still. No ad-libs, no extra breaths or chuckles outside scripted dialogue.`
+   - Always close with: `Diegetic SFX only — [list 2–3 grounded room/prop sounds]. Ambient bed dips cleanly under speech. No music. No subtitles.` (Omit `"No music"` only if the user explicitly wants generated BGM.)
+4. **Dialogue-Action Timing Budget**: Real speech runs ~2.2–2.8 words/second. Never cram 25 words into a 4-second clip alongside complex stunts.
+5. **Cross-Cut Emotional Glue**: When a shot directly answers the previous clip's line, add inside `AUDIO`:
+   `Prior audio context only, not visual content: "[last 3–5 words of previous shot]." Listener reacts before answering.`
