@@ -1,19 +1,23 @@
-# 05 — 10-Point Preflight Audit, Troubleshooting & Primary Sources
+# 05 — 14-Point Cinema & Paradigm Audit, Troubleshooting & Primary Sources
 
 ---
 
-## 1. 10-Point Preflight Audit (Run Internally Before Output)
+## 1. 14-Point Preflight Audit (Run Internally Before Output)
 
-1. Negative wording converted to positive visible states (`no shaking` → `static tripod head`)? `[T1·官方]`
+1. Positive choreography over defensive negative bloat (`static tripod head` instead of `严禁/绝不/don't` checklists)? `[T1·官方]`
 2. Every camera move specifies BOTH movement path AND final settled endpoint? `[T1·官方]`
-3. Action density and dialogue word/char count fit the target duration budget? `[T1·官方]`
-4. All spoken lines written verbatim in quotes in target language + non-speaking lips locked still? `[T1·官方]`
-5. Voiceover explicitly marked `off-screen voiceover / 画外音` + `on-screen lips remain closed`? `[T1·官方]`
+3. **Bottom-Up Sub-Shot Duration & Speech-Rate Compatibility**: Every sub-shot satisfies `T_shot ≥ max(T_physical, T_speech + 0.5s) + 0.3s` (never forcing uniform speech speed—emotional pauses and urgent `5.5–6.8` ZH chars/s bursts are fine, while blocking impossible `>7.5` chars/s compression), timestamps are contiguous and sum to the declared duration (`4–30s`), and `1.5–2.2s` is given to UI flash inserts? `[T1·官方]`
+4. All spoken lines written verbatim in quotes in target language + **concrete addressee, eye-line & distance projection** + non-speaking lips locked still? `[T1·官方]`
+5. Voiceover explicitly marked `off-screen voiceover / 画外音`, `on-screen lips remain closed`, AND **ended cleanly before silent comedy cuts**? `[T1·官方]`
 6. Audio section populated (Foley + ambience + music OR `no music`—never blank)? `[T1·官方]`
 7. Multi-shot dialogue locks left/right screen coordinates (`never cross 180° axis`) and reuses identical entity IDs? `[T1·官方]` `[T2·热门原词]`
 8. Known pitfalls avoided (no whip pans / ultra-high-speed blurs, no messy background signage, no stacked conflicting camera moves)? `[T1·官方]`
 9. Disappearing subjects in Start+End transitions have explicit timed physical exits; Start-Frame-Only separates `WHAT MOVES` / `WHAT STAYS STILL`? `[T1·官方]`
-10. Trailing `POSITIVE LOCKS` / `连续性约束` present? `[T1·官方]` `[T2·热门原词]`
+10. **Targeted Acting, Subtext, Corneal Catchlights & Anti-Billboard**: `1.0–1.8s` natural UI flash inserts (zero `"正面朝向镜头静止清晰显示"`), subtext-matched smiles, **causal reaction beats** after physical touch, and **motivated realistic corneal catchlights (`写实眼神光`)**?
+11. **Physical Common Sense, Start→Pivot→End Motion, Held-Prop Permanence & Timeline Logic**: Non-trivial human/animal/object motions anchor **1–2 key intermediate pivot states** between Start and End (without 5+ trivial micro-steps); exhaust exits rear tailpipe, legs stay in own footwell, **held items explicitly clamped/reclaimed** (never vanish), and **UI/dialogue free of future-plot spoilers**?
+12. **No Ref-Count Rationing & Complete State Anchors**: Use up to all 10 image slots for small `<15cm` scale-in-context props, open/packed trunks, UI reading + **UI operation states** (e.g., WeChat delete popup), and clean base sheets?
+13. **Subject-Environment Integration**: Explicit light wrap / rim bleed, shared shadow floor, contact shadows, and matched atmospheric air/haze?
+14. Trailing `POSITIVE LOCKS` / `连续性约束` present? `[T1·官方]` `[T2·热门原词]`
 
 ---
 
@@ -30,9 +34,22 @@ Change **one variable per iteration** to isolate root causes cleanly:
 | Characters swap left/right across cuts | Missing screen coordinate lock | Pin horizontal bounds (`Subject A stays left x 25-38%, Subject B right x 58-70%, never mirrored`) | `[T1·官方]` |
 | Reference backdrop/lighting bleeds in | Missing exclusion bounds | State in `ACTIVE REFERENCES` exactly what to ignore (backdrop, pedestal, lighting) | `[T1·官方]` |
 | Character mouths the voiceover | Voiceover written like normal dialogue | Label `off-screen voiceover` + `on-screen character lips remain closed` | `[T1·官方]` |
-| Wrong dialogue language or clipped line | Relied on auto-translate or over-packed words | Quote exact line in target language; cap 10–15s shots at `8–16` EN words / `15–30` ZH chars | `[T1·官方]` |
+| Wrong dialogue language or clipped line | Relied on auto-translate or squeezed long line into short clip | Quote exact colloquial line in target language; **budget ~3.5–4.5 ZH chars/s and extend clip duration (up to 30s) for necessary comebacks** | `[T1·官方]` |
 | Product label text warps/scrambles | No typography lock | Add `LABEL LOCK` spelling exact copy + font/placement + cylindrical perspective rule | `[T1·官方]` |
 | Style morph leaves background photoreal | Morph described subject only | State `head, wardrobe, lighting, and far background morph on the same exact frame` | `[T2·热门原词]` |
+| Small prop (`<15cm`) inflates 2–3× | Isolated macro ref fed directly to video | Replace with human-scale-in-context reference sheet (`4×7.5cm` on collar seam) | `[T2·热门原词]` |
+| Removable prop clones (2 sunglasses) | Toggle-prop baked onto base character sheet | Surgically remove prop from base `@char` sheet; keep only in prop/wearing-state ref | `[T2·热门原词]` |
+| Subject looks "Photoshopped" onto scene | Studio flat lighting not bridged to location | Add light wrap/rim bleed, shared shadow floor, boot contact shadows, and cold air/haze | `[T1·官方]` |
+| Fake white-PPT phone screen / billboard gag | `"正面朝向镜头静止清晰显示"` directive | Attach authentic dense mobile UI ref and film at natural 30° chest-height reading angle | `[T2·热门原词]` |
+| Open trunk/door looks empty or hallucinated | Closed exterior 3-view used for open-state shot | Generate dedicated open-door threshold & loaded/packed trunk state anchor plates | `[T2·热门原词]` |
+| VO stomps silent physical-comedy cut | Long audio clip runs past intended cut | End VO timestamp `0.3–0.5s` before the cut; leave clean Foley & silence window | `[T1·官方]` |
+| LibTV `INVALID_ARGUMENT` on multi-ref | Stacked `≥3` long audio clips on long gateway run | **Never skimp on visual reference accuracy**; trim or split only redundant long *audio* clips if gateway rejects | `[T2·热门原词]` |
+| Held prop (cup/phone) vanishes mid-action | Character needs hands free without transfer step | Script explicit hand-freeing chain (`clamp flask under arm → tuck tag → reclaim flask`) | `[T2·热门原词]` |
+| No reaction after shoulder pat / touch | Receiver left frozen mid-task | Add a `0.6–1.2s` causal reaction beat (hands pause → eyes flick → startled look back over shoulder) | `[T1·官方]` |
+| Phone text unreadable or delete skipped | Missing UI operation anchor or no close-up beat | Attach dedicated UI operation anchor (`delete popup`) + script a `1.0–1.8s` natural POV/OTS flash insert | `[T2·热门原词]` |
+| Dead eyes, naive wrong smile, or aimless shout | Missing catchlights, subtext cues, or addressee | Add motivated corneal catchlights, asymmetric shrewd-smirk cues, and concrete addressee + eye-line/distance | `[T1·官方]` |
+| Subject/animal/object skips physical process or morphs between start & end | MAGI-2 Alignment Tax cannot interpolate unstated intermediate topology/contact pivots | Insert **1–2 concrete key intermediate pivot states** (clamp cup under arm, slide snack pouches aside, animal weight pivot) between Start and End | `[T1·官方]` `[T2·热门原词]` |
+| Rushed/chipmunk speech, limb warping, or clipping after adding sub-shots | Sub-shots compressed into original short duration | Compute each sub-shot bottom-up (`T_physical` + ZH `~3.8 chars/s` + `0.3s` margin), extend total clip duration (up to 30s) or split into 2 clips | `[T1·官方]` |
 
 ---
 

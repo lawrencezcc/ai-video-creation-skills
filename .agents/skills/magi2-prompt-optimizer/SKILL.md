@@ -32,15 +32,17 @@ Every rule in this skill carries a lightweight provenance tag. Whenever recommen
 - **Output Lock**: **1080p @ 25fps ONLY** (no 720p draft tier); **4–30s integer seconds** (API default `5s`). `[T1·官方]`
 - **6 Exact Pixel Pairs**: `16:9` (`1920×1080`), `21:9` (`2206×946`), `4:3` (`1664×1248`), `1:1` (`1440×1440`), `3:4` (`1248×1664`), `9:16` (`1080×1920`). `[T1·官方]`
 - **Prompt Cap**: `15,000` Unicode code points (Sand.ai API) / `20,000` chars (LibTV). `[T1·官方]` `[T2·热门原词]`
-- **Omni-Reference Cap**: Max **20 assets** per run = **`≤10` images + `≤5` videos + `≤5` audio clips**. `[T1·官方]`
+- **Omni-Reference Cap (Consistency & Accuracy First)**: Max **20 assets** per run (`≤10` images + `≤5` videos + `≤5` audio clips) `[T1·官方]`. **Never skimp on reference image count** within this native quota—attach every state, UI, and prop anchor needed for consistency and accuracy. *(Only trim redundant long audio tracks if a gateway rejects stacked audio.)*
 - **Platform Switches**: `promptEnhancement` (ON for short ideas; **OFF** for precision timed scripts); `generateAudio` / `settings.audio` (**must turn OFF** for true silence—text alone cannot mute). `[T1·官方]`
 
-**Top 5 Pitfalls to Guard Against** (details in [01-model-specs-and-limitations.md](./references/01-model-specs-and-limitations.md)):
-1. *Alignment Tax*: Model will not guess missing plot beats or auto-translate dialogue—write explicit causality and exact target-language quotes.
+**Top 7 Pitfalls to Guard Against** (details in [01-model-specs-and-limitations.md](./references/01-model-specs-and-limitations.md)):
+1. *Alignment Tax*: Model will not guess missing plot beats, auto-translate dialogue, or invent non-obvious intermediate physical states across humans, animals, or objects—write explicit **Start → 1–2 Key Pivot States → End** causality and exact target-language quotes.
 2. *Ultra-High-Speed Motion*: Whip pans and extreme combat blur/break—keep camera speed followable or lock/pan steadily with dedicated action windows.
 3. *Mid/Far 2D Over-Smoothing*: Use close/medium framing + cel-shading/ink-line/impact-frame anchors.
-4. *Multi-Layer Audio Flattening*: Rank `Dialogue > Foley > Ambience > Music`; use `no music` for clean commercial stems.
+4. *Multi-Layer Audio Flattening & VO Bleed*: Rank `Dialogue > Foley > Ambience > Music`; use `no music` for clean stems, and **end voiceover timestamps cleanly before silent comedy cuts**.
 5. *Long Dialogue Drift & Background Fake Text*: Budget words to seconds; `LABEL LOCK` foreground product text only.
+6. *Studio-Sheet Cutout Look & Small-Prop Scale Inflation*: Never feed isolated `<15cm` macro prop refs without human-scale context; always include **light wrap, shared shadow floor, and contact shadows** so subjects blend into the location.
+7. *Defensive Negative Bloat & Action Overload*: Replace 2,000-char `严禁/绝不` checklists with lean positive choreography; give each cut honest physical seconds (`1` primary beat per `3.5–5s` cut).
 
 ---
 
@@ -60,17 +62,26 @@ Confirm/recommend 5 parameters (supply smart defaults if omitted):
 5. **Audio Switch**: `audio = true` with explicit 4-layer design, or `audio = false` for pure mute `[T1·官方]`
 
 ### Step 2: Map `ACTIVE REFERENCES` (If Uploading Assets)
-Consult [03-audio-omni-ref-and-keyframes.md](./references/03-audio-omni-ref-and-keyframes.md). Bind every `@Image N` / `@Video N` / `@Audio N` with **one clear responsibility** AND **explicit anti-leakage exclusions** (e.g., exclude reference studio backdrop/lighting; add `LABEL LOCK` for bottle/package typography; convert `@Audio 1` BPM into exact second timestamps).
+Consult [03-audio-omni-ref-and-keyframes.md](./references/03-audio-omni-ref-and-keyframes.md). Bind every `@Image N` / `{{Node ...}}` / `@Audio N` with **1–2 concise positive lines** (avoid bloated `严禁/绝不` checklists), prioritizing **consistency & accuracy over ref-count rationing**:
+- **State-Matched Vehicle/Container Anchors**: Attach open-door, open/packed-trunk, or snack/luggage plates whenever those operational states appear on screen.
+- **True-Scale Small Props & Clean Base Sheets**: Anchor `<15cm` props beside human anatomy/garment seams; keep detachable props (sunglasses, held phones) off base character sheets.
+- **Authentic Everyday UI Reading & Micro-Interaction Anchors**: Attach real dense mobile UI reading states AND **operation states** (e.g., WeChat long-press delete menu), verify **story-timeline information hygiene** (no future-plot spoilers), and show them via **brief `1.0–1.8s` natural close-up flash inserts**—never `"正面朝向镜头静止清晰显示"`.
 
-### Step 3: Build Tiered MAGI-2 Prompt
+### Step 3: Build Tiered MAGI-2 Prompt (Multi-Shot First-Class + 9 Core Paradigms)
 Consult [02-prompt-architecture-and-pe-rules.md](./references/02-prompt-architecture-and-pe-rules.md) & [04-benchmark-patterns-library.md](./references/04-benchmark-patterns-library.md):
 - **Short Single-Shot (`4–10s`)**: Use **6-Part + `POSITIVE LOCKS`** (`Subject` → `Scene` → `Action` → `Light` → `Camera` with start & end point → `Sound` → `POSITIVE LOCKS`), ~60–150 words.
-- **Precision Long-Form (`10–30s` Multi-Shot or Hidden-Wipe One-Take)**: Use **Dual-Layer Industrial Skeleton** (`Specs Header` → `ACTIVE REFERENCES` → `LOCATION MAP & AXIS LOCK` → `TIMELINE` with `≥3s` main shots / `1–1.5s` inserts / `【精确事件】` anchors → `PHYSICS` → `4-Layer AUDIO` → `POSITIVE LOCKS / 连续性约束`).
+- **Timed Multi-Shot (`10–30s`, 2–5 cuts) or Hidden-Wipe One-Take**: Multi-shot scripts are a core MAGI-2 strength (`T1-D/E/G`, `T2-B`)—never force dogmatic 5–6s single-shot splitting. Enforce:
+  - **Bottom-Up Sub-Shot Duration Coarse-Math**: After adding sub-shots, UI flash inserts, pivot steps, or longer lines, compute every sub-shot bottom-up (`T_shot ≥ max(T_physical, T_speech + 0.5s) + 0.3s`; headroom floor ZH `~3.5–4.2 chars/s`, EN `~2.2–2.6 words/s`—**never forcing uniform speech speed**, preserving slow pauses and urgent emotional bursts) and sum them to set total clip duration (`4–30s`), or split into 2 clips.
+  - **Dialogue-First Duration Flexibility**: Extend clip/shot duration (`4–30s`) rather than gutting natural colloquial lines & rhetorical comebacks (`反问句`).
+  - **Brief `1.0–1.8s` Close-Up Flash Inserts** for readable phone content & delete actions.
+  - **Universal Motion Rule (`Start → 1–2 Key Pivot States → End`)**: For any non-trivial human, animal, or object motion, explicitly name the **1–2 non-obvious intermediate process states** (hand-state/occlusion shifts, mechanical contact pivots, behavioral turning points, fluid/UI mid-states) while avoiding 5+ trivial micro-step checklists.
+  - **Held-Object Permanence & Causal Reaction Beats** (`clamp under arm → act → reclaim`; receiver turns back in surprise after touch).
+  - **Targeted Action, Addressed Dialogue & Realistic Eye Catchlights**: Concrete tactile intent, explicit listener/eye-line/distance, subtext-matched micro-expressions, **motivated corneal catchlights (`写实眼神光`)**, and **light wrap + contact shadows**.
 - **Start Frame Only**: Split explicitly into `WHAT MOVES` + `WHAT STAYS STILL`.
 - **Start + End Frame**: Script explicit physical exit paths for any subject disappearing before the end frame.
 
-### Step 4: 10-Point Preflight Self-Check (+ Optional Linter)
-Verify all 10 checks in [05-troubleshooting-and-sources.md](./references/05-troubleshooting-and-sources.md) (no raw negatives, camera start+end, duration/word budget met, quoted target-language speech, voiceover `lips do not move`, non-empty audio block, left/right axis lock, no ultra-fast motion traps, physical exit paths, `POSITIVE LOCKS` present).
+### Step 4: 14-Point Cinema & Paradigm Self-Check (+ Linter)
+Verify all 14 checks in [05-troubleshooting-and-sources.md](./references/05-troubleshooting-and-sources.md) (targeted acting & addressed dialogue, motivated corneal catchlights, held-prop permanence & causal reaction beats, UI flash-inserts & timeline hygiene, dialogue-first duration scaling, light integration, positive wording, camera start+end, audio layers, `POSITIVE LOCKS`).
 
 If shell access is available, run:
 ```bash

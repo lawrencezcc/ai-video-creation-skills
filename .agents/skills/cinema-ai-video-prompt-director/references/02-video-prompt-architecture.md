@@ -16,9 +16,43 @@ Before assembling sections, select the exact **Input Regime** so prose never fig
 
 ---
 
-## 2. The 14-Block Director Skeleton (Canonical Order)
+## 2. Flexible Paradigm-First Architecture (3 Valid Delivery Shapes)
 
-Include ONLY blocks relevant to the shot and regime. Do NOT duplicate settings already locked in platform UI (resolution, aspect ratio, fps, seed, UI duration) unless driving an internal multi-shot edit.
+Do **not** force a rigid 14-block ALL-CAPS cage when a leaner structure fits the target model better. Choose the cleanest shape that satisfies all **9 Core Cinema Paradigms** (human behavior, physical common sense, scale accuracy, environment consistency, adequate action duration, before/after logic, fluent acting, motivated lighting/shadow, and subject-environment integration):
+
+1. **Shape A — Timed Multi-Shot Sequence (`10–30s`, 2–5 cuts)**: Ideal for MAGI-2, Seedance 2.0/2.5, Kling Omni. Uses lean `FORMAT` → `ACTIVE REFERENCES` → `LOCATION MAP & AXIS` → `TIMELINE` (honest per-shot seconds + `HARD CUT`) → `LIGHTING & INTEGRATION` → `AUDIO` → `POSITIVE LOCKS`.
+2. **Shape B — Structured 14-Block Engineering Contract**: Best for complex spatial blocking, multi-state transforms, or strict continuity handoffs.
+3. **Shape C — Lean Cinematic Prose (3–4 flowing paragraphs)**: Best for Veo 3/3.1, Sora 2, or Runway I2V.
+
+Include ONLY blocks relevant to the shot and regime. Keep `ACTIVE REFERENCES` to **1–2 crisp positive lines per asset** and avoid sprawling defensive prohibition walls (`严禁/绝不/never` lists) that dilute model attention and trigger pink-elephant artifacts. Do NOT duplicate UI-locked params (aspect ratio, resolution, fps, seed) unless driving a model-specific header.
+
+### Action Duration Realism Budget & Dialogue-First Scaling
+Never cram 4–5 fine-motor tasks into a 4-second beat, AND **never butcher natural colloquial speech or witty rhetorical comebacks (`反问句`) into robotic fragments just to keep a clip short**—when authentic spoken cadence requires longer lines, **extend the shot/clip duration** to give the line honest breath and rhythm:
+| Action Complexity | Minimum Honest Duration | Example |
+|---|---|---|
+| Quick POV/OTS UI flash-insert | `1.0–1.8s` | Brief natural close-up flash of authentic chat text or thumb tapping WeChat `删除`, then cut back |
+| Micro-reaction / glance / breath | `1.2–2.0s` | Eyes flick to phone, suppressed opportunistic smirk, or startled look back after shoulder pat |
+| Single deliberate physical action | `2.5–4.5s` | Smoothly patting towel flat on floor mat; shifting snack bags to press cargo flap |
+| Multi-step physical interaction | `4.5–6.5s` | Clamping flask under arm → tucking tag → reclaiming flask; or pressing flap + deleting message + shutting tailgate |
+| Continuous multi-beat sequence | `8.0–15.0s+` *(across 2–4 cuts)* | Establishing wide → quiet physical comedy → deadpan two-shot with startled reaction |
+
+### Bottom-Up Sub-Shot Duration Math & Compatibility Formula
+When adding sub-shots (UI flash inserts, held-prop steps, reaction beats, longer lines), **never keep the old total duration fixed**. Compute every sub-shot bottom-up using human-experience coarse math:
+- **Formula**: `T_shot ≥ max(T_physical, T_speech + 0.5s) + 0.3s cut settle`
+- **Speech Coarse Rate (Anti-Compression Floor — Never Uniform Speed)**: Real acting shifts tempo naturally with emotion (slow drawl `~2.5–3.5`, normal talk `~3.5–4.8`, frantic panic/argument bursts `~5.5–6.8` ZH chars/s with pauses). Use `~3.5–4.2` ZH chars/s (`~2.2–2.6` EN words/s) strictly as a **duration-compatibility headroom floor** so added sub-shots never force physically impossible `>7.5` ZH chars/s (`>5.0` EN words/s) slurring.
+- **Physical Coarse Floors**: UI flash insert `1.5–2.2s`; reaction/turn-back `1.2–2.0s`; single continuous action `3.0–4.5s`; heavy mechanical close + step + turn `2.5–3.5s` *(before adding speech)*; multi-pivot chained interaction + reaction `6.0–8.5s`.
+- **Sum-First Compatibility Rule**: Sum all sub-shots bottom-up to derive the total clip duration. If the honest sum exceeds the model's safe single-clip envelope (or feels overcrowded with `≥5` cuts), split cleanly at a character/scene seam into 2 clips rather than shrinking sub-shots back down.
+
+### Held-Object Permanence & Causal Reaction Loops
+- **Held-Object Permanence**: If a character is holding an object (vacuum flask, phone, bag) and needs both hands—or their active hand—to perform a task, explicitly script **how they free the hand and reclaim it** (`clamps the silver flask securely under his right arm → reaches two fingers to tuck the collar tag → reclaims the flask into his hand`). Never let a held prop vanish mid-shot.
+- **Causal Reaction Completion**: Whenever Character A physically touches, pats, or intervenes on Character B, always script Character B's **causal reaction beat** (`0.6–1.2s`: hands pause → eyes flick → startled look back over shoulder) before cutting away.
+
+### Universal Motion Rule: `Start State → 1–2 Key Pivot State(s) → Settled End State`
+Whether animating a **person, animal, or object/fluid**, never leave a blind jump between Start and End (which forces the model to hallucinate topology or vanish props), and never pad a 3–4s cut with 5+ trivial biomechanical micro-steps (which causes temporal smearing). Specify ONLY the **1–2 non-obvious intermediate pivot states** across these 4 triggers:
+1. **Topology / Hand-State / Occlusion Pivot**: `clamps flask under armpit → frees fingers`; `slides snack pouches sideways → seats cargo flap`.
+2. **Mechanical / Contact / Weight Pivot**: `tailgate swings on left hinge → compresses rubber seal`; `yak shifts weight onto front hooves → lowers head`.
+3. **Behavioral / Psychological Pivot**: `hands freeze → eyes widen & flick sideways → head turns back in surprise`; `asymmetric smirk → snaps to neutral mask`.
+4. **Trajectory / Fluid / UI Mid-State**: `exhaust pulses from rear pipe → curls in cold air → disperses rightward`; `thumb hovers over red 删除 → taps → bubble vanishes`.
 
 ```text
 SCENE CONTEXT
@@ -72,7 +106,7 @@ POSITIVE CONSTRAINTS
 8. **`ACTION TIMING`**:
    - Break shot into explicit second-by-second beats (`0.0–1.5s`, `1.5–4.0s`, `4.0–7.0s`, `7.0–10.0s`).
    - **Max 3 sentences per beat**—overloading a beat causes temporal smearing.
-   - **States, Not Transitions**: Start tough physical actions already in progress (`already mid-swing`, `door already splintering`) rather than slow wind-up chains.
+   - **Key Pivot States, Not Blind Jumps or Long Wind-Up Chains**: Anchor Start State → 1–2 critical intermediate pivot states → Settled End State; avoid both blind Start→End gaps and 5+ trivial micro-step wind-ups.
 
 9. **`PHYSICS`**:
    - Specify mass, inertia, gravity, ground friction, cloth/hair delay, liquid viscosity, and explicit impact/damage signals (`metallic sparks + oil spray on impact`, `head snaps back`).

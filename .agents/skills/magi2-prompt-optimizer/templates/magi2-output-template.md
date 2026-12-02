@@ -41,22 +41,24 @@ POSITIVE LOCKS: [Screen side invariants, never mirrored, eyes never look at came
 FORMAT: [Duration]s, [Aspect Ratio], 25fps, [single continuous take / controlled sequence with N exact hard cuts]. [Overall cinematography & lens feel].
 
 ACTIVE REFERENCES:
-- @Image 1: [Exact role—e.g. bottle silhouette & label ONLY; exclude studio backdrop/pedestal].
-- @Video 1: [Exact role—e.g. camera trajectory & rhythm ONLY; never copy original scenery/lighting].
-- @Audio 1: [Exact role—BPM beat grid; use ONLY uploaded Audio 1, no extra music].
+- @Image 1 / {{Node ...}}: [1–2 concise positive lines: what it locks + brief studio/angle exclusion].
+- @Audio 1 / {{Node ...}}: [Voice timbre or BPM beat grid ONLY].
 
 LOCATION MAP & AXIS LOCK:
 - [Subject/Anchor A fixed at frame-LEFT x 25–38%; Subject/Anchor B fixed at frame-RIGHT x 58–70%].
 - [180° axis side + consistent front-vs-backlight rule].
 
+LIGHTING & INTEGRATION:
+- [Single motivated light source + shadow-side camera + explicit rim light wrap, shared shadow floor, boot/body contact shadows, shared cold air/haze, and **motivated realistic corneal catchlights matching the scene light**].
+
 TIMELINE:
-- [00.0–04.0s] Shot 1 | [Framing & Camera start->end] | [Action & causal physics + 【精确事件①: 02.4s】] | [Cut type].
-- [04.0–08.5s] Shot 2 | ...
+- [00.0–04.5s] Shot 1 | [Framing & Camera start->end] | [Start State → 1–2 Key Pivot State(s) → Settled End State (targeted tactile intent, held-prop permanence `clamp/act/reclaim`, `1.0–1.8s` UI flash insert if needed, receiver's startled reaction beat)] | [Hard Cut].
+- [04.5–09.0s] Shot 2 | ...
 
 PHYSICS: [Cloth/hair inertia, liquid surface tension, glass refraction, weight recoil].
 
 AUDIO:
-- Dialogue / Voiceover: [Speaker + tone + "verbatim quote" + non-speaking lips still / off-screen lips closed].
+- Dialogue / Voiceover: [Speaker + **concrete addressee & distance projection** + natural colloquial `"verbatim quote"` (extend clip duration if needed) + non-speaking lips still / off-screen lips closed].
 - Foley: [Source + contact material + timestamp].
 - Ambience: [Concrete spatial noise floor].
 - Music: [Global instrument/BPM across cuts OR no music].

@@ -37,9 +37,9 @@ DURATION_HEADER_RE = re.compile(
 UNSUPPORTED_RES_FPS_RE = re.compile(
     r"(?i)\b(?:480p|720p|2k|4k|8k|12fps|24fps|30fps|60fps|120fps)\b"
 )
-IMAGE_REF_RE = re.compile(r"(?i)@(?:Image|图片)\s*(\d+)")
-VIDEO_REF_RE = re.compile(r"(?i)@(?:Video|视频)\s*(\d+)")
-AUDIO_REF_RE = re.compile(r"(?i)@(?:Audio|音频)\s*(\d+)")
+IMAGE_REF_RE = re.compile(r"(?i)@(?:Image|图片)\s*(\d+)|\{\{Node\s+(i-[A-Za-z0-9]+)\}\}")
+VIDEO_REF_RE = re.compile(r"(?i)@(?:Video|视频)\s*(\d+)|\{\{Node\s+(v-[A-Za-z0-9]+)\}\}")
+AUDIO_REF_RE = re.compile(r"(?i)@(?:Audio|音频)\s*(\d+)|\{\{Node\s+(a-[A-Za-z0-9]+)\}\}")
 
 AUDIO_SECTION_RE = re.compile(
     r"(?im)^(?:sound|audio|声音|音频)\s*[:：]?|\b(?:no\s+music|foley|ambience|voiceover|dialogue|zero\s+speech)\b|拟音|环境音|画外音|配乐"
@@ -66,6 +66,31 @@ ULTRA_FAST_RE = re.compile(r"(?i)\bwhip\s*pan\b|急甩镜头|极高速(?:冲刺|
 POSITIVE_LOCKS_RE = re.compile(r"(?im)^(?:POSITIVE\s+LOCKS|连续性约束)\b")
 PRODUCT_LABEL_RE = re.compile(r"(?i)\b(?:perfume|bottle|packaging|label\s+text|brand\s+logo)\b|瓶身文字|品牌字样")
 LABEL_LOCK_RE = re.compile(r"(?i)\bLABEL\s+LOCK\b")
+
+DEFENSIVE_NEG_RE = re.compile(
+    r"(?i)(?:严禁|绝不|切勿|不得|不要|禁止|\bnever\b|\bdo\s+not\b|\bdon't\b|\bno\s+[a-z0-9_-]+)"
+)
+ALLOWED_STANDARD_NEG_RE = re.compile(
+    r"(?i)(?:no\s+music|no\s+background\s+music|no\s+subtitles|no\s+watermark|no\s+text\s+overlays?|lips?\s+(?:do\s+not|don't)\s+move|no\s+cuts|no\s+repeated\s+frames|无配乐|无水印|无字幕|无自动生成字幕|嘴唇[^\n]{0,12}不动|不越过|绝不越过|never\s+cross)"
+)
+TIMECODED_SHOT_RE = re.compile(
+    r"(?m)^(?:-\s*)?\[?\s*(\d+(?:\.\d+)?)\s*[–-]\s*(\d+(?:\.\d+)?)\s*s\b[^\n]*"
+)
+TIMED_SPEECH_RE = re.compile(
+    r"(\d+(?:\.\d+)?)\s*[–-]\s*(\d+(?:\.\d+)?)\s*s[^\"\n“”]*[\"“]([^\"”\n]+)[\"”]"
+)
+BILLBOARD_TEXT_RE = re.compile(
+    r"(?i)(?:正面朝向镜头静止清晰显示|屏幕朝向镜头|screen\s+facing\s+camera\s+directly|giant\s+bold\s+text|大字显示)"
+)
+BLENDING_CUE_RE = re.compile(
+    r"(?i)(?:light\s+wrap|contact\s+shadow|bounce|rim\s+light|轮廓光|勾边|接触阴影|环境反光|光影融合|阴影侧|阴面|冷暖反差)"
+)
+EYE_ACTING_RE = re.compile(
+    r"(?i)(?:close-up|medium(?:-close)?|face|eyes|smirk|smile|近景|特写|表情|笑容)"
+)
+EYE_CATCHLIGHT_RE = re.compile(
+    r"(?i)(?:catchlight|corneal|living\s+eyes|眼神光|眸光|眼底反光)"
+)
 
 
 def lint_magi2_prompt(text: str) -> List[LintFinding]:
@@ -109,9 +134,9 @@ def lint_magi2_prompt(text: str) -> List[LintFinding]:
         )
 
     # 3. Omni-Reference quota check (<=10 images, <=5 videos, <=5 audio, <=20 total)
-    img_ids = set(IMAGE_REF_RE.findall(stripped))
-    vid_ids = set(VIDEO_REF_RE.findall(stripped))
-    aud_ids = set(AUDIO_REF_RE.findall(stripped))
+    img_ids = {m[0] or m[1] for m in IMAGE_REF_RE.findall(stripped)}
+    vid_ids = {m[0] or m[1] for m in VIDEO_REF_RE.findall(stripped)}
+    aud_ids = {m[0] or m[1] for m in AUDIO_REF_RE.findall(stripped)}
     total_refs = len(img_ids) + len(vid_ids) + len(aud_ids)
     if len(img_ids) > 10 or len(vid_ids) > 5 or len(aud_ids) > 5 or total_refs > 20:
         findings.append(
@@ -204,7 +229,184 @@ def lint_magi2_prompt(text: str) -> List[LintFinding]:
             )
         )
 
-    # 10. Info summary
+    # 10. Defensive negative overload (WARNING >=10, ERROR >=18)
+    cleaned_neg = ALLOWED_STANDARD_NEG_RE.sub("", stripped)
+    neg_matches = DEFENSIVE_NEG_RE.findall(cleaned_neg)
+    if len(neg_matches) >= 18:
+        findings.append(
+            LintFinding(
+                severity="ERROR",
+                code="M2-NEGATIVE-OVERLOAD",
+                message=f"Severe defensive negative bloat ({len(neg_matches)} prohibitive tokens) dilutes attention and triggers pink-elephant artifacts.",
+                evidence=", ".join(neg_matches[:8]),
+                fix_hint="Replace '严禁/绝不/never' checklists with concise positive choreography and clean state-matched refs.",
+            )
+        )
+    elif len(neg_matches) >= 10:
+        findings.append(
+            LintFinding(
+                severity="WARNING",
+                code="M2-NEGATIVE-OVERLOAD",
+                message=f"High defensive negative density ({len(neg_matches)} prohibitive tokens); MAGI-2 PE rules prefer positive visible states.",
+                evidence=", ".join(neg_matches[:6]),
+                fix_hint="Trim defensive prohibitions and rely on clean positive visual anchors.",
+            )
+        )
+
+    # 11. Per-shot action overload (WARNING if <=5.0s shot packs >=7 action clauses or >260 ZH chars)
+    for line in stripped.splitlines():
+        m_shot = TIMECODED_SHOT_RE.match(line.strip())
+        if m_shot:
+            t_start, t_end = float(m_shot.group(1)), float(m_shot.group(2))
+            dur = t_end - t_start
+            if 0 < dur <= 5.0:
+                parts = line.split("|")
+                action_seg = parts[2] if len(parts) >= 3 else line
+                zh_chars = len(re.findall(r"[\u4e00-\u9fff]", action_seg))
+                clauses = [c for c in re.split(r"[，,；;]|(?<!\d)[.。](?!\d)", action_seg) if len(c.strip()) > 3]
+                if len(clauses) >= 7 or zh_chars > 260:
+                    findings.append(
+                        LintFinding(
+                            severity="WARNING",
+                            code="M2-SHOT-ACTION-OVERLOAD",
+                            message=f"Short shot ({dur:.1f}s) packs {len(clauses)} clauses / {zh_chars} ZH chars; risk of rushed checklist motion.",
+                            evidence=line.strip()[:110],
+                            fix_hint="Limit <=5s shots to 1 primary continuous physical beat (or allocate >=5.5s).",
+                        )
+                    )
+
+    # 11b. Timeline contiguity & declared duration compatibility check (M2-TIMELINE-MISMATCH)
+    shot_windows = []
+    for line in stripped.splitlines():
+        m_shot = TIMECODED_SHOT_RE.match(line.strip())
+        if m_shot:
+            t_start, t_end = float(m_shot.group(1)), float(m_shot.group(2))
+            dur = t_end - t_start
+            shot_windows.append((t_start, t_end))
+            if dur < 1.2:
+                findings.append(
+                    LintFinding(
+                        severity="WARNING",
+                        code="M2-TIMELINE-MISMATCH",
+                        message=f"Sub-shot ({t_start:.1f}-{t_end:.1f}s = {dur:.1f}s) is too brief (<1.2s) for stable motion or readable UI.",
+                        evidence=line.strip()[:90],
+                        fix_hint="Allocate >=1.5s for UI flash inserts and >=3.0s for physical action beats.",
+                    )
+                )
+    if len(shot_windows) >= 2:
+        for idx in range(1, len(shot_windows)):
+            prev_end = shot_windows[idx - 1][1]
+            cur_start = shot_windows[idx][0]
+            if abs(prev_end - cur_start) > 0.15:
+                findings.append(
+                    LintFinding(
+                        severity="WARNING",
+                        code="M2-TIMELINE-MISMATCH",
+                        message=f"Timeline gap/overlap between sub-shot {idx} (ends {prev_end:.1f}s) and sub-shot {idx + 1} (starts {cur_start:.1f}s).",
+                        fix_hint="Keep sub-shot timestamps contiguous from 0.0s to total duration.",
+                    )
+                )
+        if dur_val is not None:
+            last_end = shot_windows[-1][1]
+            if abs(last_end - float(dur_val)) > 0.25:
+                findings.append(
+                    LintFinding(
+                        severity="ERROR",
+                        code="M2-TIMELINE-MISMATCH",
+                        message=f"Sub-shots end at {last_end:.1f}s but declared duration is {dur_val}s.",
+                        fix_hint="Update declared duration to match the sum of sub-shots, or rebalance sub-shot windows.",
+                    )
+                )
+
+    # 11c. Speech-rate coarse-math check (M2-SPEECH-TOO-FAST)
+    for m_sp in TIMED_SPEECH_RE.finditer(stripped):
+        t_start, t_end = float(m_sp.group(1)), float(m_sp.group(2))
+        dur = t_end - t_start
+        quote = m_sp.group(3)
+        if dur <= 0:
+            continue
+        zh_chars = len(re.findall(r"[\u4e00-\u9fff]", quote))
+        en_words = len(re.findall(r"[A-Za-z0-9']+", quote))
+        if zh_chars >= 6:
+            rate = zh_chars / dur
+            if rate > 7.5:
+                findings.append(
+                    LintFinding(
+                        severity="ERROR",
+                        code="M2-SPEECH-TOO-FAST",
+                        message=f"Speech window physically impossible: {zh_chars} ZH chars in {dur:.1f}s ({rate:.1f} chars/s > 7.5 max); causes chipmunk slurring/clipping.",
+                        evidence=quote[:60],
+                        fix_hint="Extend the speech window and total clip duration (normal ~3.5-4.8, urgent bursts ~5.5-6.8 chars/s).",
+                    )
+                )
+            elif rate > 5.5:
+                findings.append(
+                    LintFinding(
+                        severity="WARNING",
+                        code="M2-SPEECH-TOO-FAST",
+                        message=f"Fast pace ({zh_chars} ZH chars in {dur:.1f}s = {rate:.1f} chars/s) — valid if intentionally frantic/urgent; otherwise extend window for relaxed rhythm.",
+                        evidence=quote[:60],
+                        fix_hint="Keep if intentionally urgent/emotional, or widen window for unhurried cadence.",
+                    )
+                )
+        elif en_words >= 4:
+            rate = en_words / dur
+            if rate > 5.0:
+                findings.append(
+                    LintFinding(
+                        severity="ERROR",
+                        code="M2-SPEECH-TOO-FAST",
+                        message=f"Speech window physically impossible: {en_words} EN words in {dur:.1f}s ({rate:.1f} words/s > 5.0 max).",
+                        evidence=quote[:60],
+                        fix_hint="Extend shot window (normal ~2.2-2.6, urgent bursts ~3.5-4.2 words/s).",
+                    )
+                )
+            elif rate > 3.8:
+                findings.append(
+                    LintFinding(
+                        severity="WARNING",
+                        code="M2-SPEECH-TOO-FAST",
+                        message=f"Fast pace ({en_words} EN words in {dur:.1f}s = {rate:.1f} words/s) — valid if intentionally frantic/urgent; otherwise extend window.",
+                        evidence=quote[:60],
+                        fix_hint="Keep if intentionally urgent, or widen window for natural breath.",
+                    )
+                )
+
+    # 12. Billboard / shove-at-camera text risk (WARNING)
+    for m in BILLBOARD_TEXT_RE.finditer(stripped):
+        findings.append(
+            LintFinding(
+                severity="WARNING",
+                code="M2-BILLBOARD-TEXT-RISK",
+                message="Shove-at-camera / billboard screen directive detected; creates fake white-PPT prop look.",
+                evidence=m.group(0),
+                fix_hint="Attach an authentic mundane UI/document ref and film at a natural 30° chest-height reading angle.",
+            )
+        )
+
+    # 13. Subject-environment blending hint (INFO)
+    if len(img_ids) >= 2 and not BLENDING_CUE_RE.search(stripped):
+        findings.append(
+            LintFinding(
+                severity="INFO",
+                code="M2-BLENDING-HINT",
+                message="Multiple image refs used without explicit subject-environment integration cues (light wrap, contact shadows, bounce).",
+                fix_hint="Describe rim light wrap, shared shadow floor, and contact shadows to avoid cutout look.",
+            )
+        )
+
+    # 14. Realistic eye catchlight hint (INFO)
+    if EYE_ACTING_RE.search(stripped) and not EYE_CATCHLIGHT_RE.search(stripped):
+        findings.append(
+            LintFinding(
+                severity="INFO",
+                code="M2-EYE-CATCHLIGHT-HINT",
+                message="Close/medium character acting detected without explicit motivated corneal catchlights (写实眼神光).",
+                fix_hint="Add 'crisp realistic corneal catchlights matching the scene light' to prevent dead AI eyes.",
+            )
+        )
+
+    # 15. Info summary
     findings.append(
         LintFinding(
             severity="INFO",

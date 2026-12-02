@@ -77,6 +77,34 @@ FILTER_TRIGGER_RE = re.compile(
 
 NEGATIVE_PREFIX_CLAUSE_RE = re.compile(r"(?i)\bno\s+[a-z0-9_-]+(?:\s+[a-z0-9_-]+){0,3}")
 
+BILLBOARD_PROP_RE = re.compile(
+    r"(?i)(?:正面朝向镜头静止清晰显示|屏幕朝向镜头|screen\s+facing\s+camera\s+directly|giant\s+bold\s+text|大字显示)"
+)
+TINY_PROP_RE = re.compile(r"(?i)(?:吊牌|hangtag|sticker|贴纸|badge)")
+MACRO_DISPLAY_RE = re.compile(r"(?i)(?:微距|macro|特写|close-up|正面清晰|full[- ]frame)")
+INTEGRATION_CUE_RE = re.compile(
+    r"(?i)(?:light\s+wrap|contact\s+shadow|bounce|rim\s+light|silhouette\s+rim|轮廓光|接触阴影|环境反光|光影融合|阴影侧|阴面|冷暖反差)"
+)
+EYE_ACTING_RE = re.compile(
+    r"(?i)(?:close-up|medium(?:-close)?|face|eyes|smirk|smile|近景|特写|表情|笑容)"
+)
+EYE_CATCHLIGHT_RE = re.compile(
+    r"(?i)(?:catchlight|corneal|living\s+eyes|眼神光|眸光|眼底反光)"
+)
+DEFENSIVE_NEG_RE = re.compile(
+    r"(?i)(?:严禁|绝不|切勿|不得|不要|禁止|\bnever\b|\bdo\s+not\b|\bdon't\b|\bno\s+[a-z0-9_-]+)"
+)
+ALLOWED_STANDARD_NEG_RE = re.compile(
+    r"(?i)(?:no\s+music|no\s+background\s+music|no\s+subtitles|no\s+watermark|no\s+text\s+overlays?|lips?\s+(?:do\s+not|don't)\s+move|no\s+cuts|no\s+speed\s+ramps|no\s+repeated\s+frames|no\s+delayed\s+reveal|no\s+empty\s+establishing|无配乐|无水印|无字幕|无自动生成字幕|嘴唇[^\n]{0,12}不动|绝不越过|never\s+cross(?:es)?\s+(?:the\s+)?180)"
+)
+TIMECODED_SHOT_RE = re.compile(
+    r"(?m)^(?:-\s*)?\[?\s*(\d+(?:\.\d+)?)\s*[–-]\s*(\d+(?:\.\d+)?)\s*s\b[^\n]*"
+)
+TIMED_SPEECH_RE = re.compile(
+    r"(\d+(?:\.\d+)?)\s*[–-]\s*(\d+(?:\.\d+)?)\s*s[^\"\n“”]*[\"“]([^\"”\n]+)[\"”]"
+)
+DECLARED_DUR_RE = re.compile(r"(?im)^(?:FORMAT\s*:|时长\s*[:：]|duration\s*[:：])\s*[^\n]*?\b(\d{1,3})\s*(?:s|sec|seconds|秒)\b")
+
 EXPECTED_SECTIONS = [
     "SCENE CONTEXT",
     "ACTIVE REFERENCES",
@@ -284,7 +312,8 @@ def lint_prompt(
                 )
             )
 
-    # 12. Action Timing beat density check (WARNING if >4 sentences in one timecoded beat)
+    # 12. Action Timing beat density check (WARNING if >4 sentences in one timecoded beat,
+    #     or if a <=5.0s shot packs >=5 sequential action clauses or >260 ZH chars)
     for timing in _extract_sections(stripped, "ACTION TIMING"):
         beats = re.split(r"(?m)^(?=\d+(?:\.\d+)?\s*[–-]\s*\d+(?:\.\d+)?s)", timing)
         for beat in beats:
@@ -293,7 +322,7 @@ def lint_prompt(
                 continue
             # Strip trailing inline LENS CHECK marker before counting beat sentences
             b_clean = re.sub(r"\s*LENS CHECK\b[^\n]*$", "", b)
-            sentences = [s for s in re.split(r"[.!?]+(?:\s|$)", b_clean) if s.strip()]
+            sentences = [s for s in re.split(r"[.!?。！？]+(?:\s|$)", b_clean) if s.strip()]
             if len(sentences) > 4:
                 findings.append(
                     LintFinding(
@@ -305,13 +334,203 @@ def lint_prompt(
                     )
                 )
 
-    # 13. Structural coverage info
+    for line in stripped.splitlines():
+        m_shot = TIMECODED_SHOT_RE.match(line.strip())
+        if m_shot:
+            t_start, t_end = float(m_shot.group(1)), float(m_shot.group(2))
+            dur = t_end - t_start
+            if 0 < dur <= 5.0:
+                parts = line.split("|")
+                action_seg = parts[2] if len(parts) >= 3 else line
+                zh_chars = len(re.findall(r"[\u4e00-\u9fff]", action_seg))
+                clauses = [c for c in re.split(r"[，,；;]|(?<!\d)[.。](?!\d)", action_seg) if len(c.strip()) > 3]
+                if len(clauses) >= 7 or zh_chars > 260:
+                    findings.append(
+                        LintFinding(
+                            severity="WARNING",
+                            code="F-ACTION-OVERLOAD",
+                            message=f"Short shot ({dur:.1f}s) packs {len(clauses)} clauses / {zh_chars} ZH chars; risk of rushed checklist motion.",
+                            evidence=line.strip()[:110],
+                            fix_hint="Limit <=5s shots to 1 primary continuous physical beat (or give complex actions >=5.5s).",
+                        )
+                    )
+
+    # 12b. Timeline contiguity & declared duration compatibility check (F-TIMELINE-MISMATCH)
+    shot_windows = []
+    for line in stripped.splitlines():
+        m_shot = TIMECODED_SHOT_RE.match(line.strip())
+        if m_shot:
+            t_start, t_end = float(m_shot.group(1)), float(m_shot.group(2))
+            dur = t_end - t_start
+            shot_windows.append((t_start, t_end))
+            if dur < 1.2:
+                findings.append(
+                    LintFinding(
+                        severity="WARNING",
+                        code="F-TIMELINE-MISMATCH",
+                        message=f"Sub-shot ({t_start:.1f}-{t_end:.1f}s = {dur:.1f}s) is too brief (<1.2s) for stable motion or readable UI.",
+                        evidence=line.strip()[:90],
+                        fix_hint="Allocate >=1.5s for UI flash inserts and >=3.0s for physical action beats.",
+                    )
+                )
+    if len(shot_windows) >= 2:
+        for idx in range(1, len(shot_windows)):
+            prev_end = shot_windows[idx - 1][1]
+            cur_start = shot_windows[idx][0]
+            if abs(prev_end - cur_start) > 0.15:
+                findings.append(
+                    LintFinding(
+                        severity="WARNING",
+                        code="F-TIMELINE-MISMATCH",
+                        message=f"Timeline gap/overlap between sub-shot {idx} (ends {prev_end:.1f}s) and sub-shot {idx + 1} (starts {cur_start:.1f}s).",
+                        fix_hint="Keep sub-shot timestamps contiguous from 0.0s to total duration.",
+                    )
+                )
+        m_decl = DECLARED_DUR_RE.search(stripped)
+        if m_decl:
+            decl_dur = float(m_decl.group(1))
+            last_end = shot_windows[-1][1]
+            if abs(last_end - decl_dur) > 0.25:
+                findings.append(
+                    LintFinding(
+                        severity="ERROR",
+                        code="F-TIMELINE-MISMATCH",
+                        message=f"Sub-shots end at {last_end:.1f}s but declared duration is {decl_dur:.0f}s.",
+                        evidence=m_decl.group(0),
+                        fix_hint="Update declared duration to match the sum of sub-shots, or rebalance sub-shot windows.",
+                    )
+                )
+
+    # 12c. Speech-rate coarse-math check (F-SPEECH-TOO-FAST)
+    for m_sp in TIMED_SPEECH_RE.finditer(stripped):
+        t_start, t_end = float(m_sp.group(1)), float(m_sp.group(2))
+        dur = t_end - t_start
+        quote = m_sp.group(3)
+        if dur <= 0:
+            continue
+        zh_chars = len(re.findall(r"[\u4e00-\u9fff]", quote))
+        en_words = len(re.findall(r"[A-Za-z0-9']+", quote))
+        if zh_chars >= 6:
+            rate = zh_chars / dur
+            if rate > 7.5:
+                findings.append(
+                    LintFinding(
+                        severity="ERROR",
+                        code="F-SPEECH-TOO-FAST",
+                        message=f"Speech window physically impossible: {zh_chars} ZH chars in {dur:.1f}s ({rate:.1f} chars/s > 7.5 max); causes chipmunk slurring/clipping.",
+                        evidence=quote[:60],
+                        fix_hint="Extend the speech window and total clip duration (normal ~3.5-4.8, urgent bursts ~5.5-6.8 chars/s).",
+                    )
+                )
+            elif rate > 5.5:
+                findings.append(
+                    LintFinding(
+                        severity="WARNING",
+                        code="F-SPEECH-TOO-FAST",
+                        message=f"Fast pace ({zh_chars} ZH chars in {dur:.1f}s = {rate:.1f} chars/s) — valid if intentionally frantic/urgent; otherwise extend window for relaxed rhythm.",
+                        evidence=quote[:60],
+                        fix_hint="Keep if intentionally urgent/emotional, or widen window for unhurried cadence.",
+                    )
+                )
+        elif en_words >= 4:
+            rate = en_words / dur
+            if rate > 5.0:
+                findings.append(
+                    LintFinding(
+                        severity="ERROR",
+                        code="F-SPEECH-TOO-FAST",
+                        message=f"Speech window physically impossible: {en_words} EN words in {dur:.1f}s ({rate:.1f} words/s > 5.0 max).",
+                        evidence=quote[:60],
+                        fix_hint="Extend shot window (normal ~2.2-2.6, urgent bursts ~3.5-4.2 words/s).",
+                    )
+                )
+            elif rate > 3.8:
+                findings.append(
+                    LintFinding(
+                        severity="WARNING",
+                        code="F-SPEECH-TOO-FAST",
+                        message=f"Fast pace ({en_words} EN words in {dur:.1f}s = {rate:.1f} words/s) — valid if intentionally frantic/urgent; otherwise extend window.",
+                        evidence=quote[:60],
+                        fix_hint="Keep if intentionally urgent, or widen window for natural breath.",
+                    )
+                )
+
+    # 13. Billboard / shove-at-camera staging check (WARNING)
+    for m in BILLBOARD_PROP_RE.finditer(stripped):
+        findings.append(
+            LintFinding(
+                severity="WARNING",
+                code="F-BILLBOARD-PROP",
+                message="Billboard/shove-at-camera prop directive detected; breaks subtle visual storytelling.",
+                evidence=m.group(0),
+                fix_hint="Use an authentic mundane UI/document reference and film at a natural chest-height reading angle.",
+            )
+        )
+
+    # 14. Defensive negative-clause overload check (WARNING >=10, ERROR >=18)
+    cleaned_for_neg = ALLOWED_STANDARD_NEG_RE.sub("", stripped)
+    neg_matches = DEFENSIVE_NEG_RE.findall(cleaned_for_neg)
+    if len(neg_matches) >= 18:
+        findings.append(
+            LintFinding(
+                severity="ERROR",
+                code="F-NEGATIVE-OVERLOAD",
+                message=f"Severe defensive negative bloat ({len(neg_matches)} prohibitive tokens) triggers pink-elephant artifacts and starves cinema direction.",
+                evidence=", ".join(neg_matches[:8]),
+                fix_hint="Replace '严禁/绝不/never' checklists with concise positive choreography and clean state-matched reference images.",
+            )
+        )
+    elif len(neg_matches) >= 10:
+        findings.append(
+            LintFinding(
+                severity="WARNING",
+                code="F-NEGATIVE-OVERLOAD",
+                message=f"High defensive negative density ({len(neg_matches)} prohibitive tokens); prefer positive state descriptions.",
+                evidence=", ".join(neg_matches[:6]),
+                fix_hint="Trim defensive prohibitions and use clean positive visual anchors.",
+            )
+        )
+
+    # 15. Tiny prop scale-risk check (WARNING)
+    if TINY_PROP_RE.search(stripped) and MACRO_DISPLAY_RE.search(stripped) and not re.search(r"(?i)(?:4\s*[×x]\s*7\.5|4\s*[×x]\s*8\.5|true[- ]scale|human[- ]scale|真实比例|小尺寸)", stripped):
+        findings.append(
+            LintFinding(
+                severity="WARNING",
+                code="F-PROP-SCALE-RISK",
+                message="Small prop (<20cm) paired with macro/close-up wording without explicit real-world scale anchor.",
+                fix_hint="Attach a true-scale-in-context reference sheet and state real physical dimensions relative to collar/hand.",
+            )
+        )
+
+    # 16. Subject-environment integration cue check (INFO)
+    if re.search(r"(?i)(?:@char_|@loc_|\{\{Node\s+i-)", stripped) and not INTEGRATION_CUE_RE.search(stripped):
+        findings.append(
+            LintFinding(
+                severity="INFO",
+                code="W-INTEGRATION-CUE",
+                message="Character/location refs used without explicit subject-environment blending cues (light wrap, contact shadow, bounce).",
+                fix_hint="Add rim light wrap, shared shadow floor, and boot/body contact shadows to prevent cutout compositing.",
+            )
+        )
+
+    # 17. Realistic eye catchlight hint (INFO)
+    if EYE_ACTING_RE.search(stripped) and not EYE_CATCHLIGHT_RE.search(stripped):
+        findings.append(
+            LintFinding(
+                severity="INFO",
+                code="W-EYE-CATCHLIGHT-HINT",
+                message="Close/medium character acting detected without explicit motivated corneal catchlights (写实眼神光).",
+                fix_hint="Add 'crisp realistic corneal catchlights reflecting the scene light' to prevent dead AI eyes.",
+            )
+        )
+
+    # 18. Structural coverage info (prose & timed multi-shot shapes are equally valid)
     present = [sec for sec in EXPECTED_SECTIONS if re.search(rf"(?im)^{re.escape(sec)}\b", stripped)]
     findings.append(
         LintFinding(
             severity="INFO",
             code="COVERAGE",
-            message=f"Matched {len(present)}/{len(EXPECTED_SECTIONS)} director sections: {', '.join(present) if present else 'none (prose mode)'}.",
+            message=f"Matched {len(present)}/{len(EXPECTED_SECTIONS)} optional director headers (prose & multi-shot shapes are valid without all headers).",
         )
     )
 

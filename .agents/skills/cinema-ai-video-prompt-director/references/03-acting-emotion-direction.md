@@ -29,6 +29,7 @@ Never write `"she is sad"` or `"he is furious"`. Translate emotions into **muscl
 | **Hidden Guilt / Lying** | Over-corrected casual posture; micro-delay (`0.3s`) before answering; brief flick of eyes away from partner's face to an inanimate object mid-sentence, then forced eye contact held a fraction too long; subtle self-touch (thumb rubbing knuckle). |
 | **Controlled Menace** | High stillness, near-zero head movement, slow economical motions; lowered speaking volume (never shouting); deliberate long pause before answering; unhurried weight shift into the partner's personal space (`<1m`). |
 | **Forced Humor as Armor** | Dry half-smile engages only the corners of the mouth without reaching the eyes; breath pushes out in a silent nasal scoff (zero audible laugh unless scripted); posture stays rigid even while delivering a light line. |
+| **Suppressed Opportunistic Glee** *(得利暗爽笑)* | Lips press tight trying to hold a straight face while **one mouth corner twitches upward asymmetrically**; **eyes narrow slightly with shrewd, self-interested calculation** (NEVER wide naive warmth); tiny silent nasal exhale or inner-lip bite holding back a grin before snapping back to a polite neutral mask. |
 | **Awkward Tenderness** | Hand starts to reach out, pauses mid-air, redirects to adjust a collar or hand over an object instead; gaze drops briefly to the object then flicks up to check partner's reaction; softer breath, reduced vocal volume. |
 | **Silent Betrayal** | Listening face freezes mid-partner's sentence (assessment beat); one hard reset-blink; facial muscles drain of warmth while posture stays upright; `INNER (unspoken): "They knew the whole time."` |
 
@@ -39,7 +40,7 @@ Never write `"she is sad"` or `"he is furious"`. Translate emotions into **muscl
 Dead, glassy, unblinking eyes are the #1 tell of AI video. Every close-up and medium shot **must** include ocular life:
 - **Micro-Saccades & Gaze Targeting**: Eyes subtly scan between partner's eyes, hands, and room anchors—never frozen like a mannequin stare.
 - **Phased Blink Sequences**: Tie blinks to mental beats, e.g., `one lazy blink → a quick DOUBLE-BLINK as the words land → one HARD reset-blink`.
-- **Live Catchlights**: Explicitly specify `wet living eyes with clear specular catchlights` (even on dark irises or shadowy faces).
+- **Live Catchlights (`写实眼神光`)**: Every close-up and medium shot **must** specify crisp, physically motivated specular catchlights inside living wet irises reflecting the **actual scene light** (pale overcast sky, dawn horizon, car window frame, or practical lamp—never dead matte eyes and never artificial studio ring-light circles).
 - **Eyes Lead Thought**: Always move the eyes to the target **a fraction of a second before** the head or shoulders turn.
 - **Controlled Stillness ≠ Freeze**: Even for a predator-calm character, write rare slow deliberate blinks and subtle pupil focus shifts rather than `"unmoving stare"`.
 
@@ -56,6 +57,10 @@ Dead, glassy, unblinking eyes are the #1 tell of AI video. Every close-up and me
    - Include an **assessment pause** (`0.3–0.8s`) after major news before speaking.
    - **Emotional inertia**: Breath and trembling hands do not snap back to calm the instant a tense event ends—carry that physical residue into the close of the shot.
    - **Ensemble Wave**: Group reactions travel in a staggered wave (Person A reacts → half-beat later Person B → Person C stays flat), never synchronized like backup dancers.
+6. **Targeted Action, Addressed Dialogue & Causal Reaction Completion**:
+   - **Targeted Tactile Intent**: Every physical prop action must show real weight, resistance, and goal (shifting snack pouches aside with real crinkle, pressing a stiff cargo flap flat with palm weight)—never aimless patting or vague "organizing".
+   - **Addressed Dialogue (`说话有明确对象`)**: Every spoken line must name its concrete addressee, spatial eye-line/torso orientation, and distance-appropriate vocal projection (calling toward the driver's window 3 meters ahead, never shouting aimlessly into empty air).
+   - **Causal Reaction Beat**: Whenever Character A touches, pats, or intervenes on Character B, always script Character B's unmistakable `0.6–1.2s` reaction beat (startled pause, eyes flicking, looking back over shoulder in surprise) rather than leaving them frozen mid-task.
 
 ---
 
@@ -87,9 +92,9 @@ Paste verbatim **ONLY inside the `AUDIO` block** on shots where the character sp
 
 ---
 
-## 6. States, Not Transitions & The 0–5 Performance Self-Check
+## 6. Key Pivot States (`Start → Process Pivot → End`) & The 0–5 Performance Self-Check
 
-- **States, Not Transitions**: Video models collapse on `"reaches into pocket, pulls out key, fumbles, inserts into lock"`. Write `"already holding the key at the keyhole, knuckles white, twisting sharply"`—chain **states** beat-by-beat.
+- **Key Pivot States (Not Blind Jumps, Not Trivial Wind-Up Fluff)**: Video models smear on 5-step trivial wind-ups (`"reaches into pocket, pulls out key, fumbles, aligns, inserts"`), **AND** fail on blind Start→End jumps where topology/hand-state changes (`"holding flask → tucks collar tag"` vanishes the flask). Always chain **Start State → 1–2 non-obvious key intermediate pivot states → Settled End State** (e.g., `clamps flask under armpit → tucks collar tag → reclaims flask`; `hands freeze → eyes flick → turns back in surprise`).
 - **Scale Check (Aim for 4+ on Hero Shots)**:
   - `0–2`: Lines recited / generic emotional face / dead eyes / synchronized reactions / no business. *(Rewrite before shipping!)*
   - `3`: Clear objective, beats, listening, plausible body—missing subtext.
@@ -99,3 +104,11 @@ Paste verbatim **ONLY inside the `AUDIO` block** on shots where the character sp
   - *Face mugging/overacting?* → Delete emotion words; shrink movement on close-ups (`only eyes and breath move`); give hands physical business.
   - *Blank waiting for cue?* → Start listener's micro-reaction mid-way through partner's line.
   - *Stillness turned into frozen mannequin?* → Replace `"nobody moves"` with `"posture holds taut, chest rising in slow shallow breaths, natural blinks and live eye focus maintained"`.
+
+---
+
+## 7. Silent Storytelling, Restraint & The Anti-Billboard Law (静默叙事 · 含蓄收敛 · 反大字报)
+
+- **The Mute-Test Principle**: Strong acting and clear blocking must communicate tension, deceit, status, and comedy **even with audio muted**. Do not over-explain visual gags through redundant dialogue or wall-to-wall voiceover.
+- **Understated Natural Discovery + Brief `1.0–1.8s` Flash Inserts (`点到为止`)**: Present story clues at **real-world scale and natural human viewing angles**. When the audience genuinely needs to register specific phone text or an on-screen interaction (like deleting a WeChat message), insert a **brief `1.0–1.8s` natural POV/OTS close-up flash** anchored to an authentic UI / micro-interaction reference image, then cut right back to the actor's face—avoiding both unreadable distant phones and giant white-screen billboards.
+- **Deadpan Sincerity & Comedic Silence**: Characters in grounded comedy treat absurd behavior completely seriously (carefully smoothing a hotel towel on a luxury car floor mat, quietly tucking a friend's tag back in without breaking stride). Protect those silent physical beats by ending any preceding voiceover **before** the visual-gag cut, leaving clean diegetic Foley and natural silence.

@@ -22,12 +22,23 @@ Respond in the **user's language** for explanations, tables, and guidance; write
 
 ## Core Production Axioms
 
-1. **Assets First, Always**: A video model has no cross-shot memory. Never ship a multi-shot or character-critical video prompt without first assessing its **Reference Dependencies** and providing prompts to build/lock missing assets.
-2. **Behavior Under Pressure, Not Emotion Adjectives**: Never write `"sad"`, `"angry"`, `"shocked"`. Translate inner intention into observable muscle tension, breath, proxemics, interrupted physical business, and live **Eye Life** (saccades, blink sequences, catchlights, eyes-lead-thought).
-3. **Geography Before Style**: Lock exact subject count (`EXACT N CHARACTERS`), pure-space `GEO SPATIAL LAYOUT`, `frame-LEFT / frame-RIGHT` screen coordinates, and physical landmark proximity (`within 1 meter`, `hand planted on...`) before adding camera mood or film texture.
-4. **Optics by FOV & Visual Outcome**: Control lenses via **diagonal FOV degrees (`8°–135°`, including `12°` extreme close-up and `63°` classic wide-normal) + physical distance + visible optical behavior**, never relying on `mm` / `f-stop` / brand metadata alone. A paired notation such as `47° [50mm]` is acceptable when the FOV degree stays primary.
-5. **States, Not Transitions & One Variable Per Fix**: Describe characters **already inside** an action state (`mid-swing`, `gripping`), never long wind-up chains. When iterating on a failed clip, diagnose the exact layer and change **one variable at a time**.
-6. **Hygiene & IP Discipline**: Never write numeric ages in any language (`20yo`, `18岁`)—use observable physical/biographical cues (`weathered adult`, `lean young-adult frame`). Never fabricate unverified facts or copy third-party copyrighted characters/assets into user projects.
+1. **Paradigm-First, Not Template-Rigid**: Never force rigid ALL-CAPS boilerplate or arbitrary single-shot splits when a clean timed multi-shot sequence (`10–30s`, 2–5 cuts) or lean cinematic prose serves the scene better. Judge every prompt by the **9 Core Cinema Paradigms**:
+   1. *Human behavior truth* (authentic posture, eye-line, **targeted actions & addressed dialogue** with a concrete listener—never aimless shouting)
+   2. *Physical common sense* (gravity, vehicle exhaust/door mechanics, anatomy, **held-object permanence**: clamp under arm / transfer / set down → act → reclaim; never vanish held items)
+   3. *Character & prop scale accuracy* (real-world sizes relative to hands/bodies)
+   4. *Environment & state consistency* (weather, vehicle interior/exterior, prop state)
+   5. *Reasonable, sufficient action duration* (**bottom-up sub-shot coarse-math**: `T_shot ≥ max(T_physical, T_speech + 0.5s) + 0.3s`, ZH `~3.5–4.2 chars/s`, EN `~2.2–2.6 words/s` as a **headroom/anti-compression floor—never forcing uniform speech speed**, preserving slow drawls, pauses, and urgent bursts; after adding sub-shots, sum every sub-shot honestly to set total clip duration or split into 2 clips)
+   6. *Before/after logical coherence* (cause-and-effect across beats and cuts, **epistemic/timeline information hygiene** so UI/dialogue never spoils unhappened future events, and **causal reaction beats** whenever someone touches/intervenes on another character)
+   7. *Fluent, natural performance* (continuous business, deadpan sincerity, subtext-matched micro-expressions, and **motivated realistic corneal catchlights / 写实眼神光** reflecting the scene's actual light)
+   8. *Realistic, natural lighting & shadow* (single motivated source, shadow-side camera)
+   9. *Subject-environment integration / anti-compositing* (light wrap, shared shadow floor, contact shadows, shared air/haze—never "Photoshopped" cutouts)
+2. **Assets First, Always (Consistency Over Ref-Count Rationing)**: A video model has no cross-shot memory. **Never skimp on reference image count** within the model's native quota—consistency and accuracy come first. Always build/attach **operational vehicle/container states** (doors open, trunk packed), **true-scale-in-context small props**, **authentic everyday UI reading AND micro-interaction operation states** (e.g., WeChat long-press delete popup), and **detachable-prop-free base character sheets**.
+3. **Subtle Visual Storytelling & Anti-Billboard Restraint (含蓄收敛 · 反大字报)**: Strong acting communicates even without dialogue. Show clues and gags through natural discovery framing, peripheral details, and **brief `1.0–1.8s` natural POV/OTS close-up flash inserts (特写快速闪过)** anchored to real UI/micro-interaction refs—never oversized props or giant white-screen text shoved straight into the lens.
+4. **Behavior Under Pressure, Not Emotion Adjectives**: Never write `"sad"`, `"angry"`, `"shocked"`. Translate inner intention into observable muscle tension, breath, proxemics, interrupted physical business, and live **Eye Life** (saccades, blink sequences, catchlights, eyes-lead-thought).
+5. **Geography Before Style**: Lock exact subject count (`EXACT N CHARACTERS`), pure-space `GEO SPATIAL LAYOUT`, `frame-LEFT / frame-RIGHT` screen coordinates, and physical landmark proximity (`within 1 meter`, `hand planted on...`) before adding camera mood or film texture.
+6. **Optics by FOV & Visual Outcome**: Control lenses via **diagonal FOV degrees (`8°–135°`, including `12°` extreme close-up and `63°` classic wide-normal) + physical distance + visible optical behavior**, never relying on `mm` / `f-stop` / brand metadata alone. A paired notation such as `47° [50mm]` is acceptable when the FOV degree stays primary.
+7. **Key Pivot States (Start → Process Pivot → End) & Concise Positive Choreography**: For any non-trivial motion of a **person, animal, or object**, specify **Start State → 1–2 critical intermediate pivot states → Settled End State** (avoiding both blind Start→End jumps that vanish props/break physics AND 5+ trivial micro-step wind-up checklists). Write concise positive direction instead of sprawling defensive prohibition walls (`严禁/绝不/never`). When iterating on a failed clip, diagnose the exact layer and change **one variable at a time**.
+8. **Hygiene & IP Discipline**: Never write numeric ages in any language (`20yo`, `18岁`)—use observable physical/biographical cues (`weathered adult`, `lean young-adult frame`). Never fabricate unverified facts or copy third-party copyrighted characters/assets into user projects.
 
 ---
 
@@ -60,34 +71,34 @@ Execute Stages 1–4 internally before emitting Stage 5.
    - **MAGI-2** (`1080p @ 25fps`, 20-asset Omni-Reference, 4–30s timed shotlists) → `magi2-prompt-optimizer`.
    - Seedance 2.0, Kling, Veo, Sora, Runway, Wan, and Vidu stay inside this skill's adapter table.
 
-### Stage 2: Reference Dependency Assessment (MANDATORY)
-Consult [01-reference-dependency-matrix.md](./references/01-reference-dependency-matrix.md) for every shot or script:
+### Stage 2: Reference Dependency Assessment (MANDATORY — Consistency First)
+Consult [01-reference-dependency-matrix.md](./references/01-reference-dependency-matrix.md) for every shot or script. **Consistency & accuracy come first—do NOT artificially ration or cap reference image count** when multiple state anchors are needed:
 1. Evaluate all **8 Reference Asset Types** and classify each as `P0 (Must-Have)`, `P1 (Recommended)`, or `P2 (Optional)`:
-   - Character Identity Base (**Headless-Front 3-Panel Sheet**: headless front full-body + back full-body + large 3/4 face portrait on neutral flat grey)
+   - Character Identity Base (**Headless-Front 3-Panel Sheet**: headless front full-body + back full-body + large 3/4 face portrait on neutral flat grey; **strictly free of detachable toggle-props** such as sunglasses, held phones, or tucked tags)
    - Character State Variant (wet, wounded, bloodied, changed wardrobe, prop-active — split as separate `@tag`; use dual `BEFORE` + `AFTER` refs for mid-shot transformations)
    - Location Spatial Plate (**3/4-angle view** with fixed spatial anchor + single light logic; + Reverse Angle via mirrored edit or empty-walkthrough capture)
-   - Prop Multi-State Sheet (neutral product studio view; clean / damaged / hidden states)
+   - Hero Vehicle & Container Operational State Plates (whenever a shot shows **doors open**, **tailgate/trunk open**, **packed luggage/specialty snacks**, or **interior-to-exterior threshold**—never expect the video model to invent open/packed interiors from a closed 3-view)
+   - Prop Multi-State, True-Scale & UI Micro-Interaction Sheets (neutral studio view for large props; **human-hand/garment scale-in-context** for `<20cm` props like tags/cards; **authentic everyday UI reading AND operation-state anchors** such as WeChat long-press delete menus—never blank white-screen billboards, and never containing future-plot spoilers)
    - Crowd Variety Lineup Sheet (anti-clone-army pool for >3 background people)
    - First / Last Keyframe Still (complex opening pose, strict symmetry, text/signage, or Start-Frame I2V)
-   - Motion / Camera Reference Clip (repeatable signature camera rhythm)
-   - Palette / Mood Reference (strict color grade lock)
-2. Assign an explicit `inherit` + `exclude` scope to every reference (e.g., location refs must explicitly exclude framing, camera angle, and start-frame override).
+   - Motion / Camera Reference Clip & Palette / Mood Reference
+2. Assign a **concise, positive** `inherit` + `exclude` scope to every reference (e.g., location refs exclude framing, camera angle, and start-frame override; avoid bloated negative checklists).
 3. For every missing `P0` / `P1` asset, generate a **ready-to-use Reference Image Generation or Surgical-Edit Prompt** (`CHANGE` / `PRESERVE EXACTLY` / `ONLY CHANGE`) with model routing hints (`Soul 2.0 / AI Cast` for characters, `Soul Cinema` for 21:9/cinematic locations, `NBP / GPT Image 2` for props & edits).
 
-### Stage 3: 5-Pillar Quality Engineering
-Build the prompt using the modules appropriate to the target model ([02-video-prompt-architecture.md](./references/02-video-prompt-architecture.md)):
-1. **Spatial & Continuity Lock**: `SCENE CONTEXT` (`EXACT N CHARACTERS — NO DUPLICATES`) → `ACTIVE REFERENCES` → pure-space `GEO SPATIAL LAYOUT` (`frame-LEFT/RIGHT`, 180° axis side, meters) → `FIRST FRAME AND SPATIAL BLOCKING` (every required subject present at frame one; consider 1s wide lock for multi-character setups).
-2. **Acting & Emotion Depth** ([03-acting-emotion-direction.md](./references/03-acting-emotion-direction.md)): Translate emotions to muscles, breath, center of gravity, proxemics, physical **Business** + **Interrupted-Action** accent, **Eye Life**, **States-not-Transitions**, and Level 4–5 **Two-Truths** subtext.
-3. **Optics & Camera** ([04-optics-lighting-physics-audio.md](./references/04-optics-lighting-physics-audio.md)): Pick FOV (`8°/18°/29°/47°/84°/107°/135°`) matching shot content + observable outcome phrases + **one** physical camera movement with explicit `camera_start`, `camera_path`, and `camera_end`.
-4. **Lighting, Color & Physics**: Single motivated light source, camera on **shadow side**, exposure priority, material-specific responses, optional derived `60:30:10` palette, full physical causality chain (`Trigger → Prep → Force → Contact → Recoil/Env Feedback → Settled End State`).
-5. **Audio & Dialogue Isolation**: Keep speech and voice descriptors **strictly inside `AUDIO`**. Paste locked Voice descriptor verbatim ONLY for speaking characters; silent characters have closed mouths. End with `Diegetic SFX only. No music. No subtitles.` (unless music is explicitly requested).
+### Stage 3: 5-Pillar Quality Engineering (9 Core Paradigms)
+Build the prompt using the structure best suited to the target model ([02-video-prompt-architecture.md](./references/02-video-prompt-architecture.md))—supporting both single takes and **timed multi-shot sequences (`10–30s`)**—ensuring all 9 Core Paradigms hold:
+1. **Spatial & Continuity Lock**: `SCENE CONTEXT` (`EXACT N CHARACTERS — NO DUPLICATES`) → lean positive `ACTIVE REFERENCES` → pure-space `GEO SPATIAL LAYOUT` (`frame-LEFT/RIGHT`, 180° axis side, meters) → `FIRST FRAME AND SPATIAL BLOCKING` (every required subject present at frame one; honest seconds per action).
+2. **Acting, Restraint & Silent Storytelling** ([03-acting-emotion-direction.md](./references/03-acting-emotion-direction.md)): Translate emotions to muscles, breath, center of gravity, proxemics, physical **Business** + **Interrupted-Action** accent, **Eye Life**, **States-not-Transitions**, Level 4–5 **Two-Truths** subtext, and **understated Anti-Billboard visual discovery**.
+3. **Optics & Camera** ([04-optics-lighting-physics-audio.md](./references/04-optics-lighting-physics-audio.md)): Pick FOV (`8°/18°/29°/47°/84°/107°/135°`) matching shot content + observable outcome phrases + **one** physical camera movement per cut with explicit `camera_start`, `camera_path`, and `camera_end`.
+4. **Lighting, Subject-Environment Integration & Physics**: Single motivated light source, camera on **shadow side**, explicit **light wrap, shared shadow floor, contact shadows, and shared atmospheric depth** so subjects never look pasted onto backgrounds; plus full physical causality and mechanical common sense.
+5. **Audio & Dialogue Isolation**: Keep speech and voice descriptors **strictly inside `AUDIO`**. Paste locked Voice descriptor verbatim ONLY for speaking characters; silent characters have closed mouths; end voiceovers cleanly before silent comedy cuts. End with `Diegetic SFX only. No music. No subtitles.` (unless music is explicitly requested).
 
-### Stage 4: Silent Pre-Send Audit (20-Point Gate)
+### Stage 4: Silent Pre-Send Audit (9-Paradigm & 20-Point Gate)
 Before delivering, verify every item in [05-qa-audit-and-iteration-playbook.md](./references/05-qa-audit-and-iteration-playbook.md). If shell access is available and you wrote a prompt file, run the portable preflight linter:
 ```bash
 python3 .agents/skills/cinema-ai-video-prompt-director/scripts/lint_video_prompt.py --file <prompt_path>
 ```
-Fix all `ERROR` findings (numeric ages, context leakage, conflicting camera moves, raw ungrounded emotions, negative bloat, missing audio boundary) before replying.
+Fix all `ERROR` findings (numeric ages, context leakage, conflicting camera moves, negative overload, missing audio boundary) and review warnings (billboard staging, beat action overload, scale risk) before replying.
 
 ### Stage 5: Standardized Deliverable Package
 Format the output cleanly using [shot-package-template.md](./templates/shot-package-template.md):

@@ -64,6 +64,15 @@ Name **material + finish + light interaction** so skin, cloth, and metal do not 
 - **Glass / Liquid**: refracts background, surface smudges/condensation, parabolic droplet arcs.
 - **Weather Must Interact With World**: Rain darkens ground and coats hair; wind moves hair, coat hems, rain, and dust in **one consistent direction** at different weights/delays; fog/haze lowers background contrast relative to foreground.
 
+### 3.4 Subject-Environment Integration & Anti-Compositing Law (人物与环境自然融合 · 杜绝P图感)
+When combining studio character sheets with outdoor or interior location plates, explicitly specify 4–5 physical integration cues so subjects never look "Photoshopped" onto the background:
+1. **Environmental Light Wrap & Rim Bleed**: Strong sky/horizon/practical light wraps softly around hair edges, coat shoulders, and fabric folds.
+2. **Shared Shadow Floor & Color Bounce**: Subjects inside shade or dark vehicle cabins receive the same cool sky-blue or dim interior bounce across skin midtones as surrounding surfaces.
+3. **True Physical Contact Shadows & Surface Compression**: Boots plant dark contact shadows into gravel/mud/snow; seated weight compresses leather bolsters; fingers indent cloth or rest firmly on metal.
+4. **Shared Atmospheric Depth & Cold Air**: Cold breath vapor, fine airborne dust/mist, and matched foreground-to-background contrast.
+5. **Matched Optical Sharpness & DOF Falloff**: Subject edges share the same lens softness and 180-degree shutter motion blur as nearby props at the same focal distance.
+6. **Environment-Matched Corneal Catchlights (`写实眼神光`)**: Actors' eyes carry crisp, physically motivated reflections of the actual outdoor sky, snow-peak glow, window frame, or practical lamp—never dead matte eyes or studio ring lights.
+
 ---
 
 ## 4. Physical Causality Chain & Kinetic Combat Rules
@@ -71,6 +80,12 @@ Name **material + finish + light interaction** so skin, cloth, and metal do not 
 Every physical action must follow a causal chain:
 `Trigger → Weight Shift / Prep → Force → Physical Contact → Recoil & Environmental Feedback → Settled End State`
 
+- **Physical & Mechanical Common-Sense Check**: Vehicle exhaust exits rear/side tailpipes, never the front grille; seated legs remain inside their own driver/passenger footwell; doors swing on accurate hinge sides; small paper tags and fabric react lightly to wind and gravity rather than floating rigidly.
+- **Start → 1–2 Key Pivot State(s) → End Across Subjects**:
+  - *Human*: `holds silver flask in right hand → clamps flask under left armpit to free right fingers → reclaims flask into right hand`.
+  - *Animal*: `yak grazes by road → lifts head and flares nostrils toward scent → shifts weight onto front hooves and turns shoulder before stepping forward`.
+  - *Object / Fluid*: `exhaust pulses from rear-left tailpipe → curls outward against cold dawn air → disperses rightward`; `tailgate swings on left hinges → compresses rubber seal on latch`.
+- **Held-Object Permanence**: Whenever a character holding a cup, phone, or bag needs their hand for another action, explicitly script the hand-freeing chain (`clamp under arm / transfer / set down → act → reclaim`) so held props never vanish mid-shot.
 - **Walking / Running**: Specify `heel strike, hip weight transfer, grounded foot pressure, opposing arm swing, torso lean` (`no frictionless gliding`).
 - **Heavy Props / Weapons**: Specify inertia and wrist/shoulder drag (`blade/shield carries real mass, swings a beat behind torso turn`).
 - **Action/Combat Damage Signals (Critical)**: If a strike lands, specify exact visual evidence on impact (`bright metallic sparks + black fluid spray on armor impact`, `head snaps sideways with airborne droplets`, `dust plume rises on heavy boot plant`).
@@ -88,6 +103,7 @@ Every physical action must follow a causal chain:
    - Explicitly list: `All other characters keep lips completely still. No ad-libs, no extra breaths or chuckles outside scripted dialogue.`
    - Always close with: `Diegetic SFX only — [list 2–3 grounded room/prop sounds]. Ambient bed dips cleanly under speech. No music. No subtitles.` (Omit `"No music"` only if the user explicitly wants generated BGM.)
 4. **Phonetic Pronunciation Lock**: For non-English lines, regional accents, or invented proper nouns, add a syllable guide and a mispronunciation guard right after the quoted line, e.g. `Phonetic: "kah-BAHL-toh" — three syllables ending in "-alto" like "salto", never "kobelio".` Keep the quoted line itself in the target language.
-5. **Dialogue-Action Timing Budget**: Real speech runs ~2.2–2.8 words/second. Never cram 25 words into a 4-second clip alongside complex stunts.
-6. **Cross-Cut Emotional Glue**: When a shot directly answers the previous clip's line, add inside `AUDIO`:
+5. **Dialogue-First Duration Scaling & Colloquial Rhythm**: Real speech runs ~`3.5–4.5` ZH chars/s or `2.2–2.8` EN words/s with natural breaths. **Never butcher colloquial lines or rhetorical comebacks (`反问句`) into robotic fragments just to hit a short clip target—extend the shot/clip duration** so the line lands with real human cadence.
+6. **Addressed Vocal Projection**: Always bind every spoken line to its concrete addressee, eye-line/torso angle, and distance-accurate volume (intimate murmur vs 3m directed call toward the driver's window—never aimless shouting).
+7. **Cross-Cut Emotional Glue**: When a shot directly answers the previous clip's line, add inside `AUDIO`:
    `Prior audio context only, not visual content: "[last 3–5 words of previous shot]." Listener reacts before answering.`

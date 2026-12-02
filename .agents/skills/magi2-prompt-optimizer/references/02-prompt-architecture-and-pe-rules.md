@@ -31,34 +31,44 @@ Verified directly from `SandAI-org/MAGI-2-preview` (`inference/prompt_enhancemen
   - Simple gesture / short object move: **`1.5–2.2s`**
   - Pick up, hand-off, jump, throw, turn, vehicle maneuver: **`2.0–3.5s`**
   - Legible in-frame text: hold nearly static facing camera for **`≥ 1.0s`**
+- **Universal Motion Rule (`Start → 1–2 Key Pivot States → Settled End State`)**: Because of MAGI-2's Alignment Tax, never jump blindly from Start to End across a topology, occlusion, contact, or behavioral gap for a **human, animal, or object/fluid**—always anchor **1–2 non-obvious intermediate process states** (e.g., `clamp cup under arm → tuck tag → reclaim cup`; `yak lifts head, flares nostrils, shifts weight onto front hooves → steps forward`; `slide snack pouches aside → press carpet flap flush → drag tote over seam`; `exhaust pulses → curls in cold air → disperses rightward`). Cap at `1–2` critical pivots per beat to prevent 5+ micro-step temporal smearing.
 - **Auto-Downgrade High-Risk Shots**: When facing `>2` interacting characters, fine finger work, glass/liquid refraction, fire/smoke, crowds, or sprinting, simplify to: **1 primary action + 1 active subject + static/steady side-tracking camera + deeper DOF + staggered sequential actions**.
 
 ---
 
-## 3. Precision Long-Form (`10–30s`) Architecture `[T1·官方]` `[T2·热门原词]`
+## 3. Precision Multi-Shot & Long-Form (`10–30s`) Architecture `[T1·官方]` `[T2·热门原词]`
 
-For clips `>15s`, choose ONE: **Timed Hard-Cut Shot List** OR **Single Take with Foreground Occlusion Hidden Wipes**. Empirical measurements show MAGI-2 achieves **`0.03–0.16s` average timestamp cut accuracy** on explicit timecodes `[T2·热门原词]`.
+Timed multi-shot sequences (`2–5` hard cuts across `10–30s`) are a proven core strength of MAGI-2 (`T1-D`, `T1-E`, `T1-G`, `T2-B`)—**do NOT dogmatically split every scene into isolated 5–6s single shots**. Instead, enforce **honest per-shot action budgets, state-matched anchors, and lean positive direction**. Empirical measurements show MAGI-2 achieves **`0.03–0.16s` average timestamp cut accuracy** on explicit timecodes `[T2·热门原词]`.
 
-### Industrial Long-Form Section Order `[T2·热门原词]`
+### Industrial Multi-Shot Section Order (Flexible — Lean Prose or Dual-Layer)
 1. **Specs Header**: Duration, aspect ratio, `25fps`, cut count or one-take, overall film look & lens feel.
-2. **`ACTIVE REFERENCES`**: Bind `@Image N` / `@Video N` / `@Audio N` roles and explicit exclusions.
-3. **`LOCATION MAP & AXIS LOCK`**: Lock left/right positions (never cross the 180° axis), travel direction (e.g., always left-to-right), and dynamic front-vs-backlight logic as orientation changes.
-4. **Timecoded `TIMELINE`**:
-   - Format: `[00.0–03.5s] Shot N | Framing & Camera | Action & Causal Result | Exact Event Anchor (e.g., 【精确事件①：02.4s】) | Cut Type (Hard Cut / Action Match)`
-   - **Main shots `≥ 3.0s`**; macro insert shots **`1.0–1.5s`** `[T1·官方]`.
+2. **`ACTIVE REFERENCES` (Lean & Positive)**: 1–2 crisp lines per `@Image N` / `{{Node ...}}` / `@Audio N` declaring what it locks and brief exclusions. Avoid 2,000-char `严禁/绝不` checklists.
+3. **`LOCATION MAP & AXIS LOCK`**: Lock left/right positions (never cross the 180° axis), travel direction, and **subject-environment light integration** (light wrap, shared shadow floor, contact shadows, cold air/haze).
+4. **Timecoded `TIMELINE` (Honest Per-Shot Action Budget)**:
+   - Format: `[00.0–04.5s] Shot N | Framing & Camera | Action & Causal Result | Cut Type (Hard Cut)`
+   - **Main action/comedy shots `3.5–7.0s`** (`1` primary continuous physical beat, max `2` naturally linked actions if `≥5.5s`); **quick POV/OTS UI flash-inserts `1.0–1.8s`** (showing authentic chat text or a WeChat delete tap before cutting back to reaction); reaction/detail inserts **`1.2–3.0s`** `[T1·官方]`.
+   - **Targeted Action, Addressed Dialogue & Causal Reactions**: Give every prop interaction real tactile weight/intent; bind every spoken line to a concrete addressee & eye-line; and whenever Character A touches/intervenes on Character B, script Character B's **`0.6–1.2s` startled reaction beat** before cutting.
+   - **Subtext-Matched Micro-Expressions & Realistic Corneal Catchlights**: Distinguish opportunistic smirks (`narrowed calculating eyes, asymmetric corner twitch`) from naive warmth, and require **motivated corneal catchlights (`写实眼神光`)** matching the scene's actual light.
+   - **Visual Restraint, Timeline Hygiene & Silent Comedy Timing**: End any preceding voiceover **before** a physical-comedy cut so Foley and silent acting get `2–4s` of clean breathing room; verify in-frame UI/dialogue never spoils unhappened future plot events.
    - **Hidden-Wipe One-Take Trick**: Pass a thick tree trunk, bridge pillar, corner wall, or passing truck across the foreground to mask seasonal, era, or lighting swaps cleanly on the exit frame `[T1·官方]` `[T2·热门原词]`.
-5. **`PHYSICS`**: Cloth/hair delay, liquid surface tension, glass refraction, gravity recoil.
+5. **`PHYSICS & COMMON SENSE`**: Cloth/hair delay, liquid surface tension, gravity recoil, mechanical/anatomical accuracy (exhaust from rear tailpipe, legs in proper footwell), and **held-object permanence** (`clamp flask under arm → tuck tag → reclaim flask`).
 6. **4-Layer `AUDIO`**: See [03-audio-omni-ref-and-keyframes.md](./03-audio-omni-ref-and-keyframes.md).
-7. **`POSITIVE LOCKS` / `连续性约束`**: Re-lock faces, outfits, prop continuity, screen orientation, no watermarks/unrequested subtitles.
+7. **`POSITIVE LOCKS` / `连续性约束`**: Concise positive invariants (faces, outfits, prop scale, screen orientation, no watermarks/subtitles).
 
 ---
 
-## 4. Duration Budgets & Low-Cost Iteration `[T1·官方]`
+## 4. Duration Budgets, Bottom-Up Coarse-Math & Dialogue-First Scaling `[T1·官方]`
 
-| Clip Duration | Action Budget | Dialogue Budget | Camera Budget |
+Never butcher colloquial lines or witty rhetorical comebacks (`反问句`) into robotic minimalist fragments just to fit a short clip, AND **never add sub-shots (UI flash inserts, pivot steps, reaction beats) without expanding total clip duration**:
+- **Bottom-Up Formula**: `T_shot ≥ max(T_physical, T_speech + 0.5s) + 0.3s cut settle`
+- **Speech Coarse Rate (Anti-Compression Floor — Never Uniform Speed)**: Real acting naturally varies tempo (slow drawl `~2.5–3.5`, normal talk `~3.5–4.8`, frantic panic/argument bursts `~5.5–6.8` ZH chars/s with pauses). Use `~3.5–4.2` ZH chars/s (`~2.2–2.6` EN words/s) strictly as a **duration-compatibility headroom floor** so added sub-shots never force physically impossible `>7.5` ZH chars/s (`>5.0` EN words/s) slurring.
+- **Physical Coarse Floors**: UI flash insert `1.5–2.2s`; reaction/turn-back `1.2–2.0s`; single continuous action `3.0–4.5s`; heavy mechanical close + step + turn `2.5–3.5s` *(before adding speech)*; multi-pivot chained interaction + reaction `6.0–8.5s`.
+- **Sum-First Split Rule**: Sum all sub-shots bottom-up to derive total duration (`4–30s`). If the honest sum exceeds `30s` or feels overcrowded, split cleanly at a character seam into 2 clips rather than compressing sub-shots.
+
+| Clip Duration | Action Budget | Natural Dialogue Pacing Guideline | Camera Budget |
 |---|---|---|---|
-| **4–10s** | 1 continuous action | `≤10` EN words / `≤15` ZH chars | Static OR 1 slow move |
-| **10–15s** | 1–2 connected actions | `8–16` EN words / `15–30` ZH chars | 1 steady move OR 2–5 timed hard cuts |
-| **15–30s** | 3–4 stages (or dense micro-cuts) | `15–40` EN words / `30–80` ZH chars | 1 continuous long take OR timed multi-shot |
+| **4–10s** | 1 continuous action (or 2 short cuts) | Natural short exchange (`~15–35` ZH chars / `10–22` EN words) | Static OR 1 slow move / 2 cuts |
+| **10–15s** | 1–2 connected actions / 2–4 cuts | Natural multi-beat dialogue + reaction pauses (`~30–55` ZH chars / `20–35` EN words) | 1 steady move OR 2–4 timed hard cuts |
+| **15–30s** | 3–5 stages / 3–6 cuts (incl. `1.0–1.8s` UI flash inserts) | Full colloquial lines & rhetorical comebacks with natural breath (`~50–110+` ZH chars) | 1 continuous long take OR timed multi-shot |
 
 - **Cost-Saving Workflow**: Since MAGI-2 bills every run at 1080p (no 720p draft), always test new ideas at **4–6s** first to lock identity, lighting, and lip-sync before scaling to 15–30s. Change **one variable per iteration** (action OR lighting OR camera OR audio).

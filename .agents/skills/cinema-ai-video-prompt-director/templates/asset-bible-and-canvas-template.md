@@ -13,17 +13,31 @@ Use this template in **Mode B (Studio Multi-Shot Mode)** to manage characters, l
 
 ---
 
-## 2. Unified `@tag` Asset Registry & State-Split Matrix
+## 2. Unified `@tag` Asset Registry & Operational State Matrix
 
-> Rule: Never mix dry/wet, clean/bloodied, or day/night inside one asset. Every state change gets its own `@tag`.
+> Rule: **Consistency & accuracy first—do NOT artificially limit reference image count.** Never mix dry/wet, closed/open, empty/packed, static-UI/operation-UI, or day/night inside one asset. Every operational state gets its own `@tag`.
 
-| `@TAG` | Category | State / Version | Priority | Reference File / Status | `inherit` Scope | `exclude` Scope |
-|---|---|---|---|---|---|---|
-| `@char_a_v1` | Character | Base clean outfit | P0 | `assets/char_a_v1.png` (`approved`) | Face, build, hair, base jacket | Grey studio backdrop, flat pose |
-| `@char_a_wet` | Character | Rain-soaked, smudged cheek | P0 | `assets/char_a_wet.png` (`approved`) | Same identity + soaked cloth/hair | Studio backdrop, pose |
-| `@loc_alley_night` | Location | 3/4 wet alley, sodium lamp | P0 | `assets/loc_alley_night.png` (`approved`) | Architecture, wet asphalt, lamp side | **DO NOT use as start frame**, angle, grade |
-| `@loc_alley_rev` | Location | 180° reverse angle | P1 | `assets/loc_alley_rev.png` (`draft`) | Opposite storefront & alley depth | **DO NOT use as start frame**, framing |
-| `@prop_case_closed` | Prop | Locked matte aluminum case | P0 | `assets/prop_case_closed.png` (`approved`) | Exact clasp, proportions, matte finish | Studio grey surface |
+### 2.1 Character Base Sheets *(Detachable-Prop Hygiene Verified)*
+| `@TAG` | Role / State | Detachable Props Excluded? | Status | `inherit` Scope | `exclude` Scope |
+|---|---|---|---|---|---|
+| `@char_a_v1` | Lead base (Headless-Front 3-Panel) | ✅ No sunglasses/phone/tags baked | `approved` | Face, build, hair, base jacket | Grey studio backdrop, standing pose |
+| `@char_a_wet` | Rain-soaked, smudged cheek | ✅ Clean state variant | `approved` | Same identity + soaked cloth/hair | Studio backdrop, pose |
+
+### 2.2 Hero Vehicle & Location Operational State Matrix
+| `@TAG` | Category & Operational State | Priority | Status | What This State Locks | `exclude` Scope |
+|---|---|---|---|---|---|
+| `@loc_alley_night` | Location 3/4 wet alley, sodium lamp | P0 | `approved` | Architecture, wet asphalt, lamp side | **DO NOT use as start frame**, angle, grade |
+| `@prop_suv_ext` | Vehicle closed 3-view exterior | P0 | `approved` | Paint, grille badge, body lines | Grey studio ground, 3-panel layout |
+| `@prop_suv_door_open` | Vehicle driver-door open + cabin threshold | P0 | `approved` | Open door angle, sill, wrapped wheel, floor towel | Studio ground |
+| `@prop_suv_trunk_loaded` | Vehicle tailgate open + luggage/snacks/hidden items | P0 | `approved` | Open tailgate, packed bags, regional snacks, taped tubs | Studio ground |
+
+### 2.3 Core Props, Regional Snacks & Observable UI / Document Anchors *(Timeline-Verified)*
+| `@TAG` | Prop / UI / Document | Scale, Density & Timeline Check | Viewing Angle (`1.0–1.8s` Flash Insert / Natural Hold) | Status |
+|---|---|---|---|---|
+| `@prop_hangtag_scale` | Garment hangtag on back collar | True retail scale (`~4×7.5cm` beside collar seam) | Subtle rear/side discovery during lean | `approved` |
+| `@prop_snacks_tubs` | Regional snacks + taped mash tubs | Hand-scale studio table sheet | Packed inside trunk & handheld | `approved` |
+| `@prop_phone_chat_ui` | Authentic WeChat / Marketplace UI | Full status bar, header, avatars, dense bubbles; **zero future-plot spoilers** | Natural 30° chest-height glance or `1.0–1.8s` OTS flash insert | `approved` |
+| `@prop_ui_wechat_delete` | UI Micro-Interaction Operation State | Live WeChat long-press popup / red `删除` confirmation under thumb | `1.0–1.5s` close-up flash insert before pocketing phone | `approved` |
 
 ### 2.1 Workspace Folder + `@Element` Layout (Cinema Studio style)
 Projects that do not use a visual canvas organize assets as folders plus reusable named elements addressed inline with `@`:
@@ -69,10 +83,10 @@ GEO SPATIAL LAYOUT (locked across every shot — pure spatial map):
 
 ## 5. Shotlist & Continuity Hand-Off Matrix
 
-| Shot ID | Duration & Mode | Active `@TAGs` | FOV & Camera Move | `open_state` (Frame 1) | `close_state` (End Frame → Next Shot Input) | Dialogue / Audio Seam |
+| Shot ID | Duration & Mode | Active `@TAGs` | FOV & Camera Move | Action Budget Check | Silent Visual Beat & Light-Integration Cue | Dialogue / Audio Seam |
 |---|---|---|---|---|---|---|
-| `S01` | `10s` Single Take | `@char_a_wet`, `@loc_alley_night` | `84°` Wide (`1.5m`), slow chest-height lateral drift left | `@char_a_wet` at Anchor A facing `frame-RIGHT`, hand on case | Stops 1m from door, head turns toward door, breath uneven | SFX only (`No music`) |
-| `S02` | `8s` Single Take | `@char_a_wet`, `@loc_alley_rev` | `18°` Close-up (`6m`), static lock | Tight on face, eyes already locked toward doorway | Half-blink, jaw sets, exhales silently | Line: `"You're early."` |
+| `S01` | `10s` Single Take | `@char_a_wet`, `@loc_alley_night` | `84°` Wide (`1.5m`), slow chest-height lateral drift left | 1 beat (`~4s` walk + stop) | Rain-soaked rim wrap; boots plant dark contact shadow on wet concrete | SFX only (`No music`) |
+| `S02` | `8s` Single Take | `@char_a_wet`, `@loc_alley_rev` | `18°` Close-up (`6m`), static lock | 1 beat (half-blink + exhale) | Sodium light wrap on cheekbone; subtle cold breath in night air | Line: `"You're early."` |
 
 ---
 

@@ -6,6 +6,8 @@
 
 ## 1. The 8-Type Reference Asset Taxonomy & Priority Matrix
 
+> **Consistency & Accuracy First — No Artificial Ref-Count Rationing**: Never drop a needed operational state, prop-scale, or UI-interaction reference just to "save slots". Build and attach every required reference image within the target model's native quota.
+
 Evaluate every shot against these 8 reference types and assign priority:
 - **P0 (Must-Have)**: Without this asset, character/location/prop identity or shot geometry will reliably break.
 - **P1 (Strongly Recommended)**: Dramatically cuts re-roll burn (from ~60:1 toward single-digit takes) and prevents cross-cut drift.
@@ -36,6 +38,9 @@ Never generate a character sheet with three full heads at different scales. Use:
 - **Neutral Backdrop & Even Soft Lighting**: Mid-grey (`#808080`–`#9A9A9A`) studio background, even soft non-dramatic light. Do **not** bake heavy film grain, extreme chiaroscuro, neon color washes, or anamorphic flares into the Identity Base—otherwise the character stops reacting to new scene lighting.
 - **Living Eyes & Real Skin**: Require visible pores, asymmetric natural skin texture, zero beauty retouching, and **mandatory bright specular catch-lights in both pupils** (even on dark eyes). Dead eyes on the reference sheet cannot act in video.
 - **Piano Test for Wardrobe**: Every extra button, layered scarf, complex print, or dangling jewelry piece consumes model rendering budget. Keep hero wardrobe to a clean, unmistakable silhouette + 1–2 signature identifiers.
+
+### 2.2.1 Detachable-Prop Hygiene Law (Critical Anti-Clone Rule)
+Never bake **toggleable, removable, or state-changing story props** into a character's base `@char_*_v1` sheet—such as sunglasses that go on and off, held smartphones or cups, action cameras whose LEDs switch on mid-shot, or tucked garment hangtags. If a base sheet shows sunglasses clipped to a chest pocket, the video model will frequently clone a *second* pair onto the chest even when the character is wearing sunglasses on their face (or vice versa). Keep base sheets strictly clean; put detachable props into dedicated `@prop_*` or `@char_*_wearing_X` state sheets.
 
 ### 2.3 Single-Pass Mask Rule & 10/10 Stress Test
 - **Never run an identity base image through an AI editor twice in full.** Each full re-pass smooths skin pores into symmetrical plastic. Generate point changes (jacket swap, mud, scar, blood, prop-in-hand) via surgical edit (`NBP` first, `GPT Image 2` last resort), then **mask ONLY the changed region onto the untouched original sheet** in an image editor.
@@ -82,9 +87,26 @@ When two subjects have an extreme scale ratio and no shared body landmark (rider
   1. *Mirrored Surgical Edit (`GPT Image 2` or `NBP`)*: Explicitly spell out the mirrored object positions ("In the main view the sofa is on the right; in this reverse view from behind the counter, the sofa is on the LEFT and the entrance door is now ahead").
   2. *Empty-Walkthrough Video Capture*: Generate a 5–10s slow camera walk through the **empty** location from your 3/4 sheet → extract crisp screenshots of reverse angles → run a texture/lighting cleanup pass (`Seedream 4.5` / `NBP`) to build a complete 360° location pack.
 
-### 3.2 Prop & Crowd Assets
-- **Props**: Shoot on neutral concrete/grey studio surface (`NBP` or `GPT Image 2` for sharp material & readable typography). Split into intact / active / damaged / hidden states. Avoid brand logos (`plain unbranded matte surface`).
+### 3.2 Prop, Vehicle State, UI & Crowd Assets
+- **Props (General)**: Shoot on neutral concrete/grey studio surface (`NBP` or `GPT Image 2` for sharp material & readable typography). Split into intact / active / damaged / hidden states. Avoid brand logos (`plain unbranded matte surface`) unless explicitly authorized for realism.
 - **Crowd Lineup Sheet**: When a shot needs `>3` background extras, generate one horizontal lineup of 4–6 distinct silhouettes/ages/outfits on neutral grey and label it in-prompt as a `VARIETY reference` sampling pool (`do not clone one face`).
+
+#### 3.2.1 Hero Vehicle & Container Operational State Matrix
+Never expect a video model to hallucinate an open, packed interior from a closed exterior 3-view alone. Whenever a storyboard includes operational states of a hero vehicle, suitcase, trunk, or cabinet, build dedicated state plates:
+- **Door-Open Exterior-to-Interior Threshold Plate**: Shows the exact vehicle exterior with the target door swung open (~70–80°), bridging exterior paint/pillars directly to the interior steering wheel, seat bolster, door sill, and floor mats.
+- **Trunk / Tailgate Open (Empty vs Loaded-Packed) Plate**: Shows the open tailgate/trunk bay packed with the exact story items (suitcases, camera bags, **regional specialty snacks/gift bags**, and partially hidden items under a spare-floor flap).
+- **Interior Driving / Rear-Cabin Anchors**: Separate front-cockpit (LHD/RHD explicit) and rear-bench spatial plates.
+
+#### 3.2.2 Small-Prop True-Scale-in-Context Law (`<20cm`)
+Never feed an isolated full-frame macro of a tiny prop (garment hangtag, badge, key, card, sticker) directly into a video model's Omni-Reference slot—the model will frequently inflate it **2–3× larger** (turning a 4×7.5cm hangtag into a passport-sized placard). Always anchor small props **in context against human anatomy or garment landmarks** (e.g., resting at real retail scale against a jacket back collar seam, or held casually between two fingers).
+
+#### 3.2.3 Observable Detail, Regional Snacks, UI Micro-Interactions & Timeline Hygiene
+Whenever the viewer must notice a phone screen, printed document, or regional food/snack:
+- **Authentic Everyday Phone UI (Reading State)**: Generate or composite a realistic, mundanely cluttered mobile UI (iOS/Android status bar, chat header with avatar, timestamp, normal-sized message bubbles, bottom input bar, subtle sky reflection on glass). **Strictly ban minimalist white-screen PPT / giant centered text placards.**
+- **UI Micro-Interaction Operation States**: When a shot shows an action *inside* the screen (e.g., long-pressing a WeChat bubble to delete it, tapping a red `删除` confirmation popup, toggling recording, discarding a draft), build a dedicated reference anchor for that **exact operational UI state** (`@prop_ui_wechat_delete`), not only the static chat log.
+- **Story-Timeline Information Hygiene**: Verify that every message, timestamp, and document line inside a reference image reflects ONLY what characters can plausibly know at that exact moment in the plot—never spoiling unhappened future events (e.g., a car breakdown before the car has broken down).
+- **Dense Real-World Documents**: Use dense multi-column legal/contract layouts with small headers, fine print, and a subtle stamp—never oversized stage-prop typography.
+- **Regional Snacks & Specialty Packaging**: Give local foods, snacks, and bags their own dedicated scale-and-material anchor alongside a human hand or luggage so they do not morph into generic boxes.
 
 ---
 
@@ -192,4 +214,28 @@ The same sheet layout as @image1: same views, same arrangement, same scale, same
 
 LOCKS
 Same framing and camera distance, same even neutral lighting, no grade, no grain, nothing added that the reference does not have.
+```
+
+### Template H — Vehicle / Container Open & Loaded State Plate (`NBP` / `GPT Image 2` / `General image Pro`)
+*UI Params: `16:9`, `2k`*
+```text
+Exterior three-quarter [front-left / rear] photograph of the exact [vehicle/container] from @image1 on neutral light-grey ground under soft overcast daylight, with its [driver door / side-hinged tailgate] swung wide open (~75 degrees). Inside the [cabin / cargo bay], clearly show [exact loaded state: e.g., plastic-wrapped steering wheel, white folded towel on floor mat / two suitcases, camera bag, regional specialty snack pouches and gift cartons stacked snugly, with two white taped plastic tubs partially glimpsed beneath a propped floor flap]. Authentic real-world scale and everyday travel clutter, zero people, photorealistic.
+```
+
+### Template I — Small-Prop True-Scale-in-Context Sheet (`NBP` / `General image Pro`)
+*UI Params: `16:9`, `2k`*
+```text
+True-to-life human-scale medium-close studio photograph of [tiny prop <20cm] resting naturally in context on/beside [anatomical or garment landmark, e.g., peeking just 5cm out beneath the back collar seam of the jacket from @image1 / held casually beside an adult hand on a neutral mid-grey table]. Keep the prop strictly at authentic real-world dimensions ([e.g., 4cm x 7.5cm], narrower than one-sixth of shoulder width), natural matte paper/plastic texture, subtle gravity drape, soft even studio daylight, photorealistic 50mm capture.
+```
+
+### Template J — Authentic Everyday Phone UI / Dense Document Anchor (`NBP` / `General image Pro`)
+*UI Params: `16:9`, `2k` (or composite real screenshot locally)*
+```text
+Photorealistic close-up over-the-hand photograph of a [subject description] hand holding a smartphone tilted naturally at a 30-degree reading angle in cool overcast outdoor light (muted coat sleeve background, shallow depth of field). The screen displays a completely authentic, mundanely cluttered [WeChat / marketplace / map] mobile interface—NOT a blank white placard: top phone status bar (time, 5G, battery), standard app header (< [Contact Name] and avatar), light-grey chat canvas with small timestamp, normal-sized chat bubbles with crisp small legible text reading "[exact short realistic message — strictly within current plot knowledge]", and bottom input toolbar. Subtle natural sky reflection across the glass.
+```
+
+### Template J2 — UI Micro-Interaction Operation State Anchor (`NBP` / `General image Pro`)
+*Use when a character deletes a message, taps confirm, or interacts with a popup menu.*
+```text
+Photorealistic close-up over-the-hand photograph of a [subject description] hand holding a smartphone at a natural 30-degree angle in cool overcast outdoor light, thumb hovering directly over a live [WeChat / app] micro-interaction menu on screen: the exact chat thread from @image1 is visible underneath, with a crisp native dark-grey context popup / bottom action sheet showing "复制 / 转发 / 删除" or red "确认删除" button cleanly highlighted under the thumb. Authentic everyday phone UI proportions, subtle outdoor sky reflection on glass, zero giant billboard text.
 ```
