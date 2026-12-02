@@ -104,6 +104,9 @@ Every physical action must follow a causal chain:
    - Always close with: `Diegetic SFX only — [list 2–3 grounded room/prop sounds]. Ambient bed dips cleanly under speech. No music. No subtitles.` (Omit `"No music"` only if the user explicitly wants generated BGM.)
 4. **Phonetic Pronunciation Lock**: For non-English lines, regional accents, or invented proper nouns, add a syllable guide and a mispronunciation guard right after the quoted line, e.g. `Phonetic: "kah-BAHL-toh" — three syllables ending in "-alto" like "salto", never "kobelio".` Keep the quoted line itself in the target language.
 5. **Dialogue-First Duration Scaling & Colloquial Rhythm**: Real speech runs ~`3.5–4.5` ZH chars/s or `2.2–2.8` EN words/s with natural breaths. **Never butcher colloquial lines or rhetorical comebacks (`反问句`) into robotic fragments just to hit a short clip target—extend the shot/clip duration** so the line lands with real human cadence.
-6. **Addressed Vocal Projection**: Always bind every spoken line to its concrete addressee, eye-line/torso angle, and distance-accurate volume (intimate murmur vs 3m directed call toward the driver's window—never aimless shouting).
+6. **Addressed Vocal Projection & Off-Screen Feedback**: Always bind every spoken line to its concrete addressee, eye-line/torso angle, and distance-accurate volume (intimate murmur vs 3m directed call toward the driver's window—never aimless shouting). When the addressee is off-screen, close the circuit inside `AUDIO` + visual tail via either:
+   - **Off-screen muffled reply** (e.g., `1.5–2s` muffled cab/doorway response matching distance and acoustic occlusion),
+   - **Mechanical / environmental proxy feedback** (e.g., red brake lights flashing + impatient double-honk `"嘀嘀！"`), or
+   - **Intentional non-response** (speaker holds eye-line, expectant breath, and active listening posture through the tail—never dead-air cut-off).
 7. **Cross-Cut Emotional Glue**: When a shot directly answers the previous clip's line, add inside `AUDIO`:
    `Prior audio context only, not visual content: "[last 3–5 words of previous shot]." Listener reacts before answering.`

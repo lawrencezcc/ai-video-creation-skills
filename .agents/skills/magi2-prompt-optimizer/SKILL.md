@@ -75,7 +75,7 @@ Consult [02-prompt-architecture-and-pe-rules.md](./references/02-prompt-architec
   - **Dialogue-First Duration Flexibility**: Extend clip/shot duration (`4–30s`) rather than gutting natural colloquial lines & rhetorical comebacks (`反问句`).
   - **Brief `1.0–1.8s` Close-Up Flash Inserts** for readable phone content & delete actions.
   - **Universal Motion Rule (`Start → 1–2 Key Pivot States → End`)**: For any non-trivial human, animal, or object motion, explicitly name the **1–2 non-obvious intermediate process states** (hand-state/occlusion shifts, mechanical contact pivots, behavioral turning points, fluid/UI mid-states) while avoiding 5+ trivial micro-step checklists.
-  - **Held-Object Permanence & Causal Reaction Beats** (`clamp under arm → act → reclaim`; receiver turns back in surprise after touch).
+  - **Held-Object Permanence & Dramatic Feedback Circuit (`给球—接球回弹闭环`)**: (`clamp under arm → act → reclaim`; every pat, intervention, or addressed line closes with an on-screen `0.6–1.2s` reaction, off-screen muffled reply, mechanical proxy like brake lights + double-honk, or active listening posture through the tail).
   - **Targeted Action, Addressed Dialogue & Realistic Eye Catchlights**: Concrete tactile intent, explicit listener/eye-line/distance, subtext-matched micro-expressions, **motivated corneal catchlights (`写实眼神光`)**, and **light wrap + contact shadows**.
 - **Start Frame Only**: Split explicitly into `WHAT MOVES` + `WHAT STAYS STILL`.
 - **Start + End Frame**: Script explicit physical exit paths for any subject disappearing before the end frame.

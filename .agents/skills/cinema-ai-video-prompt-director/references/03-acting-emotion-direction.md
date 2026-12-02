@@ -60,7 +60,11 @@ Dead, glassy, unblinking eyes are the #1 tell of AI video. Every close-up and me
 6. **Targeted Action, Addressed Dialogue & Causal Reaction Completion**:
    - **Targeted Tactile Intent**: Every physical prop action must show real weight, resistance, and goal (shifting snack pouches aside with real crinkle, pressing a stiff cargo flap flat with palm weight)—never aimless patting or vague "organizing".
    - **Addressed Dialogue (`说话有明确对象`)**: Every spoken line must name its concrete addressee, spatial eye-line/torso orientation, and distance-appropriate vocal projection (calling toward the driver's window 3 meters ahead, never shouting aimlessly into empty air).
-   - **Causal Reaction Beat**: Whenever Character A touches, pats, or intervenes on Character B, always script Character B's unmistakable `0.6–1.2s` reaction beat (startled pause, eyes flicking, looking back over shoulder in surprise) rather than leaving them frozen mid-task.
+   - **Causal Reaction Beat & Dramatic Feedback Circuit (`给球—接球回弹闭环`)**: Whenever Character A touches, pats, intervenes on, or addresses a line/action at Character B (on-screen or off-screen), close the dramatic circuit rather than cutting on dead air:
+     1. *On-screen physical/verbal reaction*: `0.6–1.2s` unmistakable response (hands pause → eyes flick → startled look back over shoulder).
+     2. *Off-screen muffled verbal reply*: `1.5–2.0s` muffled cab/doorway answer matching spatial distance & occlusion.
+     3. *Off-screen mechanical / environmental proxy feedback*: e.g., red brake lights flashing + impatient double-honk (`"嘀嘀！"`), door ajar chime, or porch light flicking on.
+     4. *Intentional non-response (Stay Alive Through the Tail)*: speaker holds eye-line, expectant breath, and active listening posture through the tail—never stiff ping-pong dialogue, and never a sudden blank freeze.
 
 ---
 
