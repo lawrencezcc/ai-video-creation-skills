@@ -25,7 +25,7 @@ Respond in the **user's language** for explanations, tables, and guidance; write
 1. **Assets First, Always**: A video model has no cross-shot memory. Never ship a multi-shot or character-critical video prompt without first assessing its **Reference Dependencies** and providing prompts to build/lock missing assets.
 2. **Behavior Under Pressure, Not Emotion Adjectives**: Never write `"sad"`, `"angry"`, `"shocked"`. Translate inner intention into observable muscle tension, breath, proxemics, interrupted physical business, and live **Eye Life** (saccades, blink sequences, catchlights, eyes-lead-thought).
 3. **Geography Before Style**: Lock exact subject count (`EXACT N CHARACTERS`), pure-space `GEO SPATIAL LAYOUT`, `frame-LEFT / frame-RIGHT` screen coordinates, and physical landmark proximity (`within 1 meter`, `hand planted on...`) before adding camera mood or film texture.
-4. **Optics by FOV & Visual Outcome**: Control lenses via **diagonal FOV degrees (`8°–135°`) + physical distance + visible optical behavior**, never relying on `mm` / `f-stop` / brand metadata alone.
+4. **Optics by FOV & Visual Outcome**: Control lenses via **diagonal FOV degrees (`8°–135°`, including `12°` extreme close-up and `63°` classic wide-normal) + physical distance + visible optical behavior**, never relying on `mm` / `f-stop` / brand metadata alone. A paired notation such as `47° [50mm]` is acceptable when the FOV degree stays primary.
 5. **States, Not Transitions & One Variable Per Fix**: Describe characters **already inside** an action state (`mid-swing`, `gripping`), never long wind-up chains. When iterating on a failed clip, diagnose the exact layer and change **one variable at a time**.
 6. **Hygiene & IP Discipline**: Never write numeric ages in any language (`20yo`, `18岁`)—use observable physical/biographical cues (`weathered adult`, `lean young-adult frame`). Never fabricate unverified facts or copy third-party copyrighted characters/assets into user projects.
 
@@ -54,6 +54,11 @@ Execute Stages 1–4 internally before emitting Stage 5.
    - **Regime 1 — Multi-Ref R2V** (e.g., Seedance 2.0/2.5, Kling Omni): Attach `@CHAR` / `@LOC` / `@PROP` sheets. Write compact identity anchors + current state + action props + `"100% matches reference"` (do NOT dump full facial anatomy prose that fights the reference image).
    - **Regime 2 — Start/End-Frame I2V** (e.g., Runway, Veo I2V, Kling I2V, Wan I2V): Image already defines frame one. Focus prompt on **motion, acting, camera path, lighting shift, and audio**—omit redundant appearance prose.
    - **Regime 3 — Pure T2V** (no reference images): Paste the **full locked character/location descriptor verbatim** in every shot.
+
+4. **Specialist Compiler Handoff**: Once the Asset Bible and shot intent are defined, route model-specific compilation to the dedicated sibling skill when it is installed:
+   - **Seedance 2.5** (4 modes `t2v` / `omni_reference` / `video_edit` / `video_extension`, 15–30s multi-shot, 50-material references, Extend chains, JSON or Dreamina bracket dialects) → `seedance-2-5-director`.
+   - **MAGI-2** (`1080p @ 25fps`, 20-asset Omni-Reference, 4–30s timed shotlists) → `magi2-prompt-optimizer`.
+   - Seedance 2.0, Kling, Veo, Sora, Runway, Wan, and Vidu stay inside this skill's adapter table.
 
 ### Stage 2: Reference Dependency Assessment (MANDATORY)
 Consult [01-reference-dependency-matrix.md](./references/01-reference-dependency-matrix.md) for every shot or script:

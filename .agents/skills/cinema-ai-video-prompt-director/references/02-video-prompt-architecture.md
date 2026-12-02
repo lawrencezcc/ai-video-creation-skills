@@ -105,6 +105,12 @@ POSITIVE CONSTRAINTS
   - *Mirrors / Water Reflections*: Do NOT frame both the physical subject and their mirror/water reflection in one continuous moving take—shoot the reflection as its own dedicated shot, then `HARD CUT` to the physical body.
   - *In-Frame Text*: Keep critical signage out of video generation (bake onto a Keyframe image via `NBP` first, or add in post).
 
+- **Split-by-JOB Rule**: Do not combine heavy physics (impacts, crowds, water) and subtle dramatic acting in one generation. Split into two prompts and stitch with a hard cut.
+- **Dual-Palette Separation Lock**: When cross-cutting two worlds (cold real world vs warm dream world), add `The two palettes never mix in one shot.`
+- **Whip-Pan State-Transition Masking**: An impossible state change succeeds inside a whip pan; the same change on a slow move degrades into a dissolve.
+- **Constructive Missing-Anatomy Rule**: Never write "missing one finger"; build a four-fingered hand digit by digit.
+- **CONTACT FIRST, THEN MOTION**: Anchor the physical contact (hand on object, foot on floor) before describing the kinetic follow-through.
+
 ---
 
 ## 4. Cross-Model Adapter Table (Universal Portability)
@@ -113,7 +119,9 @@ Keep the 14-block design as your internal source of truth, then adapt the **outp
 
 | Target Model | Optimal Duration | Native Multi-Ref Support | Optimal Format & Adaptation Rules |
 |---|---|---|---|
-| **Seedance 2.0 / 2.5** *(Higgsfield / Dreamina)* | `4–15s` *(ideal `8–12s`)* | Yes (`@Image1` / `@tag` up to multi-ref + video/audio refs) | Supports full 14-block skeleton, timecoded `0.0–3.0s` beats, FOV-degree optics, controlled `HARD CUT` multi-shot, and native lip-synced `AUDIO` with Voice Lock. Strip UI params (`16:9/21:9/1080p/24fps`) from prose. |
+| **Seedance 2.0** *(Higgsfield / Dreamina)* | `4–15s` *(ideal `8–12s`)* | Yes (`@Image1` / `@tag` multi-ref + video/audio refs) | Supports the full 14-block skeleton, timecoded `0.0–3.0s` beats, FOV-degree optics, controlled `HARD CUT` multi-shot, native lip-synced `AUDIO` with Voice Lock; has a 4K lane and a `genre` hint. Strip UI params (`16:9/21:9/1080p`) from prose. |
+| **Seedance 2.5** *(Higgsfield / Dreamina)* | `4–30s` | Yes (up to 50 materials: 30 images / 10 videos / 10 audio) | `480p/720p/1080p` only (no 4K, no `genre`); four modes `t2v` / `omni_reference` / `video_edit` / `video_extension`. Use the 14-block skeleton as the source of truth, then hand deep 2.5 jobs (Extend chains, v2v, JSON/bracket dialects) to `seedance-2-5-director`. |
+| **MAGI-2** *(Sand.ai)* | `4–30s` | Yes (up to 20 assets) | `1080p @ 25fps` only. Hand deep MAGI-2 jobs to `magi2-prompt-optimizer`. |
 | **Kling 3.0 / Kling Omni** | `5–10s` *(multi-shot up to `15s`)* | Yes (Element/Subject refs in Omni; Start/End frame in standard) | If using **Custom Multi-Shot**, write per-shot blocks **without `0.0–3.0s` timecodes** (use Shot 1 / Shot 2 headers + shot durations in UI). Keep prompts under ~1,800 chars; prioritize spatial blocking, camera path, and 1–2 crisp actions per cut. |
 | **Google Veo 3 / Veo 3.1** | `4–8s` *(extendable)* | Reference images / Start-End frame | Excels at natural physics, lighting, and native dialogue/SFX. Collapse rigid ALL-CAPS headers into **3–4 clean flowing paragraphs** (Visual Subject & Space → Beat-by-Beat Action & Camera → Lighting/Optics/Texture → Audio & Dialogue) while keeping FOV, landmark proximity, Eye Life, and `No background music, no subtitles`. |
 | **OpenAI Sora 2** | `5–20s` | Image/Character cameo & storyboard keyframes | Responds cleanly to structured cinematic prose or storyboard beat cards. Keep each beat strictly `≤2–3` concrete actions; anchor physical gravity/contact explicitly to avoid floaty motion; state exact speaker + voice timbre in Audio block. |

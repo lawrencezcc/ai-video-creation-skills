@@ -8,8 +8,9 @@
 
 | Skill 名称 | 定位与适用场景 | 核心能力 | 调研依据 |
 |---|---|---|---|
-| **[`cinema-ai-video-prompt-director`](./.agents/skills/cinema-ai-video-prompt-director/SKILL.md)** | **跨模型电影级导演 & 参考依赖引擎**<br>适配 Seedance 2.0/2.5、Kling 3.0/Omni、Veo 3、Sora 2、Runway Gen-4、Wan 2.2/2.5、Vidu | • 先评估 8 类参考依赖并输出可生图/局部修图提示词<br>• 三模式（引导直出 / 剧本建库 / 提示词医生）<br>• GEO 空间地图、Meisner 表演、Eye Life、FOV 光学树<br>• 20 点门禁与零依赖 Python 预检器 | [《Hell Grind》长片画布与工程档案调研](./research/hell-grind-canvas-research-report.md) |
+| **[`cinema-ai-video-prompt-director`](./.agents/skills/cinema-ai-video-prompt-director/SKILL.md)** | **跨模型电影级导演 & 参考依赖引擎**<br>覆盖 Seedance 2.0、Kling 3.0/Omni、Veo 3、Sora 2、Runway Gen-4、Wan 2.2/2.5、Vidu；Seedance 2.5 与 MAGI-2 的深度编译交由同库专属 Skill | • 先评估 8 类参考依赖并输出可生图/局部修图提示词<br>• 三模式（引导直出 / 剧本建库 / 提示词医生）<br>• GEO 空间地图、Meisner 表演、Eye Life、FOV 光学树<br>• 20 点门禁与零依赖 Python 预检器 | [《Hell Grind》长片画布与工程档案调研](./research/hell-grind-canvas-research-report.md) |
 | **[`magi2-prompt-optimizer`](./.agents/skills/magi2-prompt-optimizer/SKILL.md)** | **Sand.ai MAGI-2（480B）专属架构师**<br>专精 MAGI-2 T2V / I2V / 首尾帧 / 20 素材全能参考 / 4–30s 精密分镜 | • 锁定 `1080p @ 25fps`、6 组像素规格与对齐税规避<br>• T1 官方 PE 双层规范 + T2 长分镜时间码 + T3 反推范式<br>• 4 层声场控制、Omni-Ref 边界锁与 `LABEL LOCK`<br>• 10 点自检与 MAGI-2 专属 Python 预检器 | [MAGI-2 提示词工程调研](./research/magi2-prompt-engineering-research.md) |
+| **[`seedance-2-5-director`](./.agents/skills/seedance-2-5-director/SKILL.md)** | **Seedance 2.5 专属导演 & 编译器**<br>专精四模式路由、15–30s 多镜头、50 素材全能参考、Extend 延长链、v2v 与三种提示词方言 | • `t2v` / `omni_reference` / `video_edit` / `video_extension` 路由与计费陷阱<br>• 保真度分级、`@video1` 尾帧衔接契约、按任务拆镜<br>• 默认散文 `AUDIO`，可选 JSON 与 Dreamina 括号语法（拦截 `(no music)` 陷阱）<br>• 12 点自检与 Seedance 2.5 专属 Python 预检器 | [Higgsfield Top-10 Seedance 2.5 公开电影实证调研](./research/seedance-2-5-top10-higgsfield-research.md) |
 
 ---
 
@@ -21,7 +22,8 @@ ai-video-creation-skills/
 ├── README.md
 ├── research/
 │   ├── hell-grind-canvas-research-report.md            # 《Hell Grind》公开画布与工程档案调研
-│   └── magi2-prompt-engineering-research.md            # Sand.ai MAGI-2 模型架构与 T1/T2/T3 调研
+│   ├── magi2-prompt-engineering-research.md            # Sand.ai MAGI-2 模型架构与 T1/T2/T3 调研
+│   └── seedance-2-5-top10-higgsfield-research.md       # Higgsfield Top-10 Seedance 2.5 公开电影实证调研
 └── .agents/
     └── skills/
         ├── cinema-ai-video-prompt-director/            # 跨模型通用导演 & 参考依赖 Skill
@@ -29,11 +31,16 @@ ai-video-creation-skills/
         │   ├── references/
         │   ├── templates/
         │   └── scripts/lint_video_prompt.py
-        └── magi2-prompt-optimizer/                     # Sand.ai MAGI-2 专属优化 Skill
+        ├── magi2-prompt-optimizer/                     # Sand.ai MAGI-2 专属优化 Skill
+        │   ├── SKILL.md
+        │   ├── references/
+        │   ├── templates/
+        │   └── scripts/lint_magi2_prompt.py
+        └── seedance-2-5-director/                      # Seedance 2.5 专属导演 & 编译器 Skill
             ├── SKILL.md
             ├── references/
             ├── templates/
-            └── scripts/lint_magi2_prompt.py
+            └── scripts/lint_seedance25_prompt.py
 ```
 
 ---
@@ -81,6 +88,10 @@ python3 .agents/skills/cinema-ai-video-prompt-director/scripts/lint_video_prompt
 
 # 校验 MAGI-2 专属提示词
 python3 .agents/skills/magi2-prompt-optimizer/scripts/lint_magi2_prompt.py --file path/to/magi2_prompt.txt
+
+# 校验 Seedance 2.5 提示词与运行参数（四模式 / 时长 / 分辨率 / 素材预算 / 音频语法）
+python3 .agents/skills/seedance-2-5-director/scripts/lint_seedance25_prompt.py \
+  --file path/to/seedance25_prompt.txt --mode omni_reference --duration 24 --resolution 720p
 ```
 
 - 退出码 `0`：无阻塞性 `ERROR`。
@@ -91,4 +102,4 @@ python3 .agents/skills/magi2-prompt-optimizer/scripts/lint_magi2_prompt.py --fil
 ## 开源协议与致谢
 
 - 本仓库所有原创 Skill 文档、参考手册、模板、示例与脚本采用 [MIT License](./LICENSE) 开源。
-- `cinema-ai-video-prompt-director` 方法论部分受 Higgsfield Studio 开源项目 [*Hell Grind*](https://higgsfield.ai/@higgsfield.studio/projects/hell-grind)（适用 `OWL-P-NL-1.0`）公开制作实践启发；`magi2-prompt-optimizer` 参考了 [Sand.ai 官方发布与 `MAGI-2-preview` 开源仓库](https://github.com/SandAI-org/MAGI-2-preview) 及社区公开评测。本仓库不包含或再分发任何第三方角色肖像、原片素材或版权提示词。
+- `cinema-ai-video-prompt-director` 方法论部分受 Higgsfield Studio 开源项目 [*Hell Grind*](https://higgsfield.ai/@higgsfield.studio/projects/hell-grind)（适用 `OWL-P-NL-1.0`）公开制作实践启发；`magi2-prompt-optimizer` 参考了 [Sand.ai 官方发布与 `MAGI-2-preview` 开源仓库](https://github.com/SandAI-org/MAGI-2-preview) 及社区公开评测。`seedance-2-5-director` 的实证部分基于对 Higgsfield 公开项目榜单中使用 Seedance 2.5 的高播放量作品的公开页面观察及平台公开参数。本仓库不包含或再分发任何第三方角色肖像、原片素材或版权提示词。

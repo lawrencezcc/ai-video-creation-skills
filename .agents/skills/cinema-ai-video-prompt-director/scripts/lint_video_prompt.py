@@ -38,7 +38,7 @@ NUMERIC_AGE_RE = re.compile(
 
 CONTEXT_LEAKAGE_PATTERNS = [
     (r"(?i)\b(?:same as before|from last shot|continues from|as above|previous scene)\b", "Cross-shot memory phrase"),
-    (r"(?i)\bscene\s+\d+\b", "Scene number header leakage"),
+    (r"(?i)\bscene\s+\d+\b", "Scene number header leakage"),  # keep equal to SCENE_NUMBER_PATTERN
     (r"上一镜同前|承接上镜|同上镜", "Chinese cross-shot memory phrase"),
 ]
 
@@ -62,7 +62,14 @@ RAW_EMOTION_RE = re.compile(
 )
 
 OPTICS_MM_RE = re.compile(r"(?i)\b(?:\d{2,3}\s*mm|f/\d(?:\.\d)?|iso\s*\d{3,5})\b")
-FOV_DEGREE_RE = re.compile(r"(?i)\b(?:8|18|29|47|84|107|135)\s*°|\bdiagonal\s+field\s+of\s+view\b")
+FOV_DEGREE_RE = re.compile(
+    r"(?i)\b(?:8|12|18|24|29|34|40|47|63|84|107|135)\s*(?:°|degrees?)|\bdiagonal\s+field\s+of\s+view\b"
+)
+
+BOUNDARY_CONTINUITY_RE = re.compile(
+    r"(?i)@video\s*\d*|\b(?:final|last|boundary)\s+frame\b"
+)
+SCENE_NUMBER_PATTERN = r"(?i)\bscene\s+\d+\b"
 
 FILTER_TRIGGER_RE = re.compile(
     r"(?i)\b(?:in\s+a\s+dark\s+(?:alley|room|hall|street|corridor)|dark\s+mood|jolting)\b"
@@ -100,7 +107,9 @@ def _extract_section(text: str, header: str) -> str:
     return "\n".join(sections)
 
 
-def lint_prompt(text: str, check_ui_clutter: bool = True) -> List[LintFinding]:
+def lint_prompt(
+    text: str, check_ui_clutter: bool = True, mode: str = "standalone"
+) -> List[LintFinding]:
     findings: List[LintFinding] = []
     stripped = text.strip()
     if not stripped:
@@ -125,7 +134,12 @@ def lint_prompt(text: str, check_ui_clutter: bool = True) -> List[LintFinding]:
         )
 
     # 2. Context leakage check (ERROR)
+    extend_continuity = mode == "extend" and bool(BOUNDARY_CONTINUITY_RE.search(stripped))
     for pat, desc in CONTEXT_LEAKAGE_PATTERNS:
+        # Extension mode legitimately anchors on the attached source clip's boundary frame;
+        # scene-number header leakage stays banned in every mode.
+        if extend_continuity and pat != SCENE_NUMBER_PATTERN:
+            continue
         m = re.search(pat, stripped)
         if m:
             findings.append(
@@ -308,6 +322,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Preflight linter for Cinema AI Video Prompts")
     parser.add_argument("--file", "-f", type=Path, help="Path to prompt file (reads stdin if omitted)")
     parser.add_argument("--json", action="store_true", help="Output findings as JSON")
+    parser.add_argument(
+        "--mode",
+        choices=["standalone", "extend"],
+        default="standalone",
+        help="'extend' allows @video / boundary-frame continuity phrasing for video-extension prompts",
+    )
     parser.add_argument("--allow-ui-params", action="store_true", help="Do not warn on aspect/resolution tokens in prose")
     args = parser.parse_args()
 
@@ -316,7 +336,7 @@ def main() -> int:
     else:
         text = sys.stdin.read()
 
-    findings = lint_prompt(text, check_ui_clutter=not args.allow_ui_params)
+    findings = lint_prompt(text, check_ui_clutter=not args.allow_ui_params, mode=args.mode)
     errors = [f for f in findings if f.severity == "ERROR"]
     warnings = [f for f in findings if f.severity == "WARNING"]
 

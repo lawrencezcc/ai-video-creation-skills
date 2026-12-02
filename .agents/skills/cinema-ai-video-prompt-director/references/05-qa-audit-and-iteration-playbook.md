@@ -14,6 +14,7 @@ Avoid provider-side false-positive rejections before generating:
 | `"dark"` (as standalone mood/skin/scene adjective) | Frequently trips safety/underexposure filters | `low key`, `deep shadow`, `dimly lit`, `unlit corner` |
 | `"jolting"` / `"violent jerking"` | Triggers motion/violence classifiers unnecessarily | `rapid motion`, `sharp camera recoil`, `sudden kinetic impact` |
 | Weapon / explosive / sensitive anatomical terms | Triggers NSFW/violence false positives | Neutral industrial/material descriptions (`compact matte-black metal device with numeric LED readout`, `bare shoulders` → `shoulders`, `tight-fitting` → `fitted`, `sultry` → `composed`) |
+| `"tear off"` / `"undress"` / `"getting dressed"` | Vocabulary (not content) trips NSFW filters | Mannequin / detachable-component framing: `parts that unseat like an articulated mannequin piece`, `wardrobe change` |
 | Brand names, celebrity names, third-party IP | Triggers IP blocklists | Describe visual design, era, material, and observable features only |
 
 ---
@@ -75,6 +76,7 @@ When a user brings a failed generation or weak prompt (Mode C), diagnose the **r
 2. **Stop-Rule Ladder**:
    - *Same flaw 2 times in a row* → Stop re-rolling; diagnose root error code (`F-*`) and rewrite the responsible block.
    - *10–15 iterations without success* → **The shot design itself is overloaded, NOT the wording.** Split the shot in two, remove a simultaneous action, switch angle, or fix the underlying reference sheet.
+   - *Same defect across 4 batches* → Four-Batch Ceiling: it is a prompt or source fault; more batches only burn credits.
 3. **Post-Production & Salvage Discipline**:
    - **Frame-by-Frame Scrub**: Inspect every kept clip frame-by-frame (faces, fingers, prop geometry)—one bad frame breaks the cut.
    - **Head/Tail 0.5s Trim Margin**: Models drift most in the first and last 0.5s; design shot pacing slightly longer to trim edges cleanly.

@@ -12,10 +12,14 @@ Always specify **diagonal Field of View (FOV) + physical camera distance + 3–4
 |---|---|---|---|
 | **Distant Observation / Surveillance** | **`8°` Super-Telephoto** | `20–25m` | Extreme background compression into soft color wash; razor focus solely on subject; **mandatory foreground occlusion** (dark blurred objects framing lower 30–45% of frame). |
 | **Tight Emotional Close-Up** | **`18°` Classic Telephoto** | `6–8m` | Close framing achieved by lens reach, not physical proximity; razor-thin focus isolating eyes; background melted into creamy bokeh; distant elements stacked flat behind subject. |
+| **Extreme Close-Up / Macro Detail** | **`12°` Long Telephoto** | `0.25–0.8m` (macro) or `8–10m` (telephoto ECU) | One small subject (eye, hand on object, prop detail) fills the frame; focus plane only millimeters deep; everything else dissolves into abstract color. |
 | **Medium Portrait / Dialogue** | **`29°` Short Telephoto** | `4–6m` | Flattering stable facial proportions; subject pops sharply from softly compressed bokeh background; zero wide-angle nose distortion. |
 | **Natural Documentary / Human Eye** | **`47°` Standard Normal** | `3–5m` | Zero optical distortion; grounded human-eye proportions; comfortable depth of field with readable background context. |
+| **Classic Wide-Normal / 35mm Cinema** | **`63°` Wide-Normal** | `1.5–3m` | Slight environmental expansion without edge stretching; subject and surroundings read together; straight lines stay straight. |
 | **Wide Environmental Action** | **`84°` Classic Wide** | `1–1.5m` | Immediate foreground body presence looms larger; environment remains visible to frame edges; deep readable focus; **straight architectural lines stay rectilinear, no fisheye curve**. |
 | **Epic Architecture / Intimate Wide** | **`107°` Wide Rectilinear** | `0.5–0.8m` | Foreground looms dramatically; wide spatial expansion to all four edges; edge-to-edge focus; rectilinear lines, no circular vignette. |
+
+> **Paired notation**: When a platform or crew vocabulary expects focal lengths, write the FOV degree first and the focal length in brackets, e.g. `47° [50mm]` or `24° [85mm]`. The degree stays the controlling value.
 
 ### Content-FOV Alignment & Anti-Drift Rules
 - **Never mix incompatible content classes inside one single take** (e.g., macro hand detail + wide room geography + tight telephoto portrait). Mixing causes lens drift—split into separate shots with explicit `HARD CUT` and `LENS LOCK SHOT A = 84°` / `LENS LOCK SHOT B = 29°`.
@@ -50,6 +54,8 @@ Use ONLY when color separation serves narrative clarity (derive hues from scene 
 - `30%` Secondary separation tone (e.g., faded olive uniform / cool shadow)
 - `10%` Narrative accent (e.g., single amber warning beacon / crimson cuff)
 
+**Multi-Band Budget**: For stylized or multi-world films, extend the hierarchy into explicit percentage bands (`70% / 20% / 10%`, or five bands such as `34% / 22% / 16% / 12% / 10%`). When two worlds cross-cut (cold real world vs warm dream world), add: `The two palettes never mix in one shot.`
+
 ### 3.3 Material Response Differentiation
 Name **material + finish + light interaction** so skin, cloth, and metal do not share the same plastic sheen:
 - **Skin**: visible pores, fine vellus hair, natural oil on T-zone, subtle subsurface warmth, capillary flush—no airbrushed smoothing.
@@ -81,6 +87,7 @@ Every physical action must follow a causal chain:
 3. **Zero Unscripted Mouths & Zero Unwanted Music**:
    - Explicitly list: `All other characters keep lips completely still. No ad-libs, no extra breaths or chuckles outside scripted dialogue.`
    - Always close with: `Diegetic SFX only — [list 2–3 grounded room/prop sounds]. Ambient bed dips cleanly under speech. No music. No subtitles.` (Omit `"No music"` only if the user explicitly wants generated BGM.)
-4. **Dialogue-Action Timing Budget**: Real speech runs ~2.2–2.8 words/second. Never cram 25 words into a 4-second clip alongside complex stunts.
-5. **Cross-Cut Emotional Glue**: When a shot directly answers the previous clip's line, add inside `AUDIO`:
+4. **Phonetic Pronunciation Lock**: For non-English lines, regional accents, or invented proper nouns, add a syllable guide and a mispronunciation guard right after the quoted line, e.g. `Phonetic: "kah-BAHL-toh" — three syllables ending in "-alto" like "salto", never "kobelio".` Keep the quoted line itself in the target language.
+5. **Dialogue-Action Timing Budget**: Real speech runs ~2.2–2.8 words/second. Never cram 25 words into a 4-second clip alongside complex stunts.
+6. **Cross-Cut Emotional Glue**: When a shot directly answers the previous clip's line, add inside `AUDIO`:
    `Prior audio context only, not visual content: "[last 3–5 words of previous shot]." Listener reacts before answering.`

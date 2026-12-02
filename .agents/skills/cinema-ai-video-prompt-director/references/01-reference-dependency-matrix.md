@@ -48,6 +48,30 @@ Never mix states in one description or one asset. Create separate `@tags`:
 
 ---
 
+## 2.5 Asset-Class Model Routing, Creature Sheets, Size-Ref Frames & Stylized 3D Rules
+
+### Model routing per asset class (no single "best" image model per project)
+| Asset class | Preferred model | Reason |
+|---|---|---|
+| Human character sheets, face match, surgical fixes | `Nano Banana Pro` / `Nano Banana 2` | Strongest face match; holds input images best for one-line edits |
+| Fantasy creatures; atmospheric or stylized 3D scene plates | `Seedream 5.0 Pro` | Strong creature and cinematic-register plates |
+| Wardrobe, wardrobe swaps, bulk plates | `GPT Image 2.0` / `2.5` | Handles clothing and typography well; may skew warm-yellow on locations |
+| Live-action cinematic locations and cast | `Soul Cinema` / `Soul Location` / `Soul Cast` | Most cinematic frames; batch cheaply and select by light |
+
+### Creature dual close-up sheet
+Three panels: full body in action, head with mouth closed, head with mouth open (roar or speech). Two matching head angles pin both extremes so the jaw cannot reshape the skull mid-shot.
+
+### Extreme size-ref frame
+When two subjects have an extreme scale ratio and no shared body landmark (rider on a giant creature), build one reference image showing the pair together (wide side profile, three-quarter front, close-up of the contact point). Write the proportion in the image's own prompt using human-height comparisons, save it as a separate named asset, attach it to every shot containing both subjects, and add `if scale is uncertain, render smaller`. For props, build a prop-beside-human-hand scale sheet.
+
+### Stylized 3D anti-Memoji law
+- Give every character one exaggerated feature and build the rest around it; no two background characters share a face.
+- Move fidelity out of the face and into heavy cloth: visible weave, stitch, fold behavior, soft wear at cuffs and hems.
+- Hand-made surfaces (brush-direction paint, carved wood grain, thumb-marked clay); hair as a sculpted mass; shadows lifted and tinted with zero pure black.
+- State the medium exclusion explicitly: `NOT claymation and NOT stop motion — smooth continuous CG feature animation.`
+
+---
+
 ## 3. Location, Reverse-Angle, Prop & Crowd Engineering
 
 ### 3.1 Location Spatial Plates (`3/4 View + Anchor + One Light Logic`)
@@ -75,6 +99,12 @@ Never write `"use image 1 as reference"`. Every attached reference must declare 
 | **Prop Sheet** | `inherit ONLY prop geometry, scale, material finish, and damage/glow state` | `exclude studio backdrop and overhead product angle` |
 | **Crowd Variety** | `VARIETY REFERENCE ONLY — sample diverse silhouettes, outfits, and faces` | `exclude lineup standing pose, studio background, and cloning any single face` |
 | **Start Frame (I2V)** | `frame-one exact composition, lighting, and initial pose` | *(none — drives frame 1 directly)* |
+
+### Extra reference-scope rules
+- **Place-Ref Decoupling**: A location image supplies geometry only. State `place reference only — room geometry, materials, light direction; not the rendering target`, and let OPTICS and CAMERA set the framing.
+- **Explicit Plate-Light Override**: If the supplied plate shows lighting that contradicts this shot (windows glowing when the scene is fully dark), name it and override it: `the plate shows lit windows; in this sequence every window is dark.`
+- **Active-Ref Contamination Ban**: Never attach a prop or character reference that is not active in this exact shot; unneeded references leak into the frame. Shoot that element separately and cut it in.
+- **Monochrome Storyboard Medium Exclusion**: When a storyboard grid is monochrome and the film is not, add `Do not render in pencil, ink, or monochrome — the board's drawing style is not the film's style.`
 
 ---
 
@@ -134,4 +164,32 @@ MIRRORED SPATIAL LAYOUT:
 
 PRESERVE EXACTLY:
 - Architectural proportions, material textures, color palette, atmospheric haze, and realistic film still aesthetic.
+```
+
+### Template G — Strict Single-Frame Retouch & Wardrobe-Swap Contract (`Nano Banana Pro` / `Nano Banana 2`)
+*Use for one-point edits on an approved asset. Two shapes:*
+```text
+SOURCE
+@image1 is the picture being edited: [one-line description]. It is the ground truth. Reproduce it — the same framing, composition, subjects in the same positions, light, lens, and grade.
+
+EDIT
+[one line: the single change]
+That is the ONLY difference from the source. Everything the source shows and this does not name stays exactly as it is. This is a retouch of one frame, not a new take — if the result could be mistaken for a different shot of the same subject, it is wrong.
+
+LOCKS
+Same sheet layout, same views at the same scale, same plain background, same even neutral lighting, true-to-life colour. No grade, no grain, no vignette, no depth-of-field blur.
+```
+```text
+SUBJECT
+[Character], exactly as shown in @image1 — same face and bone structure, eyes, skin tone, hair colour and hairline, build, apparent age. A different face is a failed result.
+
+CHANGE
+[the single wardrobe or state change]
+This is the ONLY thing that differs from the reference.
+
+LAYOUT
+The same sheet layout as @image1: same views, same arrangement, same scale, same plain background.
+
+LOCKS
+Same framing and camera distance, same even neutral lighting, no grade, no grain, nothing added that the reference does not have.
 ```

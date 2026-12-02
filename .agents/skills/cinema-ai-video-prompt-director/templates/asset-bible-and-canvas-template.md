@@ -25,6 +25,18 @@ Use this template in **Mode B (Studio Multi-Shot Mode)** to manage characters, l
 | `@loc_alley_rev` | Location | 180° reverse angle | P1 | `assets/loc_alley_rev.png` (`draft`) | Opposite storefront & alley depth | **DO NOT use as start frame**, framing |
 | `@prop_case_closed` | Prop | Locked matte aluminum case | P0 | `assets/prop_case_closed.png` (`approved`) | Exact clasp, proportions, matte finish | Studio grey surface |
 
+### 2.1 Workspace Folder + `@Element` Layout (Cinema Studio style)
+Projects that do not use a visual canvas organize assets as folders plus reusable named elements addressed inline with `@`:
+```text
+Characters/   @char_<name>_<state>
+Locations/    @loc_<place>_<variant>
+Props/        @prop_<item>_<state>
+Audio/        voice, score, SFX stems
+Scenes/       generated shots by sequence
+Approved/     promoted takes only
+```
+Rule: generate each element once, then reference it in every shot that needs it.
+
 ---
 
 ## 3. Character Master Acting & Voice Profiles
