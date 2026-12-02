@@ -6,7 +6,7 @@
 
 ## 1. The 5 Pillars of Every Living Scene
 
-Before writing a single acting line, verify all 5 pillars for the lead character(s):
+Use these 5 pillars as a director's lens to feel why the character moves—pick what clarifies the scene, and never copy these labels into the final video prompt:
 1. **Objective (Verb aimed at partner)**: What they want *right now* from *someone specific* (`"make him confess"`, `"hide the injury until she leaves"`, `"force an apology"`). Never a state (`"be angry"`).
 2. **Obstacle & Stakes**: What blocks them (external resistance, ticking clock, or internal pride) and what happens if they fail (must genuinely frighten them).
 3. **Tactics (Changing Verbs)**: Concrete methods (`press`, `charm`, `mock`, `stall`, `deflect`, `plead`). Dead acting uses one tactic for the whole shot; living acting **switches tactics** when the first fails.
@@ -15,7 +15,54 @@ Before writing a single acting line, verify all 5 pillars for the lead character
 
 ---
 
-## 2. Emotion-to-Observable-Physics Translation Cookbook
+## 2. Live-Action Acting Craft for AI Video (Stanislavski, Meisner & Screencraft — Non-Checklist Palette)
+
+> **Non-Checklist Rule (`非卡点调用原则`)**: Treat this section as an on-set director's seasoning palette—**never** as a mandatory checklist or extra QA gate. For any shot, pick only the **1–2 craft levers** that fix what feels flat, staged, or synthetic. **Keep all acting-school jargon in your own head**: never write `"Stanislavski"`, `"Meisner"`, `"Pinch and Ouch"`, `"Public Solitude"`, or `"Psychological Gesture"` into a video prompt—translate them strictly into camera-readable physical, timing, gaze, weight, and acoustic cues.
+
+### 2.1 Master-to-AI-Camera Translation Palette
+
+| Acting Principle (Source) | Common AI Video Failure | Camera-Readable AI Prompt Practice | Reach For It When... |
+|---|---|---|---|
+| **Given Circumstances in the Body** (*Stanislavski* — 规定情境渗入身体) | Actors move as if in a neutral 22°C studio regardless of weather, price, or stakes | Encode real-time physical constraints into posture & contact: hunched collar against dawn chill, shallow white breath, elbow hovering off expensive leather, boots planted strictly inside a white towel | A scene feels weightless or disconnected from cold, heat, cramped space, or social stakes |
+| **Public Solitude & Shifting Circles of Attention** (*Stanislavski* — 当众孤独 · 注意力圈层缩放) | Solo actors look "camera-aware" like ad models posing for the lens | Lock solo characters inside the **Small Circle** (hands, zipper, phone screen—completely oblivious to the lens), and drive silent beats by expanding the circle (`Small → Medium/Large` when an off-screen horn or voice hits) | Solo shots feel posed, commercial-like, or glassy-eyed |
+| **Method of Physical Actions & Tactile Resistance** (*Late Stanislavski* — 形体动作法 · 物理阻力) | Hands glide through props effortlessly like weightless pantomime | Embed mild physical friction into business: a zipper snags and takes a second tug, a stiff cargo flap needs flat palm weight, a heavy tailgate requires a firm swing—organic pauses and micro-tension emerge from the physics | Prop interactions look floaty, rushed, or fake |
+| **Pinch & Ouch — Zero Pre-Acting** (*Sanford Meisner* — 捏一下才痛 · 严禁抢戏预演) | Receiver anticipates a touch or line 0.5s early, breaking realism | Keep the receiver 100% absorbed in current business until the trigger (`Pinch`) actually lands, then script a `0.15–0.35s` intake lag before the visible `Ouch` (`hands freeze → eyes flick → torso turns`) | Reactions look rehearsed, telegraphed, or dead |
+| **Attention Off Yourself & Reality of Doing** (*Sanford Meisner* — 注意力投向对手 · 实做真实感) | Two actors emote in parallel silos instead of reacting to each other | Drive reaction shifts from a specific detail noticed *on the partner* (jaw tightening, gaze dropping, hand reaching for door) while keeping independent tasks functionally real | Dialogue shots feel like two solo monologues stitched together |
+| **The Moment Before & Concrete Destination** (*Uta Hagen* — 上一秒余势 · 具体物理目的地) | Frame 1 looks like a frozen puppet waiting for `"Action!"`, and turns drift aimlessly | Start **in medias res** with physical inertia from 2 seconds prior (mid-exhale, mid-wipe, fingers still dusting grit), and give every head turn or step a concrete spatial target (door handle, fallen cap, rearview mirror) | Opening frames look stiff or character movement meanders |
+| **Leading Body Center & Micro-Psychological Gesture** (*Michael Chekhov* — 身体引领重心 · 微缩心理手势) | Every character shares the same generic upright posture | Differentiate energy via one physical leading center: forehead/brow leading (calculating, scrutinizing), sternum leading (bravado/status), low belly/pelvis settling (fatigue/grounded weight), or subtly caving shoulders (guilt/stinginess) | Ensemble characters feel physically indistinguishable |
+| **Playable Action Verbs & Playing Against the Emotion** (*Judith Weston / Stella Adler* — 可执行及物动词 · 压住演的双向角力) | Mugging, soap-opera faces, or generic `"acts sly / angry"` adjectives | Replace result adjectives with partner-directed transitive verbs (`stall`, `brush off`, `quietly pocket the win`) plus **Impulse + Suppression** (mouth corner tries to lift while lips press flat to hide it; voice drops quieter when furious) | AI overacts, grins naively, or turns melodramatic |
+| **Organic Communication & Give-and-Take Through the Tail** (*Stanislavski & Meisner* — 有机交流 · 给球—接球回弹与尾拍不断电) | Character finishes a line or gesture and instantly powers off into dead air / blank freeze | Close every targeted action or addressed line with live rebound—an on-screen reaction, an off-screen muffled reply, a mechanical/environmental proxy (red brake lights flashing + double-honk), or active expectant listening posture through the tail (detailed in Section 5 item 6) | Addressed lines end abruptly, off-screen partners feel nonexistent, or shot tails go lifeless |
+| **Split Tempo-Rhythm** (*Stanislavski* — 内外节奏反差) | One-dimensional acting where fast = frantic everywhere and slow = sleepy everywhere | Split outer physical rhythm from inner micro-rhythm: slow unhurried hands pouring tea while chest breathes shallow and eyes snap to the doorway every 1.5s, or brisk mechanical packing paired with a flat deadpan face | Suspense, concealed panic, or cold competence needs layered tension without melodrama |
+| **Play the Reality, Not the Genre** (*Universal Screencraft / Johnstone / Keaton* — 演情境真实，不演类型标签 · 反自知法则) | Characters "signal" the genre to the camera—winking at jokes in comedy, bug-eyed screaming in thrillers, soap-opera crying in drama, or hero-posing in action | Keep 100% earnest belief in the literal stakes with zero self-awareness: **Comedy** = solemn focus on absurd stakes + delayed double-take (`continue 0.4s → freeze → second look`) + status seesaw; **Thriller/Horror** = practical survival listening & quiet lock-checking; **Drama/Romance** = fighting to hold composure behind ordinary business; **Action** = fatigue, weight & recoil over trailer posing | Performances feel self-conscious, goofy, melodramatic, or trailer-posed in any genre |
+
+### 2.2 Lens-to-Performance Scale Calibration (Michael Caine / Screen-Scale Rule — 景别表演刻度校准)
+
+| Shot Scale & FOV | What Carries the Acting | AI Overacting Trap | Directing Calibration |
+|---|---|---|---|
+| **Close-Up (`12°–29°`)** | Pupil focus, catchlights, breath, 2–3mm jaw/lid shifts, rare deliberate blinks (*"don't blink on a power beat"*) | Head bobbing, eyebrow gymnastics, wide grins → instant uncanny-valley mugging | Keep head still; direct eyes, breath, and microscopic lip/jaw tension only |
+| **Medium (`35°–50°`)** | Hands on props, shoulder angle, torso torque, interrupted business, gaze-before-turn | Empty dangling hands or face doing all the work | Give hands functional resistance-bearing business; let facial shifts stay subtle |
+| **Wide / Master (`63°–107°`)** | Silhouette, spine curve, gait weight, proxemic distance shifts, full-body stops/pivots | Scripting tiny eyebrow/pupil nuances invisible at wide FOV | Direct posture geometry, spacing changes, and clear physical pauses/turns |
+
+### 2.3 Vocal & Breath Acting for Unified Audio-Video Models (声音与气口表演 · 非播音腔法则)
+
+Apply selectively inside `AUDIO` (and synced body cues) on dialogue shots—never as a rigid rule:
+- **Impulse-Breath Before Words (`话前气口`, Meisner / Linklater)**: Real speech rarely starts cleanly like TTS—include a `0.2–0.4s` audible intake, quiet nasal scoff, or swallow before a loaded line so the thought visibly and audibly forms first.
+- **Throwaway Delivery vs Operative Word (`轻描淡写与重音落点`)**: Never let AI hammer every syllable equally; mark whether a sharp line is tossed away lightly over physical business (`throwaway delivery`) or lands dryly on one concrete operative word.
+- **Vocal-Physical Friction (`体态发声耦合`)**: Align voice texture to body state—slightly breathy/clipped while bending over a trunk, tight-jawed in freezing dawn air, or quieter (never louder) when suppressing anger.
+- **Natural Trailing-Off & Conversational Seams (`吞尾、停顿与口语修正`)**: Allow realistic mid-thought hesitations, interrupted breath, or trailing off when the speaker spots something (`"不是，我意思是——"`) instead of robotic broadcast diction.
+
+### 2.4 Six On-Set AI Directing Instincts (Instead of X → Direct Y)
+
+1. **Moment Before (In-Medias-Res Opening)**: Instead of *"Azhe stands beside the car and looks at his phone"* → *"Already mid-exhale from a chilly wait, Azhe's hunched shoulders stay tucked around his chest-high phone as his thumb finishes scrolling."*
+2. **Pinch → `0.2s` Lag → Ouch (Zero Pre-Acting)**: Instead of *"Dapeng notices Song Kai behind him as Song Kai pats his shoulder"* → *"Dapeng stays absorbed smoothing the floor towel until Song Kai's palm lands on his shoulder; his hands freeze for a beat, eyes flick sideways, then his head turns back in surprise."*
+3. **Public Solitude → Circle Expansion**: Instead of *"Xiaoman deletes the message and looks around"* → *"Locked in her own bubble over the glowing screen, Xiaoman taps delete with zero awareness of the street until a distant horn makes her eyes lift first, then her chin."*
+4. **Impulse + Suppression (Playing Against the Emotion)**: Instead of *"Azhe smiles slyly and happily"* → *"Azhe presses his lips flat to keep a straight face while one corner twitches upward asymmetrically and his narrowed eyes glint with quiet calculation."*
+5. **Playable Verb + Physical Resistance**: Instead of *"Xiaoman nervously organizes the snacks"* → *"To bury the hidden tubs fast, Xiaoman shoves crinkling jerky pouches aside and leans palm weight onto the stiff cargo flap until it seats flush."*
+6. **Organic Give-and-Take & Tail Life (Off-Screen Proxy Feedback)**: Instead of *"Xiaoman yells toward the car and the shot ends"* → *"Xiaoman calls 3m forward toward the open driver window; 0.3s later the red brake lights flash twice with a brisk double-honk and a muffled cab grunt, and her mischievous grin stays alive as she pivots toward the rear door."*
+
+---
+
+## 3. Emotion-to-Observable-Physics Translation Cookbook
 
 Never write `"she is sad"` or `"he is furious"`. Translate emotions into **muscles, breath, gaze, weight, and unspoken intention (`INNER`)**:
 
@@ -35,7 +82,7 @@ Never write `"she is sad"` or `"he is furious"`. Translate emotions into **muscl
 
 ---
 
-## 3. Mandatory Eye Life (No Dead AI Eyes)
+## 4. Mandatory Eye Life (No Dead AI Eyes)
 
 Dead, glassy, unblinking eyes are the #1 tell of AI video. Every close-up and medium shot **must** include ocular life:
 - **Micro-Saccades & Gaze Targeting**: Eyes subtly scan between partner's eyes, hands, and room anchors—never frozen like a mannequin stare.
@@ -46,7 +93,7 @@ Dead, glassy, unblinking eyes are the #1 tell of AI video. Every close-up and me
 
 ---
 
-## 4. Physical Life, Business & Ensemble Craft
+## 5. Physical Life, Business & Ensemble Craft
 
 1. **Physical State Parameters**: Set **Center of Gravity** (high chest/chin = status/aggression; low shoulders = fatigue/submission), **Tempo** (ragged fast = panic; slow economical = power), **Openness** (open vs crossed), and **Breath-Physics Sync** (someone who just sprinted cannot speak with calm steady breath).
 2. **Business & The Interrupted-Action Accent**: Never have characters stand empty-handed "having a conversation". Give them real physical **Business** (wiping a glass, counting coins, scrolling a tablet, taping a wrist) and talk over it. **The strongest dramatic punctuation in a scene is when their hands suddenly STOP the business** the instant a critical line lands.
@@ -60,7 +107,7 @@ Dead, glassy, unblinking eyes are the #1 tell of AI video. Every close-up and me
 6. **Targeted Action, Addressed Dialogue & Causal Reaction Completion**:
    - **Targeted Tactile Intent**: Every physical prop action must show real weight, resistance, and goal (shifting snack pouches aside with real crinkle, pressing a stiff cargo flap flat with palm weight)—never aimless patting or vague "organizing".
    - **Addressed Dialogue (`说话有明确对象`)**: Every spoken line must name its concrete addressee, spatial eye-line/torso orientation, and distance-appropriate vocal projection (calling toward the driver's window 3 meters ahead, never shouting aimlessly into empty air).
-   - **Causal Reaction Beat & Dramatic Feedback Circuit (`给球—接球回弹闭环`)**: Whenever Character A touches, pats, intervenes on, or addresses a line/action at Character B (on-screen or off-screen), close the dramatic circuit rather than cutting on dead air:
+   - **Causal Reaction Beat & Dramatic Feedback Circuit (`给球—接球回弹闭环`)** *(operationalizing Section 2.1's Stanislavski Organic Communication & Meisner Give-and-Take)*: Whenever Character A touches, pats, intervenes on, or addresses a line/action at Character B (on-screen or off-screen), close the dramatic circuit rather than cutting on dead air:
      1. *On-screen physical/verbal reaction*: `0.6–1.2s` unmistakable response (hands pause → eyes flick → startled look back over shoulder).
      2. *Off-screen muffled verbal reply*: `1.5–2.0s` muffled cab/doorway answer matching spatial distance & occlusion.
      3. *Off-screen mechanical / environmental proxy feedback*: e.g., red brake lights flashing + impatient double-honk (`"嘀嘀！"`), door ajar chime, or porch light flicking on.
@@ -68,9 +115,9 @@ Dead, glassy, unblinking eyes are the #1 tell of AI video. Every close-up and me
 
 ---
 
-## 5. Character Master Profile, Scene Adaptation & Voice Lock
+## 6. Character Master Profile, Scene Adaptation & Voice Lock
 
-### 5.1 Master Acting Profile (150–220 Words, Stored in Asset Bible)
+### 6.1 Master Acting Profile (150–220 Words, Stored in Asset Bible)
 Write once per recurring character (NO numeric age, NO wardrobe, NO camera/lighting):
 ```text
 Character acting as [NAME]. [Observable physical build, wear, and posture as biography].
@@ -82,12 +129,12 @@ However, when [specific emotional trigger], [exact visible collapse/transformati
 Softening target: [exactly ONE person, animal, or object for which the face genuinely softens].
 ```
 
-### 5.2 Scene Adaptation ("Transform, Don't Delete")
+### 6.2 Scene Adaptation ("Transform, Don't Delete")
 Never paste the Master Profile raw into a video prompt. Rewrite it into **one present-tense paragraph** for THIS shot:
 - Include ONLY characters visible in this shot.
 - If a signature habit is blocked by posture (e.g., a restless pacer is trapped sitting in a car), **transform** that nervous energy into an available outlet (thumb tapping the steering wheel, shifting weight against the seatbelt).
 
-### 5.3 Voice Lock (Fixed Forever — Never Adapted)
+### 6.3 Voice Lock (Fixed Forever — Never Adapted)
 Lock 1–2 sentences per speaking character (NO numeric age):
 ```text
 "[Origin/accent adult] voice; [pitch and timbre—e.g., low gravelly baritone / crisp flat alto]; [tempo and delivery—e.g., unhurried economical phrases, drops quieter when angry]."
@@ -96,7 +143,7 @@ Paste verbatim **ONLY inside the `AUDIO` block** on shots where the character sp
 
 ---
 
-## 6. Key Pivot States (`Start → Process Pivot → End`) & The 0–5 Performance Self-Check
+## 7. Key Pivot States (`Start → Process Pivot → End`) & The 0–5 Performance Self-Check
 
 - **Key Pivot States (Not Blind Jumps, Not Trivial Wind-Up Fluff)**: Video models smear on 5-step trivial wind-ups (`"reaches into pocket, pulls out key, fumbles, aligns, inserts"`), **AND** fail on blind Start→End jumps where topology/hand-state changes (`"holding flask → tucks collar tag"` vanishes the flask). Always chain **Start State → 1–2 non-obvious key intermediate pivot states → Settled End State** (e.g., `clamps flask under armpit → tucks collar tag → reclaims flask`; `hands freeze → eyes flick → turns back in surprise`).
 - **Scale Check (Aim for 4+ on Hero Shots)**:
@@ -111,7 +158,7 @@ Paste verbatim **ONLY inside the `AUDIO` block** on shots where the character sp
 
 ---
 
-## 7. Silent Storytelling, Restraint & The Anti-Billboard Law (静默叙事 · 含蓄收敛 · 反大字报)
+## 8. Silent Storytelling, Restraint & The Anti-Billboard Law (静默叙事 · 含蓄收敛 · 反大字报)
 
 - **The Mute-Test Principle**: Strong acting and clear blocking must communicate tension, deceit, status, and comedy **even with audio muted**. Do not over-explain visual gags through redundant dialogue or wall-to-wall voiceover.
 - **Understated Natural Discovery + Brief `1.0–1.8s` Flash Inserts (`点到为止`)**: Present story clues at **real-world scale and natural human viewing angles**. When the audience genuinely needs to register specific phone text or an on-screen interaction (like deleting a WeChat message), insert a **brief `1.0–1.8s` natural POV/OTS close-up flash** anchored to an authentic UI / micro-interaction reference image, then cut right back to the actor's face—avoiding both unreadable distant phones and giant white-screen billboards.
