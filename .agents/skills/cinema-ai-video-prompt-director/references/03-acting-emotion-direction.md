@@ -143,9 +143,16 @@ Paste verbatim **ONLY inside the `AUDIO` block** on shots where the character sp
 
 ---
 
-## 7. Key Pivot States (`Start → Process Pivot → End`) & The 0–5 Performance Self-Check
+## 7. Cinema Pre-Vis, Biomechanical Rehearsal & Key Pivot States (电影级实景预演与关键过程态拆解) & 0–5 Check
 
-- **Key Pivot States (Not Blind Jumps, Not Trivial Wind-Up Fluff)**: Video models smear on 5-step trivial wind-ups (`"reaches into pocket, pulls out key, fumbles, aligns, inserts"`), **AND** fail on blind Start→End jumps where topology/hand-state changes (`"holding flask → tucks collar tag"` vanishes the flask). Always chain **Start State → 1–2 non-obvious key intermediate pivot states → Settled End State** (e.g., `clamps flask under armpit → tucks collar tag → reclaims flask`; `hands freeze → eyes flick → turns back in surprise`).
+- **4-Step Real-Cinema Rehearsal Simulation** *(run internally before writing any physical/UI shot—never dump as checklist headers or extra QA gates)*:
+  1. **Real-World Mechanics & UX Pre-Research (`真实物理与交互机制预调研`)**: Verify how the real object, garment, vehicle, or app actually works before scripting—e.g., jacket hangtags emerge from *inside the neck collar opening* (never glued under the outer hood); real iOS WeChat message arrival pops a new white bubble up from the chat bottom with a notification chime, and deletion uses a centered white modal (`确认删除？` `[取消 | 删除]`) that dismisses and collapses the bubble cleanly; left-hand-drive (LHD) cars put driver & steering wheel on vehicle-LEFT and passenger glovebox on vehicle-RIGHT.
+  2. **3D Overhead Floor-Plan & Reference-POV Alignment (`三维俯视平面图与参考图机位对齐`)**: Sketch the top-down spatial layout first and **align camera POV to the native left/right orientation of your interior/location reference image** (e.g., if the cockpit ref shoots from rear-center looking forward with steering wheel on frame-LEFT and glovebox on frame-RIGHT, shoot from rear-center looking forward—never force the model to mentally mirror a reference image, which causes seat swaps).
+  3. **First-Person Two-Hand Dry-Run & Container Access (`双手账本与开合前提空手走一遍`)**: Physically walk through `LEFT HAND` vs `RIGHT HAND` across every timestamp:
+     - Prefer **zero-transfer single-hand hold** over needless juggling (`EXACTLY ONE silver flask held continuously in left hand → right hand free to act`, instead of right-hand→armpit→right-hand juggling).
+     - Audit **ALL** recurring character base sheets (lead AND secondary characters) to purge baked-in held props (cups, flasks, phones, sunglasses) BEFORE rolling (`F-BAKED-PROP-DUP`).
+     - Verify **Container Access**: never shove an object into a closed glovebox, pocket, or bag without either starting with the lid/zipper visually open (with an open-state ref!) or explicitly opening its latch first; if a phone goes into a pocket, complete the pocket tuck cleanly *before* using both hands to slam a door.
+  4. **Compress Rehearsal Into `Start → 1–2 Key Pivot States → End` (`推演做实，提示词写精`)**: Video models smear on 5-step trivial wind-ups (`"reaches into pocket, pulls out key, fumbles, aligns, inserts"`), **AND** fail on blind Start→End jumps where topology or hand-state changes. Keep the 4-step dry-run in your pre-production thinking and emit only lean **Start State → 1–2 non-obvious key intermediate pivot states → Settled End State** choreography.
 - **Scale Check (Aim for 4+ on Hero Shots)**:
   - `0–2`: Lines recited / generic emotional face / dead eyes / synchronized reactions / no business. *(Rewrite before shipping!)*
   - `3`: Clear objective, beats, listening, plausible body—missing subtext.

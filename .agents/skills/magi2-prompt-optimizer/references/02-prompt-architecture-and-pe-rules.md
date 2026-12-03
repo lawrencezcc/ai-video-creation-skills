@@ -51,7 +51,7 @@ Timed multi-shot sequences (`2–5` hard cuts across `10–30s`) are a proven co
    - **Subtext-Matched Micro-Expressions & Realistic Corneal Catchlights**: Distinguish opportunistic smirks (`narrowed calculating eyes, asymmetric corner twitch`) from naive warmth, and require **motivated corneal catchlights (`写实眼神光`)** matching the scene's actual light.
    - **Visual Restraint, Timeline Hygiene & Silent Comedy Timing**: End any preceding voiceover **before** a physical-comedy cut so Foley and silent acting get `2–4s` of clean breathing room; verify in-frame UI/dialogue never spoils unhappened future plot events.
    - **Hidden-Wipe One-Take Trick**: Pass a thick tree trunk, bridge pillar, corner wall, or passing truck across the foreground to mask seasonal, era, or lighting swaps cleanly on the exit frame `[T1·官方]` `[T2·热门原词]`.
-5. **`PHYSICS & COMMON SENSE`**: Cloth/hair delay, liquid surface tension, gravity recoil, mechanical/anatomical accuracy (exhaust from rear tailpipe, legs in proper footwell), and **held-object permanence** (`clamp flask under arm → tuck tag → reclaim flask`).
+5. **`PHYSICS & COMMON SENSE`**: Cloth/hair delay, liquid surface tension, gravity recoil, mechanical/anatomical accuracy (exhaust from rear tailpipe, LHD driver on vehicle-LEFT, open-container prerequisite before stowing items), **3D Ref-POV Alignment** (camera matches interior ref's native left/right orientation), and **Two-Hand Accounting** (`zero-transfer single-hand hold: flask stays in left hand while right hand acts`).
 6. **4-Layer `AUDIO`**: See [03-audio-omni-ref-and-keyframes.md](./03-audio-omni-ref-and-keyframes.md).
 7. **`POSITIVE LOCKS` / `连续性约束`**: Concise positive invariants (faces, outfits, prop scale, screen orientation, no watermarks/subtitles).
 
