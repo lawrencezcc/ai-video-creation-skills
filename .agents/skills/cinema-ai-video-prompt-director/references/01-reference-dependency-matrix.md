@@ -23,6 +23,7 @@ Evaluate every shot against these 8 reference types and assign priority:
 | 6 | **First / Last Keyframe Still** | `@kf_start` / `@kf_end` | Pure I2V models (Runway, Veo I2V, Wan I2V), complex opening symmetry, or exact in-frame text/signage | P1 when opening pose is physically delicate | Match delivery aspect (`16:9` / `21:9` / `9:16`), 2k · Soul Cinema / NBP |
 | 7 | **Motion / Camera Reference Clip** | `@vid_cam_<style>` | Repeatable signature camera moves (music video whip-pan, fight orbit) across ≥3 shots | P2 for standard narrative cuts | 3–10s clip · Video Ref slot |
 | 8 | **Palette / Mood Board** | `@mood_<seq>` | Strict high-stylization grade (noir, neon-cyberpunk, period tint) across a whole sequence | P2 when Location Sheet already carries look | `16:9` / `21:9` · Style/Mood ref slot |
+| 9 | **Character Voiceprint Audio** *(Voice-Design-First, Non-Blocking)* | `@audio_voice_<name>` | **Default P1** via **`音色生成 / Voice Design`** FIRST (`seed-audio-1.5` with `force_instrumental=0` on LibTV/Dreamina, or `Voice Design`) alongside Character Base Sheet (never preset TTS cards). **Skip without blocking** if user opts out or `@Audio` is unavailable (fall back to text `Voice Lock`). | P2 / Skip if user opts out or silent character | `5–10s` dry film-sync speech · `seed-audio-1.5` / `Voice Design` |
 
 ---
 
@@ -121,6 +122,7 @@ Never write `"use image 1 as reference"`. Every attached reference must declare 
 | **Prop Sheet** | `inherit ONLY prop geometry, scale, material finish, and damage/glow state` | `exclude studio backdrop and overhead product angle` |
 | **Crowd Variety** | `VARIETY REFERENCE ONLY — sample diverse silhouettes, outfits, and faces` | `exclude lineup standing pose, studio background, and cloning any single face` |
 | **Start Frame (I2V)** | `frame-one exact composition, lighting, and initial pose` | *(none — drives frame 1 directly)* |
+| **Voiceprint Audio** | `inherit ONLY vocal timbre, pitch register, chest/nasal resonance, and age-tier vocal texture` | `DO NOT copy sample transcript words, flat neutral reading emotion, or fixed tempo; zero BGM` |
 
 ### Extra reference-scope rules
 - **Place-Ref Decoupling**: A location image supplies geometry only. State `place reference only — room geometry, materials, light direction; not the rendering target`, and let OPTICS and CAMERA set the framing.
@@ -239,3 +241,26 @@ Photorealistic close-up over-the-hand photograph of a [subject description] hand
 ```text
 Photorealistic close-up over-the-hand photograph of a [subject description] hand holding a smartphone at a natural 30-degree angle in cool overcast outdoor light, thumb hovering directly over a live [WeChat / app] micro-interaction menu on screen: the exact chat thread from @image1 is visible underneath, with a crisp native dark-grey context popup / bottom action sheet showing "复制 / 转发 / 删除" or red "确认删除" button cleanly highlighted under the thumb. Authentic everyday phone UI proportions, subtle outdoor sky reflection on glass, zero giant billboard text.
 ```
+
+### Template K — Bespoke Character Voice Design Prompt (`seed-audio-1.5` / `音色生成` — Anti-Template Film Sync-Sound)
+*Run **`音色生成` (`seed-audio-1.5` with `force_instrumental=0` on LibTV/Dreamina, or `Voice Design`)** FIRST—never substitute generic preset TTS voice cards (`少女/御姐/霸道青年`). **3 Template-Tone Traps to Ban**: (1) writing `"人声独白 / 旁白 / 朗诵"` (triggers audiobook narrator mode), (2) writing `"咬字颗粒分明 / 字正腔圆 / 语速平直"` or abstract metaphors like `"如拨算珠"` (triggers newsreader cadence), and (3) writing weather/room nouns inside the header (causes `seed-audio-1.5` to synthesize rain/room SFX). Always ear-audit via `read_file` before downstream use.*
+* **Platform Routing Pitfall (`MCP-First → Chrome DevTools Fallback` for `配音旁白` ≠ `音色生成`)**: Always **prioritize LibTV MCP first** (`get_model("seed-audio-1.5")` to check whether `scene`/`mode` is exposed, or `design_voice` if active). Currently on LibTV, `get_model("seed-audio-1.5").inputContract.parameterSchemas.generate` only exposes `language`, `force_instrumental`, `count` (`additionalProperties: false`), `create_node(nodeType="audio")` hardcodes `scene="Text-to-Speech"` (Tab 1 `配音旁白`, automatic system voice), and `design_voice` targets retired `minimax-voice-design`. Always verify `read_node` (`scene` must NOT be `"Text-to-Speech"`). **Only after confirming MCP does not expose `scene`**, fall back to Mac default Google Chrome via `chrome-devtools --autoConnect` (never an unauthenticated built-in webview) to switch the pre-staged `run=false` node to Tab 4 **`音色生成`** before running.*
+* **Celebrity/Role Voice Reference Rule**: When the user asks to model a character's voice after an actor or screen persona (e.g., 赵丽颖 / 盛明兰), **translate it into concrete acoustic traits** (pitch register, brightness/warmth, subtle nasality, soft-spoken cadence, relaxed phrasing, crisp-yet-gentle endings) and **NEVER write the literal celebrity name** in any AI generation prompt (avoids voice-cloning/IP filter rejection).*
+```text
+[影视剧同期声纯净干声采样，无背景音乐，无环境音，无混响。自然松弛的真人日常交谈原声，不要播音腔，不要有声书朗读感。] 角色名（生理声带质地 + 阅历状态 + 性格分寸 + 对谈松弛感，零数字岁数）：“10–18字自然日常口语试听句（可用‘……’标自然停顿，避开生僻多音字）。”
+```
+
+---
+
+## 6. Mandatory Stage 2.5: Post-Generation & Existing-Asset 5-Axis Visual + Acoustic QA Gate
+
+> **Rule 0 (Full-Resolution & Ear-Audit Mandate)**: Never sign off generated OR pre-existing reference images from `3×3` / `4×4` thumbnail contact sheets, and never sign off voiceprints without listening to the audio file (`read_file`). Always inspect images at **100% native resolution** and run **Parent-Plate Chaining** (passing `@image1` parent plate when creating `Exterior ↔ Interior`, `Room ↔ Open Cabinet`, `Night`, `Tabletop`, or `Before/After` derivatives).
+
+1. **Axis 1 — 3D Geometric & Orthographic Integrity (`F-ASSET-GEOM-SKEW`)**: Walls meet at true `90°` corners aligned with floor tile grids (no trapezoidal wall rotation to cheat a cabinet front); zero hallucinated windows/doors on enclosed walls.
+2. **Axis 2 — Physical Mechanics, Subtleness & Functional Plausibility (`F-ASSET-OVERT-CLUE`, `F-ASSET-CLONE-PROP`, `F-ASSET-RELIEF-INVERT`)**:
+   - Covert secret marks (`暗记`) must stay hairline-subtle (`~0.5–1.5mm`), never giant carpentry mortises;
+   - Multi-prop sets must show real functional differentiation (e.g., batch numbers `壹/貳/叁`) rather than unmotivated Ctrl+C clones;
+   - Pressed clay seal molds must show **sunken intaglio grooves** (not raised ridges); candles sit on tables, never inside porcelain brush-washers.
+3. **Axis 3 — Pairwise Cross-Asset Cluster Consistency (`F-ASSET-CROSS-CONFLICT`)**: Inspect sibling plates side-by-side (`Exterior ↔ Interior ↔ Reverse ↔ Night ↔ Open-Cabinet`, `Room Table ↔ Dish Set ↔ Prop Macro`, `Seal ↔ Clay Mold Before/After ↔ Hand-Scale`, `Char Base ↔ Wardrobe Variant`)—wall openings, window count, candle count, and table joinery (`plain straight-legged` vs `carved waisted`) must match 100%.
+4. **Axis 4 — Typography, Internal Math & In-World Historical Hygiene (`F-ASSET-ERA-SELFNAME`, `F-ASSET-DOC-CONTRADICTION`)**: Zero historical self-naming anachronisms (`南宋/西汉/公元前` inside period props), zero internal math contradictions across columns, pure era-consistent script, and zero future-plot spoilers.
+5. **Axis 5 — Acoustic Anti-Template & Pronunciation Ear-Audit (`F-ASSET-VOICE-TEMPLATE`)**: Listen to every generated voiceprint clip via `read_file`/playback; reject any audiobook/announcer cadence (`播音腔/有声书腔`), exaggerated radio-drama delivery, BGM bleed, or homophone mispronunciations. Always use dedicated `音色生成 / Voice Design` FIRST—never substitute preset TTS cards or music models.

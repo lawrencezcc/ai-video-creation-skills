@@ -50,6 +50,12 @@ Change **one variable per iteration** to isolate root causes cleanly:
 | Dead eyes, naive wrong smile, or aimless shout | Missing catchlights, subtext cues, or addressee | Add motivated corneal catchlights, asymmetric shrewd-smirk cues, and concrete addressee + eye-line/distance | `[T1·官方]` |
 | Seat swap, closed-container clipping, or fake UI/garment physics | Camera POV fights interior ref, missing open-container state, or unresearched UX/anatomy | Run **3D Ref-POV Alignment** (match interior ref's native L/R angle), verify **open-container prerequisite**, do **real-world UX/mechanics pre-research**, and insert **1–2 key intermediate pivot states** | `[T1·官方]` `[T2·热门原词]` |
 | Rushed/chipmunk speech, limb warping, or clipping after adding sub-shots | Sub-shots compressed into original short duration | Compute each sub-shot bottom-up (`T_physical` + ZH `~3.8 chars/s` + `0.3s` margin), extend total clip duration (up to 30s) or split into 2 clips | `[T1·官方]` |
+| Flat texture, muddy faces, or patch-accumulation bloat | Stacked patches `>2200` ZH / `>6200` chars + `"wraps evenly across faces"` flat wash | Refactor lean (`~900–1800` ZH chars), drop obsolete constraints, and restore directional side/rim light + shadow-side depth | `[T1·官方]` `[T2·热门原词]` |
+| Long VO pulls phantom lip twitch on static front face | `>4s` VO paired with static front-facing medium/wide shot | Stage VO over 2/3 back-profile, side silhouette, or active physical business | `[T1·官方]` |
+| Interior leg clipping across center console | Impossible X-ray low-angle camera across high G-Class console | Verify 3D sightline occlusion first; cut redundant seated-feet inserts | `[T1·官方]` |
+| Invented UI overlay floats outside phone bezel | Floating banner added on top of full-screen UI ref | Remove conflicting overlay directive; show only the clean authentic UI ref | `[T2·热门原词]` |
+| Exaggerated wide-eyed grin / theatrical fist-pump | Superlative emotion wording (`barely contain / eyes shine wide`) | Use restrained micro-cues (`pressed lips, slight asymmetric mouth-corner lift`) and tight `29°` close-up | `[T1·官方]` |
+| Distant cab/room reply sounds like near-field studio VO | Generic `muffled voice` without acoustic distance attenuation | Specify `6–8dB` lower volume than foreground speech + cab/window high-frequency muffle + outdoor distance decay | `[T1·官方]` |
 
 ---
 

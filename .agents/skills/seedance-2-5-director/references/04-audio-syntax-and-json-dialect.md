@@ -11,6 +11,7 @@ Phonetic: "[syllable guide]" — [mispronunciation guard].
 Diegetic sound only. No music. No subtitles. No on-screen text.
 ```
 - Dialogue lives in `AUDIO`, never inside `ACTION`.
+- Attach speaking characters' `@Audio` neutral voiceprints by default when available (non-blocking, `≤2` per clip, timbre-only scope); always reinforce or fall back with the verbatim text `Voice Lock` in `AUDIO`.
 - Silent characters keep lips still; silent shots say `No dialogue.`
 - **Phonetic Pronunciation Lock** for non-English lines and invented proper nouns.
 - Budget words to seconds (~2.2–2.8 words/s).

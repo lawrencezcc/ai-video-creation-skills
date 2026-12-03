@@ -1,6 +1,6 @@
 # Shot Output Package Template (Single Shot / Beat Deliverable)
 
-Use this template for every single-shot output (Modes A, B, and C). Explain clearly in the user's language; keep generation prompts in crisp cinematic English.
+Use this template for every single-shot output (Modes A, B, and C). Explain clearly in the user's language; write generation prompts in the routed language (pure structured Chinese for Chinese-dialogue/period scripts on bilingual models; crisp cinematic English for Western-first models).
 
 ---
 
@@ -18,6 +18,7 @@ Use this template for every single-shot output (Modes A, B, and C). Explain clea
 | **P0** | `@char_...` | 角色身份基准表（无头正面+背面+3/4大特写） | 锁定主角外貌、比例、服装 | 五官骨相、发型、身形、当前服装版本 | 灰棚底、影棚平光、站立姿势、三图排版 | ⬜ 待生成 / ✅ 已有 |
 | **P0** | `@loc_...` | 3/4 视角场景空间板 | 锁定建筑结构、材质与主光源方向 | 空间布局、地标物位置、材质纹理、光向逻辑 | **禁止当首帧**、排除原构图、机位与调色 | ⬜ 待生成 / ✅ 已有 |
 | **P1** | `@char_..._state` | 角色状态变体 / `@prop_...` 道具表 | 锁定湿水/战损/道具持握或前后形态 | 本镜特定状态与道具材质尺度 | 灰棚底与无关动作 | ⬜ 按需生成 |
+| **P1** | `@audio_voice_...` | 角色音色声纹参考（默认非卡点生成） | 锁定说话角色纯音色基线（5–10s 干声） | 音高、共鸣质地、成人年龄感声线 | 样音台词词句、平直读稿情绪、配乐 | ⬜ 默认生成 / ⏭️ 跳过兜底 |
 
 > **参考资产前置说明**：如尚未准备参考图，请先使用第 3 节提示词生成 **P0 级参考资产**，上传至视频模型对应槽位后再粘贴第 4 节视频提示词，可显著提升跨镜头一致性。
 
@@ -41,7 +42,7 @@ Use this template for every single-shot output (Modes A, B, and C). Explain clea
 - **提示词模式**：`[Multi-Ref R2V / Start-Frame I2V / Pure T2V]`
 - **建议上传参考槽位**：`[Image 1 = @loc_..., Image 2 = @char_...]`
 ```text
-[Clean, copy-ready English production video prompt following the 14-block director skeleton or model-adapted wrapper]
+[Clean, copy-ready production video prompt (in routed EN or pure structured ZH) following the director skeleton or model-adapted wrapper]
 ```
 
 ---

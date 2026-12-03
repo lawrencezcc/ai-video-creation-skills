@@ -39,7 +39,13 @@ Use this template in **Mode B (Studio Multi-Shot Mode)** to manage characters, l
 | `@prop_phone_chat_ui` | Authentic WeChat / Marketplace UI | Full status bar, header, avatars, dense bubbles; **zero future-plot spoilers** | Natural 30° chest-height glance or `1.0–1.8s` OTS flash insert | `approved` |
 | `@prop_ui_wechat_delete` | UI Micro-Interaction Operation State | Live WeChat long-press popup / red `删除` confirmation under thumb | `1.0–1.5s` close-up flash insert before pocketing phone | `approved` |
 
-### 2.1 Workspace Folder + `@Element` Layout (Cinema Studio style)
+### 2.4 Character Voiceprint Audio Registry *(Default Non-Blocking — `@Audio` + Text `Voice Lock` Dual-Layer)*
+*(Generate one `5–10s` dry neutral speech sample per recurring speaking character unless user opts out; attach `≤2` active speakers per clip.)*
+| `@TAG` | Character | Tool / Node ID | Status (`generated` / `skipped-fallback`) | `inherit` Scope | `exclude` Scope |
+|---|---|---|---|---|---|
+| `@audio_voice_a` | `[Character A]` | `design_voice` / `a-xxxx` | `generated` | Vocal timbre, pitch register, resonance ONLY | Sample transcript words, flat reading emotion, BGM |
+
+### 2.5 Workspace Folder + `@Element` Layout (Cinema Studio style)
 Projects that do not use a visual canvas organize assets as folders plus reusable named elements addressed inline with `@`:
 ```text
 Characters/   @char_<name>_<state>
@@ -60,8 +66,8 @@ Rule: generate each element once, then reference it in every shot that needs it.
 ### Character: `[NAME]` (`@char_...`)
 - **Master Acting Profile (150–220w, rewrite per scene—never paste verbatim)**:
   > Character acting as `[NAME]`. `[Observable build, posture, wear as biography]`. `[Psychological engine]`. Vocal profile: `[timbre, accent, cadence, shift under pressure]`. Key physical habits and tics: `[signature tic + trigger; stress tic + trigger; concealment habit; facial mask]`. Eye life: `[blink pattern, micro-saccades, live catchlights]`. Walking style: `"[Coined Gait Name]"` — `[weight, stride, carriage]`. However, when `[specific trigger]`, `[exact collapse/shift of mask and posture]`. Softening target: `[exactly ONE person/object]`.
-- **Voice Lock (Paste verbatim ONLY into `AUDIO` when speaking)**:
-  > `"[Origin/accent adult] voice; [pitch and timbre]; [cadence and emotional shift under pressure]."`
+- **Voice Lock (Dual-Layer: `@audio_voice_<char>` default non-blocking + verbatim text fallback inside `AUDIO`)**:
+  > `"[Origin/accent adult] voice; [pitch and timbre]; [cadence and emotional shift under pressure]."` *(Attach `@audio_voice_<char>` when supported; fall back seamlessly to text `Voice Lock` alone if user opts out or model lacks `@Audio` slots.)*
 
 ---
 

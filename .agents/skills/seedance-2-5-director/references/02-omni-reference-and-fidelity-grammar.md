@@ -30,5 +30,5 @@ Beat lines name characters by **name + one visible marker** (`Ines, red scarf`),
 ## 5. Storyboard grids
 A grid is an `omni_reference` image. Map panels to timestamps in the prompt (`Panel 1 → 0.0–3.0s`). If the board is monochrome and the film is not, add: `Do not render in pencil, ink, or monochrome — the board's drawing style is not the film's style.` Also exclude panel borders and labels.
 
-## 6. Voice carried by the role sentence
-When a character sheet is reused, put the voice descriptor in the role sentence once per generation; repeat the exact descriptor verbatim in `AUDIO` only for speaking characters.
+## 6. Dual-Layer Voice Lock (`Voice-Design-First @Audio` + Role Sentence)
+By default (non-blocking), run **`音色生成` (`seed-audio-1.5` with `force_instrumental=0` / `Voice Design`)** **FIRST** to generate one `5–10s` dry live-action sync-sound voiceprint per recurring speaking character (ban `"独白/咬字颗粒分明/语速平直"` broadcast triggers) and ear-audit via `read_file`—never substitute preset TTS voice cards (`inherit ONLY vocal timbre, pitch, and resonance; exclude sample words and neutral pace`; attach `≤2` active speakers per clip). If the user opts out or `@Audio` is unavailable, skip without blocking and reinforce/fall back with the text voice descriptor in the role sentence and verbatim in `AUDIO` for speaking characters.

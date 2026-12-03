@@ -42,7 +42,7 @@ FORMAT: [Duration]s, [Aspect Ratio], 25fps, [single continuous take / controlled
 
 ACTIVE REFERENCES:
 - @Image 1 / {{Node ...}}: [1–2 concise positive lines: what it locks + brief studio/angle exclusion].
-- @Audio 1 / {{Node ...}}: [Voice timbre or BPM beat grid ONLY].
+- @Audio 1 / {{Node ...}}: [Character dry neutral voiceprint (inherit vocal timbre/pitch/resonance ONLY; exclude sample words & neutral pace) OR BPM beat grid].
 
 LOCATION MAP & AXIS LOCK:
 - [Subject/Anchor A fixed at frame-LEFT x 25–38%; Subject/Anchor B fixed at frame-RIGHT x 58–70%].

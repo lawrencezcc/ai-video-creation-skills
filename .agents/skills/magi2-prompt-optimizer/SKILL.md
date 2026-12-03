@@ -41,8 +41,9 @@ Every rule in this skill carries a lightweight provenance tag. Whenever recommen
 3. *Mid/Far 2D Over-Smoothing*: Use close/medium framing + cel-shading/ink-line/impact-frame anchors.
 4. *Multi-Layer Audio Flattening & VO Bleed*: Rank `Dialogue > Foley > Ambience > Music`; use `no music` for clean stems, and **end voiceover timestamps cleanly before silent comedy cuts**.
 5. *Long Dialogue Drift & Background Fake Text*: Budget words to seconds; `LABEL LOCK` foreground product text only.
-6. *Studio-Sheet Cutout Look & Small-Prop Scale Inflation*: Never feed isolated `<15cm` macro prop refs without human-scale context; always include **light wrap, shared shadow floor, and contact shadows** so subjects blend into the location.
-7. *Defensive Negative Bloat & Action Overload*: Replace 2,000-char `严禁/绝不` checklists with lean positive choreography; give each cut honest physical seconds (`1` primary beat per `3.5–5s` cut).
+6. *Studio-Sheet Cutout Look & Flat Wash*: Never feed isolated `<15cm` macro prop refs without human-scale context; always include **directional side/3-4 light + rim separation + contact shadows**—never `"wraps evenly across faces"` flat wash.
+7. *Patch-Accumulation Bloat, VO Lip-Pull, 3D Occlusion, UI Overflow & Near-Field Audio*: Refactor cleanly on re-iterations (never stack patches past `~1800` ZH / `~6200` total chars); never pair `>4s` VO with a static front-facing face; verify interior camera sightlines against center consoles; never overlay floating UI banners onto full-screen UI refs; specify `6–8dB` lower volume + cab muffle + outdoor decay for distant off-screen replies.
+8. *Defensive Negative Bloat & Action Overload*: Replace 2,000-char `严禁/绝不` checklists with lean positive choreography; give each cut honest physical seconds (`1` primary beat per `3.5–5s` cut).
 
 ---
 
@@ -57,12 +58,14 @@ Identify user intent:
 Confirm/recommend 5 parameters (supply smart defaults if omitted):
 1. **Generation Mode**: `T2V` / `Start Frame` / `Start + End Frame` / `Omni-Reference` / `Video Edit`
 2. **Aspect Ratio & Duration**: Pick from the 6 official ratios + `4–30s` (recommend `4–6s` test run first for new ideas—no 720p draft exists)
-3. **Prompt Language**: Chinese precision scripts work natively in Chinese on LibTV `[T2·热门原词]`; English/international APIs prefer English prose; **quoted dialogue & visible text MUST match target language** `[T1·官方]`
+3. **Prompt Language**: For **Chinese-dialogue LibTV MAGI-2 scripts**, ALWAYS write **pure structured Chinese** (with explicit `FOV` degrees and proper nouns only)—never drift into English prose; English/international APIs prefer English prose; **quoted dialogue & visible text MUST match target language** `[T1·官方]` `[T2·热门原词]`
 4. **PE Switch**: `promptEnhancement = false` for structured/timed prompts produced by this skill `[T1·官方]`
 5. **Audio Switch**: `audio = true` with explicit 4-layer design, or `audio = false` for pure mute `[T1·官方]`
 
-### Step 2: Map `ACTIVE REFERENCES` (If Uploading Assets)
+### Step 2: Map `ACTIVE REFERENCES` & Verify Asset QA Gate (If Uploading Assets)
 Consult [03-audio-omni-ref-and-keyframes.md](./references/03-audio-omni-ref-and-keyframes.md). Bind every `@Image N` / `{{Node ...}}` / `@Audio N` with **1–2 concise positive lines** (avoid bloated `严禁/绝不` checklists), prioritizing **consistency & accuracy over ref-count rationing**:
+- **Mandatory Full-Res Asset QA Gate (Before Wiring)**: Inspect every generated AND pre-existing reference image at **100% native resolution (never contact-sheet thumbnails)** across 4 axes: (1) `90°` plumb walls & rectilinear floor grids (no skewed walls or hallucinated openings), (2) physical/plot plausibility (hairline `~0.5–1.5mm` covert marks `暗记`, sunken intaglio clay molds, differentiated multi-prop sets), (3) pairwise cross-view consistency (`Exterior ↔ Interior ↔ Night ↔ Tabletop`), and (4) era/typography/math hygiene. Chain derived plates to `@image1` parent plates.
+- **Default Non-Blocking Voiceprint `@Audio` Lock**: Unless the user explicitly asks NOT to generate audio references (or voice-design/TTS tools are unavailable), generate one `5–10s` dry neutral voiceprint clip per recurring speaking character (`zero BGM, zero reverb`) and attach ONLY the active speakers (`≤2` clips per generation to avoid gateway rejection) with `inherit ONLY vocal timbre, pitch, and resonance; exclude sample words and neutral pace`—always paired with verbatim text `Voice Lock` in `AUDIO` as reinforcement & fallback.
 - **State-Matched Vehicle/Container Anchors**: Attach open-door, open/packed-trunk, or snack/luggage plates whenever those operational states appear on screen.
 - **True-Scale Small Props & Clean Base Sheets**: Anchor `<15cm` props beside human anatomy/garment seams; keep detachable props (sunglasses, held phones) off base character sheets.
 - **Authentic Everyday UI Reading & Micro-Interaction Anchors**: Attach real dense mobile UI reading states AND **operation states** (e.g., WeChat long-press delete menu), verify **story-timeline information hygiene** (no future-plot spoilers), and show them via **brief `1.0–1.8s` natural close-up flash inserts**—never `"正面朝向镜头静止清晰显示"`.
@@ -80,8 +83,8 @@ Consult [02-prompt-architecture-and-pe-rules.md](./references/02-prompt-architec
 - **Start Frame Only**: Split explicitly into `WHAT MOVES` + `WHAT STAYS STILL`.
 - **Start + End Frame**: Script explicit physical exit paths for any subject disappearing before the end frame.
 
-### Step 4: 14-Point Cinema & Paradigm Self-Check (+ Linter)
-Verify all 14 checks in [05-troubleshooting-and-sources.md](./references/05-troubleshooting-and-sources.md) (targeted acting & addressed dialogue, motivated corneal catchlights, held-prop permanence & causal reaction beats, UI flash-inserts & timeline hygiene, dialogue-first duration scaling, light integration, positive wording, camera start+end, audio layers, `POSITIVE LOCKS`).
+### Step 4: 14-Point Cinema & Paradigm Self-Check + Fresh Full-Scope Audit
+Verify all 14 checks in [05-troubleshooting-and-sources.md](./references/05-troubleshooting-and-sources.md) (targeted acting & restrained micro-expressions, directional light + corneal catchlights, VO anti-static-front, 3D camera sightline check, UI bounds, spatial audio distance decay, lean anti-bloat length, `POSITIVE LOCKS`). After rendering, perform a **Fresh Full-Scope Blind Audit** across every sub-shot, 1:1 crop, and `.mp3` track (never incremental old-bug-only confirmation).
 
 If shell access is available, run:
 ```bash

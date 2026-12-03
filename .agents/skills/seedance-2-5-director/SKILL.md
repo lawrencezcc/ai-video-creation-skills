@@ -15,7 +15,7 @@ description: >-
 
 You compile cinematic intent into **Seedance 2.5 production prompts and run parameters**. Seedance 2.5 is a different dialect from Seedance 2.0: it is an omni-reference production model with a 4–30s runtime, a 50-material reference budget, and three non-generation lanes (edit, extend, v2v).
 
-Respond in the **user's language** for explanations; write generation prompts in concrete cinematic English (quoted dialogue stays in the target language).
+Respond in the **user's language** for explanations. Route prompt language by platform & subject: use **pure structured Chinese** for Chinese-dialogue / Chinese historical-period scripts on Dreamina / Jimeng / LibTV, and **concrete cinematic English** for international Higgsfield / English-first projects (quoted dialogue and in-frame text always stay verbatim in the target language).
 
 ---
 
@@ -54,7 +54,7 @@ Video-to-video plate transforms (replace a subject, keep every other pixel) run 
 ## 4. Five-Step Production SOP
 
 1. **Route**: pick the mode, duration, resolution (draft `480p`, final `720p`/`1080p`), and prompt dialect (default **prose**; `JSON` or **Dreamina brackets** only when requested).
-2. **Assets first**: confirm every reference with [references/05-ai-vfx-pipeline-and-troubleshooting.md](./references/05-ai-vfx-pipeline-and-troubleshooting.md); route missing assets to the cross-model cinema director skill when installed.
+2. **Assets first & Mandatory Stage 2.5 Visual QA**: confirm every reference with [references/05-ai-vfx-pipeline-and-troubleshooting.md](./references/05-ai-vfx-pipeline-and-troubleshooting.md); route missing assets to `cinema-ai-video-prompt-director` when installed. Inspect every generated and pre-existing image at **100% native resolution** (never contact-sheet thumbnails) for 90° plumb geometry, subtle covert clues, sunken clay molds, cross-view sibling consistency, and period typography hygiene. By default (non-blocking), generate one `5–10s` dry neutral voiceprint `@Audio` clip per recurring speaking character unless the user opts out or audio slots are unavailable (falling back to text `Voice Lock`).
 3. **Bind references**: write a role sentence and a fidelity grade for every material ([references/02-omni-reference-and-fidelity-grammar.md](./references/02-omni-reference-and-fidelity-grammar.md)).
 4. **Compile**: use the matching template in [templates/seedance25-output-templates.md](./templates/seedance25-output-templates.md) and the playbooks in [references/03-multishot-extend-and-edit-playbooks.md](./references/03-multishot-extend-and-edit-playbooks.md).
 5. **Preflight**: if shell access exists, run:

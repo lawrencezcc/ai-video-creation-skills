@@ -134,8 +134,10 @@ Never paste the Master Profile raw into a video prompt. Rewrite it into **one pr
 - Include ONLY characters visible in this shot.
 - If a signature habit is blocked by posture (e.g., a restless pacer is trapped sitting in a car), **transform** that nervous energy into an available outlet (thumb tapping the steering wheel, shifting weight against the seatbelt).
 
-### 6.3 Voice Lock (Fixed Forever — Never Adapted)
-Lock 1–2 sentences per speaking character (NO numeric age):
+### 6.3 Dual-Layer Voice Lock (Default `@audio_voice_<char>` + Text `Voice Lock` Fallback)
+Lock **both** layers per recurring speaking character (NO numeric age):
+1. **Layer 1 — Character Voiceprint Audio (`@audio_voice_<char>`, Default Non-Blocking)**: Generate one `5–10s` dry, clean, neutral-baseline voiceprint clip (`zero BGM, zero room reverb`) via voice-design / TTS tools whenever available and the user has NOT opted out. Attach ONLY the speaking character(s) of the current shot (`≤2` clips per shot) to `@Audio` with `inherit ONLY vocal timbre, pitch register, and resonance; exclude sample words and neutral pace`. If the user explicitly asks NOT to generate audio references or `@Audio` slots are unavailable, **skip without blocking** and rely on Layer 2.
+2. **Layer 2 — Text `Voice Lock` (Always-On Reinforcement & Fallback)**:
 ```text
 "[Origin/accent adult] voice; [pitch and timbre—e.g., low gravelly baritone / crisp flat alto]; [tempo and delivery—e.g., unhurried economical phrases, drops quieter when angry]."
 ```

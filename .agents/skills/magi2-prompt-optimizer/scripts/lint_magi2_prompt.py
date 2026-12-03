@@ -32,7 +32,7 @@ class LintFinding:
 
 
 DURATION_HEADER_RE = re.compile(
-    r"(?im)(?:^|\b)(?:FORMAT\s*:|时长\s*[:：]|duration\s*[:：])\s*[^\n]*?\b(\d{1,3})\s*(?:s|sec|seconds|秒)\b"
+    r"(?im)(?:^|\b)(?:FORMAT|格式|时长|duration)\s*[:：][^\n]*?(\d{1,3})\s*(?:s|sec|seconds|秒)(?=\b|$|[^\w])"
 )
 UNSUPPORTED_RES_FPS_RE = re.compile(
     r"(?i)\b(?:480p|720p|2k|4k|8k|12fps|24fps|30fps|60fps|120fps)\b"
@@ -63,7 +63,7 @@ NEGATIVE_PHRASES_RE = re.compile(
     r"(?i)\b(?:don'?t\s+shake|do\s+not\s+shake|no\s+shaking|don'?t\s+change\s+face|never\s+morph)\b|不要晃动|别晃|不要变脸|别变脸"
 )
 ULTRA_FAST_RE = re.compile(r"(?i)\bwhip\s*pan\b|急甩镜头|极高速(?:冲刺|运动)")
-POSITIVE_LOCKS_RE = re.compile(r"(?im)^(?:POSITIVE\s+LOCKS|连续性约束)\b")
+POSITIVE_LOCKS_RE = re.compile(r"(?im)^(?:POSITIVE\s+LOCKS|连续性约束|正向锁定)\b")
 PRODUCT_LABEL_RE = re.compile(r"(?i)\b(?:perfume|bottle|packaging|label\s+text|brand\s+logo)\b|瓶身文字|品牌字样")
 LABEL_LOCK_RE = re.compile(r"(?i)\bLABEL\s+LOCK\b")
 
@@ -74,10 +74,16 @@ ALLOWED_STANDARD_NEG_RE = re.compile(
     r"(?i)(?:no\s+music|no\s+background\s+music|no\s+subtitles|no\s+watermark|no\s+text\s+overlays?|lips?\s+(?:do\s+not|don't)\s+move|no\s+cuts|no\s+repeated\s+frames|无配乐|无水印|无字幕|无自动生成字幕|嘴唇[^\n]{0,12}不动|不越过|绝不越过|never\s+cross)"
 )
 TIMECODED_SHOT_RE = re.compile(
-    r"(?m)^(?:-\s*)?\[?\s*(\d+(?:\.\d+)?)\s*[–-]\s*(\d+(?:\.\d+)?)\s*s\b[^\n]*"
+    r"(?m)^(?:-\s*)?\[?\s*(\d+(?:\.\d+)?)\s*[–-]\s*(\d+(?:\.\d+)?)\s*(?:s|秒)[^\n]*"
 )
 TIMED_SPEECH_RE = re.compile(
-    r"(\d+(?:\.\d+)?)\s*[–-]\s*(\d+(?:\.\d+)?)\s*s[^\"\n“”]*[\"“]([^\"”\n]+)[\"”]"
+    r"(\d+(?:\.\d+)?)\s*[–-]\s*(\d+(?:\.\d+)?)\s*(?:s|秒)[^\"\n“”]*[\"“]([^\"”\n]+)[\"”]"
+)
+FLAT_LIGHT_WASH_RE = re.compile(
+    r"(?i)(?:wraps?\s+evenly\s+across\s+faces|evenly\s+lit\s+faces|均匀平光|均匀照亮(?:面部|全脸))"
+)
+EXAGGERATED_MUGGING_RE = re.compile(
+    r"(?i)(?:unmistakable[^\n]{0,20}grin|barely\s+contain|eyes\s+shine\s+wide|瞪大双眼|咧嘴大笑|掩饰不住的大笑)"
 )
 BILLBOARD_TEXT_RE = re.compile(
     r"(?i)(?:正面朝向镜头静止清晰显示|屏幕朝向镜头|screen\s+facing\s+camera\s+directly|giant\s+bold\s+text|大字显示)"
@@ -405,6 +411,60 @@ def lint_magi2_prompt(text: str) -> List[LintFinding]:
                 fix_hint="Add 'crisp realistic corneal catchlights matching the scene light' to prevent dead AI eyes.",
             )
         )
+
+    # 14b. Anti-degradation checks (flat light wash, exaggerated mugging, patch-accumulation bloat)
+    m_flat = FLAT_LIGHT_WASH_RE.search(stripped)
+    if m_flat:
+        findings.append(
+            LintFinding(
+                severity="WARNING",
+                code="M2-FLAT-LIGHT-WASH",
+                message="Flat even facial wash detected; strips cinematic contrast and skin texture.",
+                evidence=m_flat.group(0),
+                fix_hint="Use directional side/3-4 key light + rim separation + shadow-side depth.",
+            )
+        )
+    m_mug = EXAGGERATED_MUGGING_RE.search(stripped)
+    if m_mug:
+        findings.append(
+            LintFinding(
+                severity="WARNING",
+                code="M2-EXAGGERATED-MUGGING",
+                message="Superlative smile/eye-acting phrase risks theatrical AI mugging.",
+                evidence=m_mug.group(0),
+                fix_hint="Replace with restrained micro-cues (pressed lips, slight asymmetric mouth-corner lift).",
+            )
+        )
+    zh_total = len(re.findall(r"[\u4e00-\u9fff]", stripped))
+    if len(stripped) > 6200 or zh_total > 2200:
+        findings.append(
+            LintFinding(
+                severity="WARNING",
+                code="M2-PATCH-BLOAT",
+                message=f"Prompt size ({len(stripped)} chars / {zh_total} ZH) indicates patch-accumulation bloat; risks texture & acting degradation.",
+                fix_hint="Refactor cleanly deleting obsolete constraints; keep 15-25s prompts lean (~900-1800 ZH / ~3500-5200 EN chars).",
+            )
+        )
+
+    # 14b. Location reference missing anti-start-frame / exclude framing clause (F-REF-SCOPE)
+    m_refs = re.search(
+        r"(?im)^(?:ACTIVE\s+REFERENCES|【?参考素材(?:绑定)?】?|【?参考图绑定】?|【?素材映射】?)[^\n]*\n(.*?)(?=^(?:[A-Z][A-Z0-9 &/:-]{3,}|【[\u4e00-\u9fffA-Za-z0-9·\s]{2,18}】|[\u4e00-\u9fff]{2,10}\s*[:：])|\Z)",
+        stripped,
+        re.DOTALL,
+    )
+    if m_refs:
+        for ref_line in m_refs.group(1).splitlines():
+            if re.search(r"@loc_|location\s+reference|场景(?:参考|底图)", ref_line, re.I):
+                if not re.search(r"(?i)do\s+not\s+use\s+as\s+(?:a\s+)?start(?:ing)?\s+frame|exclude.*(?:framing|angle)|禁止作为首帧|不作为首帧|排除[^\n]{0,30}(?:构图|机位)", ref_line):
+                    findings.append(
+                        LintFinding(
+                            severity="WARNING",
+                            code="F-REF-SCOPE",
+                            message="Location reference detected without explicit anti-start-frame / exclude framing clause.",
+                            evidence=ref_line.strip()[:100],
+                            fix_hint="Add '禁止作为首帧，不继承参考图机位构图' or 'DO NOT use as starting frame, exclude framing/angle'.",
+                        )
+                    )
 
     # 15. Info summary
     findings.append(

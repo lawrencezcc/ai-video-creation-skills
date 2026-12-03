@@ -98,33 +98,42 @@ ALLOWED_STANDARD_NEG_RE = re.compile(
     r"(?i)(?:no\s+music|no\s+background\s+music|no\s+subtitles|no\s+watermark|no\s+text\s+overlays?|lips?\s+(?:do\s+not|don't)\s+move|no\s+cuts|no\s+speed\s+ramps|no\s+repeated\s+frames|no\s+delayed\s+reveal|no\s+empty\s+establishing|无配乐|无水印|无字幕|无自动生成字幕|嘴唇[^\n]{0,12}不动|绝不越过|never\s+cross(?:es)?\s+(?:the\s+)?180)"
 )
 TIMECODED_SHOT_RE = re.compile(
-    r"(?m)^(?:-\s*)?\[?\s*(\d+(?:\.\d+)?)\s*[–-]\s*(\d+(?:\.\d+)?)\s*s\b[^\n]*"
+    r"(?m)^(?:-\s*)?\[?\s*(\d+(?:\.\d+)?)\s*[–-]\s*(\d+(?:\.\d+)?)\s*(?:s|秒)[^\n]*"
 )
 TIMED_SPEECH_RE = re.compile(
-    r"(\d+(?:\.\d+)?)\s*[–-]\s*(\d+(?:\.\d+)?)\s*s[^\"\n“”]*[\"“]([^\"”\n]+)[\"”]"
+    r"(\d+(?:\.\d+)?)\s*[–-]\s*(\d+(?:\.\d+)?)\s*(?:s|秒)[^\"\n“”]*[\"“]([^\"”\n]+)[\"”]"
 )
-DECLARED_DUR_RE = re.compile(r"(?im)^(?:FORMAT\s*:|时长\s*[:：]|duration\s*[:：])\s*[^\n]*?\b(\d{1,3})\s*(?:s|sec|seconds|秒)\b")
+DECLARED_DUR_RE = re.compile(
+    r"(?im)^(?:FORMAT|格式|时长|duration)\s*[:：][^\n]*?(\d{1,3})\s*(?:s|sec|seconds|秒)(?=\b|$|[^\w])"
+)
+FLAT_LIGHT_WASH_RE = re.compile(
+    r"(?i)(?:wraps?\s+evenly\s+across\s+faces|evenly\s+lit\s+faces|均匀平光|均匀照亮(?:面部|全脸))"
+)
+EXAGGERATED_MUGGING_RE = re.compile(
+    r"(?i)(?:unmistakable[^\n]{0,20}grin|barely\s+contain|eyes\s+shine\s+wide|瞪大双眼|咧嘴大笑|掩饰不住的大笑)"
+)
 
-EXPECTED_SECTIONS = [
-    "SCENE CONTEXT",
-    "ACTIVE REFERENCES",
-    "GEO SPATIAL LAYOUT",
-    "FIRST FRAME",
-    "FORMAT MODE",
-    "OPTICS",
-    "CAMERA",
-    "ACTION TIMING",
-    "PHYSICS",
-    "LIGHTING",
-    "AUDIO",
-    "CHARACTER ACTING",
-    "POSITIVE CONSTRAINTS",
-]
+SECTION_HEADER_PATTERNS = {
+    "SCENE CONTEXT": r"(?:SCENE\s+CONTEXT|【?制式规格】?|【?场景上下文】?)",
+    "ACTIVE REFERENCES": r"(?:ACTIVE\s+REFERENCES|【?参考素材(?:绑定)?】?|【?参考图绑定】?|【?素材映射】?)",
+    "GEO SPATIAL LAYOUT": r"(?:GEO\s+SPATIAL\s+LAYOUT|【?纯空间地理布局】?|【?空间地理布局】?)",
+    "FIRST FRAME": r"(?:FIRST\s+FRAME|【?首帧(?:与空间调度)?】?)",
+    "FORMAT MODE": r"(?:FORMAT(?:\s+MODE)?|【?格式(?:模式)?】?)",
+    "OPTICS": r"(?:OPTICS|【?光学(?:镜头)?】?)",
+    "CAMERA": r"(?:CAMERA|【?摄影机】?|【?机位】?)",
+    "ACTION TIMING": r"(?:ACTION\s+TIMING|TIMELINE|【?时间码分镜(?:与物理表演)?】?|【?分镜时间轴】?|【?动作时间轴】?)",
+    "PHYSICS": r"(?:PHYSICS|【?物理(?:规律)?】?)",
+    "LIGHTING": r"(?:LIGHTING|【?光影融合(?:与抗抠图贴片)?】?|【?光影】?)",
+    "AUDIO": r"(?:AUDIO|SOUND|【?声音】?|【?音频】?)",
+    "CHARACTER ACTING": r"(?:CHARACTER\s+ACTING|【?角色表演】?)",
+    "POSITIVE CONSTRAINTS": r"(?:POSITIVE\s+(?:CONSTRAINTS|LOCKS)|【?连续性约束】?|【?正向锁定】?)",
+}
 
 
 def _extract_sections(text: str, header: str) -> List[str]:
+    hdr_re = SECTION_HEADER_PATTERNS.get(header, re.escape(header))
     pattern = re.compile(
-        rf"(?im)^{re.escape(header)}[^\n]*\n(.*?)(?=^(?:[A-Z][A-Z0-9 &/:-]{{3,}}|HARD CUT\b[^\n]*|SHOT\s+[A-Z0-9]+\b[^\n]*)$|\Z)",
+        rf"(?im)^{hdr_re}[^\n]*\n(.*?)(?=^(?:[A-Z][A-Z0-9 &/:-]{{3,}}|HARD CUT\b[^\n]*|SHOT\s+[A-Z0-9]+\b[^\n]*|【[\u4e00-\u9fffA-Za-z0-9·\s]{{2,18}}】|[\u4e00-\u9fff]{{2,10}}\s*[:：])|\Z)",
         re.DOTALL,
     )
     return [m.group(1).strip() for m in pattern.finditer(text) if m.group(1).strip()]
@@ -301,21 +310,24 @@ def lint_prompt(
 
     # 11. Location reference missing anti-inheritance ban (WARNING)
     active_refs = _extract_section(stripped, "ACTIVE REFERENCES")
-    if active_refs and re.search(r"@loc_|location\s+reference", active_refs, re.I):
-        if not re.search(r"(?i)do\s+not\s+use\s+as\s+(?:a\s+)?start(?:ing)?\s+frame|exclude.*(?:framing|angle)", active_refs):
-            findings.append(
-                LintFinding(
-                    severity="WARNING",
-                    code="F-REF-SCOPE",
-                    message="Location reference detected without explicit anti-start-frame / exclude framing clause.",
-                    fix_hint="Add 'DO NOT use as starting frame, DO NOT inherit framing, angle, or grade.'",
-                )
-            )
+    if active_refs:
+        for ref_line in active_refs.splitlines():
+            if re.search(r"@loc_|location\s+reference|场景(?:参考|底图)", ref_line, re.I):
+                if not re.search(r"(?i)do\s+not\s+use\s+as\s+(?:a\s+)?start(?:ing)?\s+frame|exclude.*(?:framing|angle)|禁止作为首帧|不作为首帧|排除[^\n]{0,30}(?:构图|机位)", ref_line):
+                    findings.append(
+                        LintFinding(
+                            severity="WARNING",
+                            code="F-REF-SCOPE",
+                            message="Location reference detected without explicit anti-start-frame / exclude framing clause.",
+                            evidence=ref_line.strip()[:100],
+                            fix_hint="Add 'DO NOT use as starting frame, DO NOT inherit framing, angle, or grade.' (or '禁止作为首帧，不继承参考图机位构图').",
+                        )
+                    )
 
     # 12. Action Timing beat density check (WARNING if >4 sentences in one timecoded beat,
     #     or if a <=5.0s shot packs >=5 sequential action clauses or >260 ZH chars)
     for timing in _extract_sections(stripped, "ACTION TIMING"):
-        beats = re.split(r"(?m)^(?=\d+(?:\.\d+)?\s*[–-]\s*\d+(?:\.\d+)?s)", timing)
+        beats = re.split(r"(?m)^(?=(?:-\s*)?\[?\s*\d+(?:\.\d+)?\s*[–-]\s*\d+(?:\.\d+)?(?:s|秒))", timing)
         for beat in beats:
             b = beat.strip()
             if not b:
@@ -524,13 +536,47 @@ def lint_prompt(
             )
         )
 
+    # 17b. Anti-degradation checks (flat light wash, exaggerated mugging, patch-accumulation bloat)
+    m_flat = FLAT_LIGHT_WASH_RE.search(stripped)
+    if m_flat:
+        findings.append(
+            LintFinding(
+                severity="WARNING",
+                code="F-FLAT-LIGHT-WASH",
+                message="Flat even facial wash detected; strips cinematic contrast and skin texture.",
+                evidence=m_flat.group(0),
+                fix_hint="Use directional side/3-4 key light + rim separation + shadow-side depth.",
+            )
+        )
+    m_mug = EXAGGERATED_MUGGING_RE.search(stripped)
+    if m_mug:
+        findings.append(
+            LintFinding(
+                severity="WARNING",
+                code="F-EXAGGERATED-MUGGING",
+                message="Superlative smile/eye-acting phrase risks theatrical AI mugging.",
+                evidence=m_mug.group(0),
+                fix_hint="Replace with restrained micro-cues (pressed lips, slight asymmetric mouth-corner lift).",
+            )
+        )
+    zh_total = len(re.findall(r"[\u4e00-\u9fff]", stripped))
+    if len(stripped) > 6200 or zh_total > 2200:
+        findings.append(
+            LintFinding(
+                severity="WARNING",
+                code="F-PATCH-BLOAT",
+                message=f"Prompt size ({len(stripped)} chars / {zh_total} ZH) indicates patch-accumulation bloat; risks texture & acting degradation.",
+                fix_hint="Refactor cleanly deleting obsolete constraints; keep 15-25s prompts lean (~900-1800 ZH / ~3500-5200 EN chars).",
+            )
+        )
+
     # 18. Structural coverage info (prose & timed multi-shot shapes are equally valid)
-    present = [sec for sec in EXPECTED_SECTIONS if re.search(rf"(?im)^{re.escape(sec)}\b", stripped)]
+    present = [sec for sec, pat in SECTION_HEADER_PATTERNS.items() if re.search(rf"(?im)^{pat}\b", stripped)]
     findings.append(
         LintFinding(
             severity="INFO",
             code="COVERAGE",
-            message=f"Matched {len(present)}/{len(EXPECTED_SECTIONS)} optional director headers (prose & multi-shot shapes are valid without all headers).",
+            message=f"Matched {len(present)}/{len(SECTION_HEADER_PATTERNS)} optional director headers (prose & multi-shot shapes are valid without all headers).",
         )
     )
 

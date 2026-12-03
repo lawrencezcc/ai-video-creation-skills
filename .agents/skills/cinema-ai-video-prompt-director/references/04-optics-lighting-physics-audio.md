@@ -95,7 +95,9 @@ Every physical action must follow a causal chain:
 ## 5. Audio, Voice Lock & Dialogue Seam Rules
 
 1. **Strict Isolation**: Write dialogue lines and voice profiles **ONLY inside `AUDIO`**. Never put spoken words inside `ACTION TIMING`.
-2. **Verbatim Voice Lock + Exact Quotes**:
+2. **Dual-Layer Voice Lock (`@audio_voice_<char>` + Verbatim Text `Voice Lock`)**:
+   - Attach the speaking character's dry neutral voiceprint clip (`@audio_voice_<char>`) by default when voice tools & `@Audio` slots exist (non-blocking: skip cleanly if user opts out or slots are unavailable).
+   - Always reinforce (or fall back) with the verbatim 1–2 sentence text `Voice Lock` inside `AUDIO`:
    ```text
    LIN voice (verbatim): "Crisp, low-register adult voice, steady measured cadence, faintly hoarse when guarded." Her line, and nothing else: "Leave the bag by the door."
    ```

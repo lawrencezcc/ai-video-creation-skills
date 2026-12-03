@@ -19,6 +19,16 @@ Avoid provider-side false-positive rejections before generating:
 
 ---
 
+## 2.0 Mandatory Stage 2.5 Post-Generation & Existing-Asset 4-Axis Visual QA Gate
+
+Before running Stage 4 video linting or wiring ANY reference image into a video prompt, inspect **every generated AND pre-existing reference image at 100% native resolution (never from `3×3` / `4×4` contact-sheet thumbnails)** and verify:
+- **Axis 1 (`F-ASSET-GEOM-SKEW`)**: Plumb walls, true `90°` corners aligned to floor grids, zero hallucinated windows/doors on enclosed walls.
+- **Axis 2 (`F-ASSET-OVERT-CLUE`, `F-ASSET-CLONE-PROP`, `F-ASSET-RELIEF-INVERT`)**: Covert marks (`暗记`) stay hairline-subtle (`~0.5–1.5mm`), multi-prop sets have real functional differentiation, pressed clay seal molds show **sunken intaglio grooves** (not raised ridges), and candles sit on tables (never inside brush-washers).
+- **Axis 3 (`F-ASSET-CROSS-CONFLICT`)**: Pairwise side-by-side comparison of sibling views (`Exterior ↔ Interior ↔ Reverse ↔ Night ↔ Open-Cabinet`, `Room Table ↔ Dish Set ↔ Prop Macro`, `Seal ↔ Clay Mold Before/After ↔ Hand-Scale`, `Char Base ↔ Wardrobe`) shows 100% matching wall openings, window counts, candle counts, and table joinery.
+- **Axis 4 (`F-ASSET-ERA-SELFNAME`, `F-ASSET-DOC-CONTRADICTION`)**: Zero historical self-naming anachronisms (`南宋/西汉`), zero internal math contradictions, pure era-consistent script, and zero future-plot spoilers.
+
+---
+
 ## 2. The 20-Point Silent Pre-Send Quality Gate (9-Paradigm Focus)
 
 Verify every prompt against these 20 substance checks before outputting (regardless of whether you use 14-Block, Timed Multi-Shot, or Lean Prose—and run `scripts/lint_video_prompt.py` when shell is available):
@@ -80,6 +90,18 @@ When a user brings a failed generation or weak prompt (Mode C), diagnose the **r
 | `F-MISSING-PIVOT` | Prop teleports/vanishes, fake app UI animation, anatomically wrong garment tag, or animal turns woodenly | **Shot Contract** | Run `Real-World Mechanics/UX Pre-Research + Two-Hand Dry-Run`, then insert **1–2 concrete key intermediate pivot states** between Start and End. |
 | `F-DURATION-CRAM` | Chipmunk/rushed speech, warped hands, or body/prop clipping after adding sub-shots | **Shot Contract** | Recompute each sub-shot bottom-up (`T_physical` + ZH `~3.8 chars/s` + `0.3s` cut margin), then extend total clip duration or split into 2 clips. |
 
+| `F-ASSET-GEOM-SKEW` | Reference room wall tilts diagonally, or enclosed wall hallucinates a window/door | **Asset (Stage 2.5)** | Regenerate chained to parent `@loc` plate (`@image1`) locking strict `90°` corners aligned to floor tiles and zero extra openings. |
+| `F-ASSET-OVERT-CLUE` | Secret mark (`暗记`) looks like a giant `2cm` woodworking mortise notch instead of a covert scratch | **Asset (Stage 2.5)** | Use `Template G` single-point edit specifying `~0.8mm` hairline knife nicks on the lower side bevel; inspect at 100% zoom. |
+| `F-ASSET-RELIEF-INVERT` | Pressed clay seal mold shows raised ridges instead of sunken intaglio channels | **Asset (Stage 2.5)** | Regenerate chained to seal ref locking `deeply SUNKEN, INCISED grooves pressed INTO the cavity floor (never raised ridges)`. |
+| `F-ASSET-CROSS-CONFLICT` | Exterior vs Interior, Night vs Day, or Table vs Prop Close-up disagree on windows, candles, or table legs | **Asset (Stage 2.5)** | Enforce **Parent-Plate Chaining** (`@image1` = approved parent view) and compare sibling pairs side-by-side at 100% zoom. |
+| `F-ASSET-ERA-SELFNAME` | Period document/book self-labels `"南宋/西汉/公元前"` or mixes contradicting math columns | **Asset (Stage 2.5)** | Replace with contemporary dynasty/prefecture era name (`紹興府印置` / `淳熙三年`) and audit column math before wiring. |
+| `F-ASSET-VOICE-TEMPLATE` | Voiceprint sounds like an AI audiobook narrator, radio announcer, or generic preset TTS card | **Asset (Stage 2.5)** | Run **`音色生成` (`seed-audio-1.5` with `force_instrumental=0` / `Voice Design`)** FIRST (never preset TTS cards), ban `"独白/咬字颗粒分明/语速平直"` & weather/room SFX nouns, frame as dry live-action conversational sync-sound, and ear-audit via `read_file`. |
+| `F-PATCH-BLOAT` | Prompt swells past `>2200` ZH chars / `>6200` total chars from stacked patches; texture turns flat/muddy | **Prompt** | Refactor from scratch deleting obsolete constraints/padding shots; keep 15–25s prompts lean (`~900–1800` ZH chars). |
+| `F-VO-LIP-PULL` | Long `>4s` off-screen VO causes static front-facing character's lips to twitch/half-open | **Shot Contract** | Use 2/3 back-profile, side silhouette, or active business during long VO; never hold a static front-facing face for `>4s` of VO. |
+| `F-CAMERA-OCCLUSION` | Interior camera asks to see across opaque center console/spare tire, causing leg/body clipping | **Shot Contract** | Verify real 3D camera sightlines first; drop impossible X-ray cutaways instead of forcing legs across consoles. |
+| `F-UI-OVERFLOW` | Invented floating banner/popup overflows phone bezel over a full-screen UI ref | **Asset / Prompt** | Never overlay unanchored floating UI onto a full-screen UI ref; keep only the authentic screen ref or bake the composite in a dedicated still ref. |
+| `F-AUDIO-NEARFIELD-VO` | Off-screen distant cab/room reply sounds like dry near-field studio VO at foreground loudness | **Audio** | Specify explicit spatial attenuation: `6–8dB` lower than foreground speech, high-frequency cab/window muffle, and outdoor distance decay. |
+
 ---
 
 ## 4. Iteration Stop-Rule Ladder & Post-Production Salvage
@@ -94,3 +116,17 @@ When a user brings a failed generation or weak prompt (Mode C), diagnose the **r
    - **Head/Tail 0.5s Trim Margin**: Models drift most in the first and last 0.5s; design shot pacing slightly longer to trim edges cleanly.
    - **Failed-Take Salvage**: Before deleting a rejected 10s take, scrub for 1–3s of clean eye-reaction, hand insert, or atmospheric B-roll and bank it.
    - **Cleanup Before Color, Continuous Ambience for Glue**: Retouch minor finger/texture artifacts before color unification; lay continuous room ambience under cuts to stitch minor visual shifts seamlessly.
+
+---
+
+## 5. Fresh Full-Scope Video Audit Protocol (全新全量盲审协议)
+
+Never perform an incremental "old-bug-only" check. On every rendered video take, extract a 1fps contact sheet, hero stills for **every sub-shot**, **1:1 zoomed crops** of faces/phones/small props, and the full `.mp3` audio track, then inspect all 7 dimensions fresh with strict skepticism:
+
+1. **画质锐度与电影质感**：对比前版检查是否因提示词膨胀或景别拉远而变平、变糙、变糊。
+2. **方向性光影塑形**：检查是否退化成无反差数码平光；确认主光方向、轮廓光与阴影立体感。
+3. **表演真实感与克制微表情**：检查是否有呆站、浮夸瞪眼/咧嘴假笑、或调度过载导致的机械连招/错位仰头。
+4. **口型匹配与声像空间距离**：检查长段 VO 是否拉扯正脸嘴唇；检查远处车内/门外回应是否真实带有距离衰减与闷声，而非近场干声。
+5. **UI 真实性与边界**：检查手机界面是否贴合屏幕边框（无漂出边框）、无新旧需求缝合冲突、删除后画布干净。
+6. **3D 物理几何与穿模**：放大检查手/腿/座椅/中控台/车门/玻璃倒影是否存在穿模或违背真实物理遮挡。
+7. **叙事节奏与连续性**：检查是否存在为修旧 Bug 硬塞的无意义废镜，以及镜头间动作/道具/情绪的连贯度。
