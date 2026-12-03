@@ -49,7 +49,7 @@ LOCATION MAP & AXIS LOCK:
 - [180° axis side + consistent front-vs-backlight rule].
 
 LIGHTING & INTEGRATION:
-- [Single motivated light source + shadow-side camera + explicit rim light wrap, shared shadow floor, boot/body contact shadows, shared cold air/haze, and **motivated realistic corneal catchlights matching the scene light**].
+- [Single motivated light source + shadow-side camera + explicit rim light wrap, shared shadow floor, boot/body contact shadows, shared cold air/haze, and **subtle off-center corneal reflection matching actual light intensity (stated once here only, never repeated per shot or forced bright in dim/backlit scenes)**].
 
 TIMELINE:
 - [00.0–04.5s] Shot 1 | [Framing & Camera start->end] | [Start State → 1–2 Key Pivot State(s) → Settled End State (targeted tactile intent, held-prop permanence `clamp/act/reclaim`, `1.0–1.8s` UI flash insert if needed, receiver's startled reaction beat)] | [Hard Cut].

@@ -83,7 +83,7 @@ FLAT_LIGHT_WASH_RE = re.compile(
     r"(?i)(?:wraps?\s+evenly\s+across\s+faces|evenly\s+lit\s+faces|均匀平光|均匀照亮(?:面部|全脸))"
 )
 EXAGGERATED_MUGGING_RE = re.compile(
-    r"(?i)(?:unmistakable[^\n]{0,20}grin|barely\s+contain|eyes\s+shine\s+wide|瞪大双眼|咧嘴大笑|掩饰不住的大笑)"
+    r"(?i)(?:unmistakable[^\n]{0,20}grin|barely\s+contain|eyes\s+shine\s+wide|瞪大双眼|双眸骤睁|双眼骤睁|猛睁双眼|咧嘴大笑|掩饰不住的大笑)"
 )
 BILLBOARD_TEXT_RE = re.compile(
     r"(?i)(?:正面朝向镜头静止清晰显示|屏幕朝向镜头|screen\s+facing\s+camera\s+directly|giant\s+bold\s+text|大字显示)"
@@ -95,7 +95,13 @@ EYE_ACTING_RE = re.compile(
     r"(?i)(?:close-up|medium(?:-close)?|face|eyes|smirk|smile|近景|特写|表情|笑容)"
 )
 EYE_CATCHLIGHT_RE = re.compile(
-    r"(?i)(?:catchlight|corneal|living\s+eyes|眼神光|眸光|眼底反光)"
+    r"(?i)(?:catch-?lights?|corneal(?:\s+(?:catchlights?|reflections?))?|living\s+eyes|眼神光|眸光|眼底反光|角膜[^\n，。；]{0,8}反光|眼眸[^\n，。；]{0,16}反光|双眸[^\n，。；]{0,16}反光|双瞳[^\n，。；]{0,16}反光)"
+)
+EXPLICIT_CATCHLIGHT_TOKEN_RE = re.compile(
+    r"(?i)(?:catch-?lights?|corneal\s+(?:catchlights?|reflections?)|眼神光|角膜[^\n，。；]{0,6}反光)"
+)
+OVERBLOWN_CATCHLIGHT_RE = re.compile(
+    r"(?i)(?:(?:bright|crisp|glistening|brightening|glowing|shining)\s+(?:[a-z]+\s+){0,2}(?:catch-?lights?|corneal)|catch-?lights?\s+in\s+(?:both\s+)?pupils|眼神光[^\n，。；]{0,6}(?:锐利|明亮|清亮|闪亮|耀眼|璀璨)|(?:清亮|明亮|锐利|璀璨|闪亮)[^\n，。；]{0,4}眼神光|两粒[^\n，。；]{0,6}(?:红烛|烛火|灯火)?眼神光)"
 )
 
 
@@ -401,14 +407,27 @@ def lint_magi2_prompt(text: str) -> List[LintFinding]:
             )
         )
 
-    # 14. Realistic eye catchlight hint (INFO)
+    # 14. Realistic eye catchlight hint (INFO) + overblown sci-fi eye guard (WARNING)
     if EYE_ACTING_RE.search(stripped) and not EYE_CATCHLIGHT_RE.search(stripped):
         findings.append(
             LintFinding(
                 severity="INFO",
                 code="M2-EYE-CATCHLIGHT-HINT",
-                message="Close/medium character acting detected without explicit motivated corneal catchlights (写实眼神光).",
-                fix_hint="Add 'crisp realistic corneal catchlights matching the scene light' to prevent dead AI eyes.",
+                message="Close/medium character acting detected without a restrained global corneal reflection cue.",
+                fix_hint="Add ONE global restrained cue (e.g., 'subtle off-center corneal reflection matching scene light')—never bright/crisp or repeated per shot.",
+            )
+        )
+    catchlight_hits = EXPLICIT_CATCHLIGHT_TOKEN_RE.findall(stripped)
+    m_over_eye = OVERBLOWN_CATCHLIGHT_RE.search(stripped)
+    if len(catchlight_hits) >= 2 or m_over_eye:
+        ev = m_over_eye.group(0) if m_over_eye else f"{len(catchlight_hits)}x: {', '.join(catchlight_hits[:4])}"
+        findings.append(
+            LintFinding(
+                severity="WARNING",
+                code="M2-EYE-CATCHLIGHT-OVERDONE",
+                message="Over-specified or repeated eye catchlight cue risks glowing sci-fi/android eyes (F-SCIFI-EYES).",
+                evidence=ev,
+                fix_hint="State subtle off-center corneal reflection ONCE in global lighting only; delete per-shot repeats, bilingual duplicates, and bright/crisp/清亮/明亮/pupils wording.",
             )
         )
 
@@ -465,6 +484,49 @@ def lint_magi2_prompt(text: str) -> List[LintFinding]:
                             fix_hint="Add '禁止作为首帧，不继承参考图机位构图' or 'DO NOT use as starting frame, exclude framing/angle'.",
                         )
                     )
+
+    # 14c. Storyboard Chronology & X-Sheet A/V Sync Integrity Check
+    tl_m = re.search(
+        r"(?im)^(?:分镜时间轴|SHOTS|TIMELINE)\s*[:：]?\s*\n(.*?)(?=^(?:物理逻辑|音频|正向锁定|连续性约束|PHYSICS|AUDIO|POSITIVE)|\Z)",
+        stripped,
+        re.DOTALL,
+    )
+    if tl_m:
+        shot_windows: list[tuple[float, float]] = []
+        for sline in tl_m.group(1).splitlines():
+            wm = re.match(r"^\s*[-*•]?\s*(?:\[\s*)?(\d+(?:\.\d+)?)\s*(?:s|秒)?\s*[-–—~]\s*(\d+(?:\.\d+)?)\s*(?:s|秒)?", sline.strip(), re.I)
+            if wm:
+                shot_windows.append((float(wm.group(1)), float(wm.group(2))))
+        if shot_windows:
+            for idx, (st, en) in enumerate(shot_windows):
+                if en <= st:
+                    findings.append(LintFinding(severity="ERROR", code="M2-CHRONO-TIMELINE", message=f"Sub-shot {idx+1} has invalid window {st}s-{en}s (end <= start).", fix_hint="Fix sub-shot timestamps so end > start."))
+                if idx > 0 and abs(st - shot_windows[idx - 1][1]) > 0.15:
+                    findings.append(LintFinding(severity="ERROR", code="M2-CHRONO-TIMELINE", message=f"Sub-shot gap/overlap between {shot_windows[idx-1][1]}s and {st}s (>0.15s).", fix_hint="Make sub-shot windows strictly contiguous."))
+            if dur_val is not None and abs(shot_windows[-1][1] - dur_val) > 0.5:
+                findings.append(LintFinding(severity="ERROR", code="M2-CHRONO-TIMELINE", message=f"Final sub-shot ends at {shot_windows[-1][1]}s != declared duration {dur_val}s.", fix_hint="Align final sub-shot end time to declared clip duration."))
+
+    au_m = re.search(
+        r"(?im)^(?:音频|AUDIO)\s*[:：]?\s*\n(.*?)(?=^(?:正向锁定|连续性约束|POSITIVE)|\Z)",
+        stripped,
+        re.DOTALL,
+    )
+    if au_m:
+        au_text = au_m.group(1)
+        if dur_val is not None:
+            for tm in re.finditer(r"(\d+(?:\.\d+)?)\s*(?:s(?![A-Za-z])|秒)", au_text, re.I):
+                tval = float(tm.group(1))
+                if tval > dur_val + 0.5:
+                    findings.append(LintFinding(severity="ERROR", code="M2-CHRONO-AUDIO-RANGE", message=f"Audio timestamp {tval}s exceeds declared duration {dur_val}s.", fix_hint="Clamp all audio timestamps within [0, T]."))
+        for clause in re.split(r"[;；|\n]+", au_text):
+            rm = re.match(r"^\s*[-*•]?\s*(?:[\u4e00-\u9fffA-Za-z：:\s]{0,12}?)(?<!\d)(\d+(?:\.\d+)?)\s*(?:s|秒)?\s*[-–—~]\s*(\d+(?:\.\d+)?)\s*(?:s|秒)", clause.strip(), re.I)
+            if rm:
+                w_start, w_end = float(rm.group(1)), float(rm.group(2))
+                rest = clause.strip()[rm.end():]
+                for tm in re.finditer(r"(\d+(?:\.\d+)?)\s*(?:s(?![A-Za-z])|秒)", rest, re.I):
+                    tval = float(tm.group(1))
+                    if tval < w_start - 0.1 or tval > w_end + 0.1:
+                        findings.append(LintFinding(severity="WARNING", code="M2-CHRONO-AUDIO-RANGE", message=f"Timestamp {tval}s appears inside audio block {w_start}s-{w_end}s.", fix_hint="File every SFX/Foley timestamp inside its own owning audio window."))
 
     # 15. Info summary
     findings.append(

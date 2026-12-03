@@ -27,7 +27,7 @@
 #### `@char_su_wet` — 主角微湿雨夜状态角色三面板图
 - **推荐模型**：`Soul 2.0` / `Flux` / `GPT Image 2` · **UI 参数**：`16:9` · `2k`
 ```text
-Three studio reference photographs of the exact same lean young-adult East Asian woman arranged side by side on a flat, seamless neutral mid-grey studio backdrop, a film casting character sheet: on the left, a full-body front standing figure from collar to boots with the head cleanly omitted above the neckline; in the center, a full-body back view of the exact same standing pose from head to heels showing damp dark bobbed hair and rear jacket structure; on the right, a large head-and-shoulders portrait in a slight three-quarter angle. The same real person in all three panels, wardrobe consistent across all panels: a dark charcoal water-resistant windbreaker darkened slightly by light rain around the shoulders, worn dark jeans, waterproof ankle boots, and a plain black canvas crossbody strap. Soft even neutral studio lighting with gentle shadow falloff, zero heavy film grain, zero color grading, real skin texture with fine pores, faint freckles across the nose bridge, damp wisps of hair on the forehead, no beauty retouching, and crisp living catchlights in dark brown eyes. Photorealistic studio photography, ARRI Alexa Mini LF clean digital capture, 50mm normal lens.
+Three studio reference photographs of the exact same lean young-adult East Asian woman arranged side by side on a flat, seamless neutral mid-grey studio backdrop, a film casting character sheet: on the left, a full-body front standing figure from collar to boots with the head cleanly omitted above the neckline; in the center, a full-body back view of the exact same standing pose from head to heels showing damp dark bobbed hair and rear jacket structure; on the right, a large head-and-shoulders portrait in a slight three-quarter angle. The same real person in all three panels, wardrobe consistent across all panels: a dark charcoal water-resistant windbreaker darkened slightly by light rain around the shoulders, worn dark jeans, waterproof ankle boots, and a plain black canvas crossbody strap. Soft even neutral studio lighting with gentle shadow falloff, zero heavy film grain, zero color grading, real skin texture with fine pores, faint freckles across the nose bridge, damp wisps of hair on the forehead, no beauty retouching, and subtle natural off-center corneal reflections in dark brown eyes. Photorealistic studio photography, ARRI Alexa Mini LF clean digital capture, 50mm normal lens.
 ```
 
 #### `@loc_storefront_rain` — 雨夜便利店门廊 3/4 空间场景板
@@ -67,7 +67,7 @@ Locked shoulder-supported telephoto hold at eye level, keeping @char_su_wet on t
 ACTION TIMING
 0.0–2.5s — @char_su_wet wipes raindrops off the phone screen with her right thumb while shifting weight casually onto her back heel; eyes scan the screen quickly with small natural saccades, mouth relaxed in faint waiting anticipation.
 2.5–5.5s — Her right thumb STOPS dead on the glass mid-wipe as a faint blue screen glow brightens her chin; one quick DOUBLE-BLINK, upper eyelids widen slightly, then a sharp silent inhale catches high in her chest.
-5.5–8.5s — Jaw muscles clench once and release; corners of her mouth pull into a tight, brief half-smile of disbelief that never reaches her eyes; she performs one HARD reset-blink to hold back tears, glistening catchlights brightening in wet dark eyes.
+5.5–8.5s — Jaw muscles clench once and release; corners of her mouth pull into a tight, brief half-smile of disbelief that never reaches her eyes; she performs one HARD reset-blink to hold back tears, moisture lightly pooling along her lower lash line.
 8.5–10.0s — She exhales slowly through her nose, taps the side button to turn the phone screen black, lowers the phone cleanly to her side, and lifts her eyes forward toward the rain curtain in quiet held tension.
 
 PHYSICS
@@ -80,7 +80,7 @@ AUDIO
 Diegetic SFX only — steady rainfall drumming on the metal awning, distant wet tire hiss passing on asphalt, faint interior store refrigerator hum behind glass, one quiet sharp nasal breath at 4.5s, soft click of the phone lock button at 8.8s. Character speaks zero words, lips remain closed throughout. No music. No subtitles.
 
 CHARACTER ACTING
-@char_su_wet wants to believe the message is only an excuse for being late, even as the text proves otherwise; hides her collapse behind proud everyday dignity. Play two truths simultaneously: her face tries to force an unbothered half-smile while her interrupted thumb and arrested chest breath betray the shock. Wet living eyes with crisp catchlights lead every reaction before her head ever moves.
+@char_su_wet wants to believe the message is only an excuse for being late, even as the text proves otherwise; hides her collapse behind proud everyday dignity. Play two truths simultaneously: her face tries to force an unbothered half-smile while her interrupted thumb and arrested chest breath betray the shock. Restrained living eyes lead every reaction before her head ever moves.
 
 LOOK & TECHNICAL CONTRACT
 Photorealistic live-action cinema texture, natural organic film grain, 180-degree shutter motion blur, pore-level skin realism with fine damp hairs and natural subsurface tone, rule of thirds composition, smooth 24fps motion with no repeated frames.

@@ -44,7 +44,7 @@ Always specify **diagonal Field of View (FOV) + physical camera distance + 3–4
 - **Camera on Shadow Side**: Place the camera facing the unlit/shadowed side of the subject so light carves 3D volume across cheekbones and shoulders instead of flat front-flash illumination.
 - **Backlight (`Contre-Jour`) Priority Lock**:
   ```text
-  Subject stands between camera and the brighter background. Entire shot is exposed for the bright background, NOT for the face. Faces remain in deep natural shadow with only rim light, edge highlights, wet speculars, and eye catchlights revealing detail. No frontal key light, no beauty fill.
+  Subject stands between camera and the brighter background. Entire shot is exposed for the bright background, NOT for the face. Faces remain in deep natural shadow with only rim light, edge highlights, wet speculars, and faint natural corneal reflections revealing detail. No frontal key light, no beauty fill.
   ```
 - **Avoid Contradictions**: Never pair `"deep shadow"` with `"every pore brightly visible"`, or `"pitch dark"` with `"clear background detail"`. Declare exposure priority (`Exposure protects skin midtones; distant hallway drops into crushed shadow`).
 
@@ -71,7 +71,7 @@ When combining studio character sheets with outdoor or interior location plates,
 3. **True Physical Contact Shadows & Surface Compression**: Boots plant dark contact shadows into gravel/mud/snow; seated weight compresses leather bolsters; fingers indent cloth or rest firmly on metal.
 4. **Shared Atmospheric Depth & Cold Air**: Cold breath vapor, fine airborne dust/mist, and matched foreground-to-background contrast.
 5. **Matched Optical Sharpness & DOF Falloff**: Subject edges share the same lens softness and 180-degree shutter motion blur as nearby props at the same focal distance.
-6. **Environment-Matched Corneal Catchlights (`写实眼神光`)**: Actors' eyes carry crisp, physically motivated reflections of the actual outdoor sky, snow-peak glow, window frame, or practical lamp—never dead matte eyes or studio ring lights.
+6. **Restrained Once-Only Corneal Reflection (`克制单次自然反光`)**: Specify subtle, faint off-center reflection matching actual scene illumination **once globally** (dim/near-matte in overcast or backlit interiors; zero bright centered pupil dots, studio ring lights, or per-shot catchlight repetition).
 
 ---
 

@@ -15,7 +15,7 @@ Use this template in **Mode B (Studio Multi-Shot Mode)** to manage characters, l
 
 ## 2. Unified `@tag` Asset Registry & Operational State Matrix
 
-> Rule: **Consistency & accuracy first—do NOT artificially limit reference image count.** Never mix dry/wet, closed/open, empty/packed, static-UI/operation-UI, or day/night inside one asset. Every operational state gets its own `@tag`.
+> Rule: **Consistency & accuracy first—do NOT artificially limit reference image count.** Never mix dry/wet, closed/open, empty/packed, static-UI/operation-UI, or day/night inside one asset. Every operational state gets its own `@tag`. **Inline Per-Category Visual Gallery Rule**: Immediately beneath EACH registry table (`2.1` Characters / `2.2` Vehicles & Interiors / `2.3` Locations / `2.4` Props, Creatures & UI), embed a `carousel` displaying ALL active assets in that category (both `♻️ Reused` and `🆕 New`) in exact table row order—never dump only new assets in a disconnected gallery at the bottom.
 
 ### 2.1 Character Base Sheets *(Detachable-Prop Hygiene Verified)*
 | `@TAG` | Role / State | Detachable Props Excluded? | Status | `inherit` Scope | `exclude` Scope |
@@ -65,7 +65,7 @@ Rule: generate each element once, then reference it in every shot that needs it.
 
 ### Character: `[NAME]` (`@char_...`)
 - **Master Acting Profile (150–220w, rewrite per scene—never paste verbatim)**:
-  > Character acting as `[NAME]`. `[Observable build, posture, wear as biography]`. `[Psychological engine]`. Vocal profile: `[timbre, accent, cadence, shift under pressure]`. Key physical habits and tics: `[signature tic + trigger; stress tic + trigger; concealment habit; facial mask]`. Eye life: `[blink pattern, micro-saccades, live catchlights]`. Walking style: `"[Coined Gait Name]"` — `[weight, stride, carriage]`. However, when `[specific trigger]`, `[exact collapse/shift of mask and posture]`. Softening target: `[exactly ONE person/object]`.
+  > Character acting as `[NAME]`. `[Observable build, posture, wear as biography]`. `[Psychological engine]`. Vocal profile: `[timbre, accent, cadence, shift under pressure]`. Key physical habits and tics: `[signature tic + trigger; stress tic + trigger; concealment habit; facial mask]`. Eye life: `[blink pattern, micro-saccades, subtle light-matched eye reflections]`. Walking style: `"[Coined Gait Name]"` — `[weight, stride, carriage]`. However, when `[specific trigger]`, `[exact collapse/shift of mask and posture]`. Softening target: `[exactly ONE person/object]`.
 - **Voice Lock (Dual-Layer: `@audio_voice_<char>` default non-blocking + verbatim text fallback inside `AUDIO`)**:
   > `"[Origin/accent adult] voice; [pitch and timbre]; [cadence and emotional shift under pressure]."` *(Attach `@audio_voice_<char>` when supported; fall back seamlessly to text `Voice Lock` alone if user opts out or model lacks `@Audio` slots.)*
 
