@@ -10,7 +10,7 @@
 4. All spoken lines written verbatim in quotes in target language + **concrete addressee, eye-line & distance projection** + non-speaking lips locked still? `[T1·官方]`
 5. Voiceover explicitly marked `off-screen voiceover / 画外音`, `on-screen lips remain closed`, AND **ended cleanly before silent comedy cuts**? `[T1·官方]`
 6. Audio section populated (Foley + ambience + music OR `no music`—never blank)? `[T1·官方]`
-7. Multi-shot dialogue locks left/right screen coordinates (`never cross 180° axis`) and reuses identical entity IDs? `[T1·官方]` `[T2·热门原词]`
+7. Multi-shot sequences lock World-vs-Camera dual coordinates (`frame-LEFT/RIGHT` / `x %` + oncoming L/R flip, `never cross 180° axis`), match exterior door/camera side to boarding seat side, pin exact portal/hinge side, preserve background landmark depth layers across exterior cuts, and reuse identical entity IDs? `[T1·官方]` `[T2·热门原词]`
 8. Known pitfalls avoided (no whip pans / ultra-high-speed blurs, no messy background signage, no stacked conflicting camera moves)? `[T1·官方]`
 9. Disappearing subjects in Start+End transitions have explicit timed physical exits; Start-Frame-Only separates `WHAT MOVES` / `WHAT STAYS STILL`? `[T1·官方]`
 10. **Targeted Acting, Subtext, Corneal Catchlights & Anti-Billboard**: `1.0–1.8s` natural UI flash inserts (zero `"正面朝向镜头静止清晰显示"`), subtext-matched smiles, **causal reaction beats** after physical touch, and **subtle off-center corneal reflection stated once globally (zero bright/per-shot stacking or sci-fi eye glow)**?
@@ -60,6 +60,12 @@ Change **one variable per iteration** to isolate root causes cleanly:
 | Sub-shot timeline has gap, overlap, or sum ≠ duration (`M2-CHRONO-TIMELINE`) | Edited timestamps without bottom-up contiguous partition check | Make sub-shot intervals strictly contiguous `[t0–t1], [t1–t2], ..., [t_{k-1}–T]` summing to declared `T` | `[T1·官方]` |
 | Foley/SFX timestamp misfiled in wrong audio block or > `T` (`M2-CHRONO-AUDIO-RANGE`) | Grouped `04.5s` unlock sound inside `13.5–25.0s` audio text | File every timestamp inside its owning audio window (`01.0–13.5s` vs `13.5–25.0s`) and align 1:1 with X-Sheet | `[T1·官方]` |
 | `{{Node ...}}` / `@TAG` swapped or mismatched vs Asset Bible (`M2-REF-ID-MISMATCH`) | Stale memory or swapped character/vehicle/UI IDs | Cross-verify EVERY Node ID & `@TAG` verbatim against the project Asset Bible before linting/rendering | `[T2·热门原词]` |
+| Missing `GEO` / `180°` axis / screen coords (`M2-GEO-MISSING-AXIS`) | Multi-shot prompt omits `GEO` or `frame-LEFT/RIGHT` / `x %` zones | Add World-vs-Camera `GEO` block locking `180°` axis and screen-side `x %` bounds | `[T1·官方]` |
+| Door/seat L/R contradiction, hand-portal conflation, or slope L/R flip (`M2-SPATIAL-SIDE-CONFLICT`) | Unaudited `@loc_*` plate, `左手/右手` used for car door, or camera/door side contradicts seat side | Audit `@loc_*` plate ground truth; align exterior door side to boarding seat side and separate handedness from vehicle side | `[T2·实测]` |
+| Bare `探出车窗` / `拉开车门` without side or hinge (`M2-SPATIAL-PORTAL-VAGUE`) | Unanchored portal action causes driver to emerge from roof or mirrored door swing | Pin exact vehicle portal side (`五菱物理左侧主驾车窗`), hinge/swing vector, and screen-facing direction | `[T2·实测]` |
+| Exterior cut drops background landmark or door state (`M2-SPATIAL-LANDMARK-DROP`) | Background building vanishes into bare hillside or adjacent door pops open | Re-anchor foreground screen zone + background architectural/terrain landmark + closed adjacent portal state in every exterior cut | `[T2·实测]` |
+| Projectile/overtaking lacks trajectory vector (`M2-DIR-VECTOR-MISSING`) | Bare `颠落/砸在/强超` without `Initial → Trajectory → Final` direction vector | State screen/parabolic trajectory (`从画面左上方五菱后斗向画面右下方抛物线颠落`) | `[T2·实测]` |
+| Co-frame vehicles/animals/props lack relative scale anchor (`M2-SCALE-UNANCHORED`) | Model normalizes multi-ref scales or inflates medium props/vehicles | Anchor visible-part fraction (`约与大灯直径相当，窄于引擎盖1/6` / `窄约四分之一`) + attach `@scale_hero_lineup` or `@kf_start` | `[T2·实测]` |
 
 ---
 

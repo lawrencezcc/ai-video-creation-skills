@@ -98,8 +98,25 @@ Never expect a video model to hallucinate an open, packed interior from a closed
 - **Trunk / Tailgate Open (Empty vs Loaded-Packed) Plate**: Shows the open tailgate/trunk bay packed with the exact story items (suitcases, camera bags, **regional specialty snacks/gift bags**, and partially hidden items under a spare-floor flap).
 - **Interior Driving / Rear-Cabin Anchors**: Separate front-cockpit (LHD/RHD explicit) and rear-bench spatial plates.
 
-#### 3.2.2 Small-Prop True-Scale-in-Context Law (`<20cm`)
-Never feed an isolated full-frame macro of a tiny prop (garment hangtag, badge, key, card, sticker) directly into a video model's Omni-Reference slot—the model will frequently inflate it **2–3× larger** (turning a 4×7.5cm hangtag into a passport-sized placard). Always anchor small props **in context against human anatomy or garment landmarks** (e.g., resting at real retail scale against a jacket back collar seam, or held casually between two fingers).
+#### 3.2.2 Full-Scale 3-Tier Relative Size & 4-Layer Deterministic Scale-Anchor Protocol (`全尺度相对比例与确定性锚点图规范`)
+Diffusion models normalize multi-image inputs to equal grid resolution and inflate small objects when described in rich detail (*Salience Inflation*). **Visible-part relative fraction on `@image1` (`约与大G圆形前大灯直径相当，窄于引擎盖 1/6`) + explicit surrounding empty space (`周围留出大片空旷引擎盖金属面`) ALWAYS beats bare abstract `cm` alone.**
+
+- **3-Tier Scale Taxonomy**:
+  - **Tier A (`<20cm` Micro-Props)**: Anchor against human palm (`~8.5cm`), fingers, or garment collar (`<1/10` shoulder width). Never feed an isolated macro into video.
+  - **Tier B (`20cm–1m` Medium Props on Parents)**: Anchor against visible parent components (`<1/6` hood width / `~1/2` trunk opening height) chained to parent `@image1`.
+  - **Tier C (`1m–5m+` Multi-Cast, Animals & Multi-Vehicle)**: Anchor against vehicle beltline/door handle (`~1.05m`), roofline (`~1.95m`), or lead cast height (`银色五菱车身比大G窄约四分之一且更低矮`; `黑公牦牛肩高齐平大G车窗下沿`).
+- **3 Standard Scale Anchor Image Types**:
+  1. **Cast & Hero Scale Lineup Sheet (`@scale_hero_lineup`, P1)**: Telephoto `18°–29°` (`85–135mm`) flat orthographic elevation placing recurring cast, animals, and vehicles side-by-side on **ONE shared horizontal ground baseline** (zero depth stagger).
+  2. **Co-Frame Contact Scale Plate (P0)**: Any small/medium prop resting on a human/vehicle/furniture parent MUST be chained onto parent `@image1`.
+  3. **L2 `@kf_start` High-Risk Multi-Scale Spatial Anchor**: For steep-slope or overlapping multi-vehicle shots, lock initial scale and relative position in a static start-frame still first.
+- **4-Layer Image-Gen Scale Guarantee (2-Roll Stop-Rule)**:
+  - **L1 (Prompt Ratio + De-Hero Empty Space)**: Compare against visible parts on `@image1` + command wide empty parent surface around the small object.
+  - **L2 (Orthographic Shared Baseline)**: Telephoto flat elevation on one horizontal ground line (zero 3/4 perspective cheating).
+  - **L3 (Deterministic Pixel-Space Geometry — Mandatory if 2 prompt rolls fail or for strict multi-subject lineups)**:
+    - `3A` **Metric-Scaled Rough Collage → Single-Pass Harmonize**: Scale individual approved asset cutouts in Python (`PIL`) to exact real-world meter height ratios on a shared baseline, then run one single-pass image-edit harmonize prompt locking original pixel heights/positions unchanged.
+    - `3B` **Bounding-Box / Mask Inpainting**: Mask exact target fraction (e.g., `15%` hood width) on parent `@image1`.
+    - `3C` **Optional Blender 1:1 White-Model Still**: For extreme 3D perspective/slope foreshortening.
+  - **L4 (Stage 2.5 Quantitative Pixel-Ratio Gate)**: Measure actual pixel ratios (`w_prop / w_parent`, `h_A / h_B`) before signing off any scale anchor sheet.
 
 #### 3.2.3 Observable Detail, Regional Snacks, UI Micro-Interactions & Timeline Hygiene
 Whenever the viewer must notice a phone screen, printed document, or regional food/snack:
@@ -228,6 +245,12 @@ Exterior three-quarter [front-left / rear] photograph of the exact [vehicle/cont
 *UI Params: `16:9`, `2k`*
 ```text
 True-to-life human-scale medium-close studio photograph of [tiny prop <20cm] resting naturally in context on/beside [anatomical or garment landmark, e.g., peeking just 5cm out beneath the back collar seam of the jacket from @image1 / held casually beside an adult hand on a neutral mid-grey table]. Keep the prop strictly at authentic real-world dimensions ([e.g., 4cm x 7.5cm], narrower than one-sixth of shoulder width), natural matte paper/plastic texture, subtle gravity drape, soft even studio daylight, photorealistic 50mm capture.
+```
+
+### Template I2 — Metric-Scaled Cast / Vehicle / Creature Lineup Harmonization (`General image Pro` / `NBP` Layer 3A)
+*First assemble a metric-scaled PIL rough collage (`@image1`) on one shared horizontal ground baseline; then harmonize lighting and contact shadows ONLY:*
+```text
+Telephoto 100mm flat orthographic side-by-side studio lineup photograph on a seamless neutral mid-grey backdrop with ONE flat horizontal floor baseline (zero depth stagger, zero perspective tilt). Strictly preserve the exact horizontal order, exact pixel positions, and exact relative height/width ratios of every subject in @image1 ([list subjects & meter heights, e.g., left-to-right: matte-black G-Class 1.97m, Person A 1.78m, Person B 1.63m, plateau yak shoulder 1.50m, narrow silver mini-van 1.85m tall and ~25% narrower than G-Class]), pulling exact appearance details from @image2..@imageN. ONLY unify soft even studio daylight, realistic floor contact shadows, and clean edge integration. ZERO text, ZERO labels, ZERO borders.
 ```
 
 ### Template J — Authentic Everyday Phone UI / Dense Document Anchor (`NBP` / `General image Pro`)

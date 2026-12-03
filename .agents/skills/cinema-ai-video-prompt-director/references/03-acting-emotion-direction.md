@@ -17,7 +17,7 @@ Use these 5 pillars as a director's lens to feel why the character moves—pick 
 
 ## 2. Live-Action Acting Craft for AI Video (Stanislavski, Meisner & Screencraft — Non-Checklist Palette)
 
-> **Non-Checklist Rule (`非卡点调用原则`)**: Treat this section as an on-set director's seasoning palette—**never** as a mandatory checklist or extra QA gate. For any shot, pick only the **1–2 craft levers** that fix what feels flat, staged, or synthetic. **Keep all acting-school jargon in your own head**: never write `"Stanislavski"`, `"Meisner"`, `"Pinch and Ouch"`, `"Public Solitude"`, or `"Psychological Gesture"` into a video prompt—translate them strictly into camera-readable physical, timing, gaze, weight, and acoustic cues.
+> **Non-Checklist Rule (`非卡点调用原则` — 区分「必守基线」与「锦上添花」)**: Treat **Section 4 (Eye Life)** and **Section 5 Item 6 (Mandatory Reciprocal Dialogue Baseline: mutual speaker-listener orientation + live mid-line listener feedback + `lips closed ≠ statue freeze`)** as **always-on baselines (`必守基线`)** for every `≥2`-person dialogue/interaction shot. Treat **this Section 2 palette** (*Split Tempo-Rhythm*, *Leading Body Center*, *Public Solitude*, *Play Against the Emotion*, *Two-Truths paradox*, etc.) as an on-set director's optional seasoning (`锦上添花`)—**never** as a mandatory checklist or extra QA gate; pick only the **1–2 craft levers** that fix what feels flat, staged, or synthetic. **Keep all acting-school jargon in your own head**: never write `"Stanislavski"`, `"Meisner"`, `"Pinch and Ouch"`, `"Public Solitude"`, or `"Psychological Gesture"` into a video prompt—translate them strictly into camera-readable physical, timing, gaze, weight, and acoustic cues.
 
 ### 2.1 Master-to-AI-Camera Translation Palette
 
@@ -104,9 +104,12 @@ Dead, glassy, unblinking eyes are the #1 tell of AI video. Every close-up and me
    - Include an **assessment pause** (`0.3–0.8s`) after major news before speaking.
    - **Emotional inertia**: Breath and trembling hands do not snap back to calm the instant a tense event ends—carry that physical residue into the close of the shot.
    - **Ensemble Wave**: Group reactions travel in a staggered wave (Person A reacts → half-beat later Person B → Person C stays flat), never synchronized like backup dancers.
-6. **Targeted Action, Addressed Dialogue & Causal Reaction Completion**:
+6. **Mandatory Reciprocal Dialogue Baseline (`说听双向在场必守基线`), Targeted Action & Causal Reaction Completion**:
    - **Targeted Tactile Intent**: Every physical prop action must show real weight, resistance, and goal (shifting snack pouches aside with real crinkle, pressing a stiff cargo flap flat with palm weight)—never aimless patting or vague "organizing".
    - **Addressed Dialogue (`说话有明确对象`)**: Every spoken line must name its concrete addressee, spatial eye-line/torso orientation, and distance-appropriate vocal projection (calling toward the driver's window 3 meters ahead, never shouting aimlessly into empty air).
+   - **Default Mutual Orientation (`默认双向朝向与视线对接`)**: Unless subtext explicitly scripts deliberate gaze avoidance or turning away, the speaker looks/orients eyes and torso toward the listener, and the listener visibly turns eyes, head, or torso toward the speaker upon being addressed.
+   - **Live Mid-Line Listener Feedback (`听者句中实时在场反应`)**: During any `≥3s` speech beat with an on-screen listener, script `1–2` observable, content-triggered silent behavioral shifts *while the speaker is talking* (gaze tracking, brow/jaw/breath/shoulder/hand/prop micro-shifts, fractional nod, or posture change)—never waiting passively until the line finishes.
+   - **`Lips Closed ≠ Statue Freeze` (`闭口防漏台词 ≠ 站桩木偶`)**: Keep lip-closure constraints strictly inside `AUDIO` as an anti-lip-leak guard; NEVER write bare `闭口静听` / `保持不动` in visual action blocks without live silent listening behavior.
    - **Causal Reaction Beat & Dramatic Feedback Circuit (`给球—接球回弹闭环`)** *(operationalizing Section 2.1's Stanislavski Organic Communication & Meisner Give-and-Take)*: Whenever Character A touches, pats, intervenes on, or addresses a line/action at Character B (on-screen or off-screen), close the dramatic circuit rather than cutting on dead air:
      1. *On-screen physical/verbal reaction*: `0.6–1.2s` unmistakable response (hands pause → eyes flick → startled look back over shoulder).
      2. *Off-screen muffled verbal reply*: `1.5–2.0s` muffled cab/doorway answer matching spatial distance & occlusion.
@@ -164,6 +167,7 @@ Paste verbatim **ONLY inside the `AUDIO` block** on shots where the character sp
   - *Face mugging/overacting?* → Delete emotion words; shrink movement on close-ups (`only eyes and breath move`); give hands physical business.
   - *Blank waiting for cue?* → Start listener's micro-reaction mid-way through partner's line.
   - *Stillness turned into frozen mannequin?* → Replace `"nobody moves"` with `"posture holds taut, chest rising in slow shallow breaths, natural blinks and live eye focus maintained"`.
+  - *On-screen listener frozen like a statue during partner's speech?* → Keep lip-closure strictly inside AUDIO as an anti-leak lock; direct mutual eye/head orientation plus 1–2 content-triggered mid-line silent reactions (brow, breath, shoulder, hands) in the visual shot block.
 
 ---
 

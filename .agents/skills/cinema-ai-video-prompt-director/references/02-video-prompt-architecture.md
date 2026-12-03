@@ -84,9 +84,9 @@ POSITIVE CONSTRAINTS
      - `@loc_pier: location reference — inherit ONLY architectural layout, wet concrete textures, and overhead lamp logic; DO NOT use as starting frame, DO NOT inherit framing, angle, or grade.`
    - For mid-shot transformations, bind both `@char_before` and `@char_after` explicitly.
 
-3. **`GEO SPATIAL LAYOUT`** *(Pure Spatial Map — Copy Verbatim Across Every Shot in the Same Scene)*:
+3. **`GEO SPATIAL LAYOUT`** *(Pure Spatial Map — Copy Verbatim Across Every Shot in the Same Scene; see §2.5)*:
    - Zero characters, zero action.
-   - Define: landmarks with `frame-LEFT / CENTER / frame-RIGHT` (always from **camera's perspective**, never `"hero's left"`), meter distances, **180° Axis Rule** (which side the camera always stays on and never crosses), and primary light source side.
+   - Lock **BOTH World-Space physical geometry** (verified pixel-by-pixel against the `@loc_*` plate—never guessed) **AND Camera-Space screen projection** (`frame-LEFT / CENTER / frame-RIGHT` or `x %`), meter distances, **180° Axis Rule**, and primary light source side.
 
 4. **`FIRST FRAME AND SPATIAL BLOCKING`**:
    - State immediately: `First frame already contains all required subjects in their exact positions; no empty establishing frame, no delayed reveal.` (Unless an empty establishing beat is explicitly requested.)
@@ -128,6 +128,32 @@ POSITIVE CONSTRAINTS
 
 14. **`POSITIVE CONSTRAINTS`**:
     - Summarize positive visual invariants: exact character count, exact prop counts (`exactly ONE briefcase, never duplicated`), scale anchors if giants/miniatures appear (`Scale Law: figure reaches only to the statue's ankle`), camera-side axis lock, and concise local failure guards (`No extra people, no identity drift, no jitter`).
+
+---
+
+## 2.5 5-Layer Spatial-Geometry, 3-State Direction Vector & L0–L3 Escalation Protocol (五层空间几何、三态方向矢量与 L0–L3 分级锁定协议)
+
+A single global `GEO` paragraph is not enough for multi-shot vehicle, exterior, or reverse-angle sequences. Enforce all five layers before finalizing any multi-shot prompt:
+
+1. **Layer 1 — World-Space vs Camera-Space Dual-Coordinate Lock (`世界物理坐标 ↔ 镜头画面坐标双轨锁定`)**:
+   - **Separate Intrinsic Physical Side from Screen Side**: Always distinguish physical object orientation (LHD driver side = vehicle-LEFT, road heading left/right, architecture side, character left/right hand) from camera screen projection (`frame-LEFT / CENTER / frame-RIGHT`, `画面左/中/右`, `x %`), plus **Depth `Z` occlusion order** (foreground / midground / background) and **Elevation `Y`** (high bank vs lower ditch).
+   - **Oncoming / Reverse-Angle Flip Rule (`迎面/反打左右翻转律`)**: When cutting from forward-looking/rear-follow (`顺行`) to oncoming/front-3/4 (`迎面`), World-LEFT and World-RIGHT mathematically flip on screen (`道路物理右侧泥草山坡 → 画面左侧 x 10%–45%`). Explicitly state BOTH physical side and screen side whenever camera orientation flips.
+   - **Ref-Plate Ground-Truth Audit**: Inspect the actual `@loc_*` reference image pixel-by-pixel before writing `GEO`—never guess from memory which side of the road a slope, ditch, or building sits on.
+   - **Ban Hand-to-Portal Conflation**: Never mix human handedness with vehicle/architectural sides (`右手后排车门` / `left-hand wall`); write `车辆右后门（画面右侧）`.
+2. **Layer 2 — 180° Axis, Seating Matrix & 3-State Rigid-Body Direction Chain (`初始摆放朝向 → 运动/抛物线矢量 → 终态落位朝向`)**:
+   - Lock the `180°` camera axis side, vehicle travel vector, overtaking pass side, and gaze target vector (`视线朝向画面左前3.5米主驾窗`).
+   - For multi-character vehicles/interiors, lock an explicit **Seating Matrix** (`左前主驾 / 右前副驾 / 左后 / 右后`) and verify that any exterior boarding/door camera angle matches the boarding character's actual seat side.
+   - **3-State Direction Chain**: For any moving vehicle, airborne projectile, or turning/stepping character, state **`Initial Pose & Orientation → Motion / Parabolic Trajectory Vector → Settled Final Pose & Orientation`** (e.g., `初始位于画面左上方五菱后斗 → 向画面右下方抛物线颠落 → 终态砸烂停留在画面中右大G引擎盖中右方`).
+3. **Layer 3 — Portal, Hinge, Opening-State & Held-Prop Hand Lock**:
+   - Every vehicle window, door, tailgate, or container interaction MUST specify: (a) exact physical portal side (`五菱车辆物理左侧主驾车窗`, `右后车门`, `左铰链尾门`), (b) hinge & swing vector (`铰链在画面左 x 32% → 向画面右侧锁扣甩关`), and (c) carry-over closed state of untouched adjacent portals (`左前主驾门保持关闭，仅车窗降下`), plus held-prop hand side (`左手全程单持不换手`).
+4. **Layer 4 — Per-Cut Spatial Inheritance, Background Landmark Depth & Frustum Coverage (`>60°` 视锥校验)**:
+   - Every exterior cut beyond Shot 1 in a multi-shot prompt (`≥2` cuts) MUST include a concise 1-clause spatial anchor: foreground subject screen zone (`画面左/右` or `x %`) + mandatory background architectural/terrain landmark depth layer (`背景右上方保留藏式石木民宿主楼外墙` / `左侧见谷侧泥埂、右侧见山侧泥草坡`) + carry-over portal/prop state.
+   - **Frustum Coverage Check**: If a cut rotates `>60°` outside the `@loc_*` plate's visible frustum, supply a dedicated reverse-angle plate (`@loc_*_rev`) or `@kf_start` instead of asking text alone to hallucinate unseen 3D walls.
+5. **Layer 5 — L0 → L1 → L2 → L3 Spatial Locking Escalation Ladder (`分级升级阶梯 · 白模可选非必须`)**:
+   - **L0 (Light)**: Tight static close-ups / simple two-shots → basic `GEO` + `180°` axis.
+   - **L1 (Standard Multi-Shot, ~65% shots)**: Layers 1–4 text dual-coordinates + 3-state direction chain + state/reverse refs.
+   - **L2 (High-Risk Geometry Start Frame, ~15% shots)**: Complex multi-vehicle/multi-subject initial geometry or steep slope offsets (e.g., oncoming overtaking) → pre-lock initial pose, relative scale, and portal position in a static **`@kf_start`** image first, then drive motion in video.
+   - **L3 (3D White-Model Previs, ~5% — OPTIONAL, NOT Mandatory)**: Only for extreme 3D multi-room one-takes, `180°–360°` continuous orbits, multi-vehicle cross-weaving, or after 3 failed geometry takes → route to Blender 1:1 metric white-model previs (`libtv-blender-live-action`).
 
 ---
 

@@ -638,6 +638,185 @@ def lint_prompt(
                     if tval < w_start - 0.1 or tval > w_end + 0.1:
                         findings.append(LintFinding(severity="WARNING", code="F-CHRONO-AV-SYNC", message=f"Timestamp {tval}s appears inside audio block {w_start}s-{w_end}s.", fix_hint="File every SFX/Foley timestamp inside its own owning audio window."))
 
+    # 17b. 4-Layer Spatial-Geometry, Dual-Coordinate & Portal Continuity Checks
+    shot_lines = [
+        ln.strip()
+        for ln in stripped.splitlines()
+        if TIMECODED_SHOT_RE.match(ln.strip())
+        or re.match(r"^\s*[-*•]?\s*(?:镜头\s*\d+|SHOT\s+[A-Z0-9]+|HARD\s+CUT)\b", ln.strip(), re.I)
+    ]
+    if len(shot_lines) >= 2:
+        has_geo_hdr = bool(re.search(r"(?im)^(?:GEO\s+SPATIAL\s+LAYOUT|【?(?:纯)?空间(?:方位|地理|布局)[^\n]*】?)", stripped))
+        if not has_geo_hdr:
+            findings.append(
+                LintFinding(
+                    severity="WARNING",
+                    code="F-GEO-MISSING-AXIS",
+                    message="Multi-shot prompt lacks a dedicated GEO / 空间方位 block.",
+                    fix_hint="Add a GEO / 空间方位与轴线锁定 block separating World-Space physical sides from Camera-Space screen sides.",
+                )
+            )
+        if not re.search(r"180\s*[°度]", stripped):
+            findings.append(
+                LintFinding(
+                    severity="WARNING",
+                    code="F-GEO-MISSING-AXIS",
+                    message="Multi-shot prompt lacks explicit 180° camera axis lock.",
+                    fix_hint="Declare explicit 180° axis side (e.g., 严守180度轴线) to prevent L/R mirroring across cuts.",
+                )
+            )
+        if not re.search(r"(?i)frame-(?:LEFT|RIGHT|CENTER)|画面(?:左侧|右侧|中左|中右|正中|中央|左方|右方|左前|右前|左边缘|右边缘)|屏幕(?:左侧|右侧)|(?<![A-Za-z])x\s*\d{1,2}%", stripped):
+            findings.append(
+                LintFinding(
+                    severity="WARNING",
+                    code="F-GEO-MISSING-AXIS",
+                    message="Multi-shot prompt lacks camera-space screen coordinates (frame-LEFT/RIGHT, 画面左/右, or x %).",
+                    fix_hint="Add explicit screen-side zones (画面左侧 x 10%–45% / 画面右侧 x 55%–90%) to anchor camera projection.",
+                )
+            )
+
+    # S2a & S2b: Intra-cut door/seat contradiction & hand-to-portal conflation
+    for sline in shot_lines:
+        if (re.search(r"(?:左(?:前|后)?(?:车)?门外|车外左侧)", sline) and re.search(r"(?:跨入|坐入|进入|上到)右(?:前|后)?座", sline)) or (
+            re.search(r"(?:右(?:前|后)?(?:车)?门外|车外右侧)", sline) and re.search(r"(?:跨入|坐入|进入|上到)左(?:前|后)?座", sline)
+        ):
+            findings.append(
+                LintFinding(
+                    severity="ERROR",
+                    code="F-SPATIAL-SIDE-CONFLICT",
+                    message="Exterior door/camera side contradicts boarding seat side within the same shot.",
+                    evidence=sline[:110],
+                    fix_hint="Align exterior camera/door side with the character's actual boarding seat side (e.g., 右后车门外 -> 跨入右后座).",
+                )
+            )
+        m_hand_door = re.search(r"(?:左|右)手(?:前排|后排|主驾|副驾|侧)?车门|\b(?:left|right)[- ]hand\s+(?:front|rear|car)?\s*door\b", sline, re.I)
+        if m_hand_door:
+            findings.append(
+                LintFinding(
+                    severity="ERROR",
+                    code="F-SPATIAL-SIDE-CONFLICT",
+                    message="Handedness ('左手/右手') conflated with vehicle door side.",
+                    evidence=m_hand_door.group(0),
+                    fix_hint="Replace with intrinsic vehicle side + screen side (e.g., 车辆右后门（画面右边缘）).",
+                )
+            )
+
+    # S2c: Landmark-side inversion between GEO/Refs and shots
+    geo_ref_text = "\n".join(
+        re.findall(r"(?im)^(?:参考素材|空间方位[^\n]*|GEO[^\n]*)\s*[:：]?[^\n]*(?:\n(?![A-Z\u4e00-\u9fff]{2,10}\s*[:：]).*)*", stripped)
+    )
+    declared_sides: dict[str, str] = {}
+    for m_lm in re.finditer(r"(左|右)侧(?:紧贴|为|是|见|有)?[^\n，。；、（）()]{0,4}(泥草坡|草坡|山坡|暗渠|矮墙|石墙|民宿|悬崖|护栏)", geo_ref_text):
+        clause_ctx = geo_ref_text[max(0, m_lm.start() - 12):m_lm.end()]
+        if not re.search(r"画面|镜头", clause_ctx):
+            declared_sides[m_lm.group(2)] = m_lm.group(1)
+    for lm_name, dec_side in declared_sides.items():
+        opp_side = "右" if dec_side == "左" else "左"
+        for sline in shot_lines:
+            for cl in re.split(r"[，,。；;|]+", sline):
+                if re.search(rf"(?:向{opp_side}[^\n]{{0,8}}贴坡|{opp_side}侧[^\n]{{0,4}}{lm_name})", cl) and not re.search(r"画面|迎面|镜头左|镜头右|物理", cl):
+                    findings.append(
+                        LintFinding(
+                            severity="ERROR",
+                            code="F-SPATIAL-SIDE-CONFLICT",
+                            message=f"Landmark '{lm_name}' declared on {dec_side}侧 in GEO/Refs but acted on {opp_side}侧 in shot without camera-flip explanation.",
+                            evidence=cl.strip()[:90],
+                            fix_hint="Verify @loc_* plate ground truth and keep physical landmark side consistent across GEO and shots.",
+                        )
+                    )
+
+    # S2d: Same-side dual roadside terrain ambiguity
+    for side in ("左", "右"):
+        if re.search(rf"{side}侧[^\n，。；|]{{0,6}}(?:泥草坡|草坡|山坡)", stripped) and re.search(rf"{side}侧[^\n，。；|]{{0,6}}(?:暗渠|水沟|深沟)", stripped):
+            if not re.search(r"(?i)画面左|画面右|物理左侧|物理右侧|frame-LEFT|frame-RIGHT", stripped):
+                findings.append(
+                    LintFinding(
+                        severity="WARNING",
+                        code="F-SPATIAL-SIDE-CONFLICT",
+                        message=f"Both slope and ditch share bare '{side}侧' without World-vs-Camera coordinate mapping.",
+                        fix_hint="Separate physical road side from camera screen side (画面左/右 + x %).",
+                    )
+                )
+
+    # S3: Vague portal interaction (探出车窗 / 拉开车门 without physical side)
+    for sline in shot_lines:
+        for cl in re.split(r"[，,。；;|]+", sline):
+            if re.search(r"(?:探出|伸出|趴在)车窗|\blean(?:s|ing)?\s+out\s+(?:of\s+)?(?:the\s+)?window\b", cl, re.I):
+                if not re.search(r"(?i)左前|右前|左后|右后|左侧|右侧|主驾|副驾|driver|passenger|left|right", cl):
+                    findings.append(
+                        LintFinding(
+                            severity="WARNING",
+                            code="F-SPATIAL-PORTAL-VAGUE",
+                            message="Vehicle window lean-out action lacks explicit physical window side & facing direction.",
+                            evidence=cl.strip()[:90],
+                            fix_hint="Pin exact physical window side + screen position + facing vector (e.g., 从车辆物理左侧主驾车窗探出，面朝画面右侧大G).",
+                        )
+                    )
+            m_door = re.search(r"(?:拉开|推开|关上|甩关)(?:了)?车门", cl)
+            if m_door:
+                ctx_before = cl[:m_door.start()]
+                if not re.search(r"左前|右前|左后|右后|左侧|右侧|主驾|副驾|尾门|驾驶", ctx_before):
+                    findings.append(
+                        LintFinding(
+                            severity="WARNING",
+                            code="F-SPATIAL-PORTAL-VAGUE",
+                            message="Bare '车门' action lacks explicit physical door side or hinge direction.",
+                            evidence=cl.strip()[:90],
+                            fix_hint="Specify exact door side (e.g., 左前主驾门 / 右后车门 / 左铰链尾门).",
+                        )
+                    )
+
+    # S4: Exterior cut background landmark drop (multi-shot >=3 cuts)
+    if len(shot_lines) >= 3 and re.search(r"民宿|石墙|矮墙|面馆|牌坊|铁门|举升机|泥草坡|暗渠", stripped):
+        for idx, sline in enumerate(shot_lines[1:], start=2):
+            if re.search(r"持手机特写|看手机特写|手机特写|界面|弹窗|座舱内|车厢后排|车厢前排|后排侧视|后排阿哲|主驾位斜后|车内中景|主驾车门外后侧中近景", sline):
+                continue
+            has_bg_lm = bool(re.search(r"民宿|石墙|矮墙|山坡|泥草坡|暗渠|泥梁|谷侧|院墙|山谷|牧道|面馆|街道|背景|远景|后景", sline))
+            has_screen_coord = bool(re.search(r"(?i)frame-(?:LEFT|RIGHT|CENTER)|画面(?:左|右|中左|中右)|(?<![A-Za-z])x\s*\d{1,2}%", sline))
+            if not has_bg_lm and not has_screen_coord:
+                findings.append(
+                    LintFinding(
+                        severity="WARNING",
+                        code="F-SPATIAL-LANDMARK-DROP",
+                        message=f"Exterior cut {idx} omits both background landmark depth layer and screen-side coordinates.",
+                        evidence=sline[:100],
+                        fix_hint="Re-anchor foreground screen zone (画面左/右) + background landmark depth layer (e.g., 背景右上方保留藏式民宿主楼).",
+                    )
+                )
+
+    # S5: Cross-object / multi-vehicle relative scale anchor check (F-SCALE-UNANCHORED)
+    has_hero_veh = bool(re.search(r"大G|越野车|汽车|引擎盖", stripped))
+    has_med_prop_or_animal = bool(re.search(r"大白菜|白菜|塑料桶|牦牛", stripped))
+    has_second_veh = bool(re.search(r"五菱", stripped))
+    if has_hero_veh and (has_med_prop_or_animal or has_second_veh):
+        if not re.search(r"1/\d|比例|小于|窄于|高于|低于|齐平|大灯|肩高|窄约|小比例|宽约|高约|尺寸", stripped):
+            findings.append(
+                LintFinding(
+                    severity="WARNING",
+                    code="F-SCALE-UNANCHORED",
+                    message="Co-frame vehicle + medium prop/animal/second vehicle lacks explicit relative-scale ratio anchor.",
+                    fix_hint="Add visible-part relative ratio (e.g., 约与大灯直径相当，窄于引擎盖1/6 / 五菱比大G窄约四分之一).",
+                )
+            )
+
+    # S6: 3-state trajectory direction vector check for projectiles / overtaking (F-DIR-VECTOR-MISSING)
+    traj_kw_re = re.compile(r"画面左|画面右|左上|右上|左下|右下|向画面|从画面|向左|向右|由左|由右|由后|向前|抛物线|斜坡|泥草坡")
+    for sline in shot_lines:
+        for cl in re.split(r"[，,。；;|]+", sline):
+            m_act = re.search(r"(颠落|飞落|砸向|砸在|强超|超车)", cl)
+            if m_act:
+                ctx = sline[max(0, sline.find(cl) - 25):sline.find(cl) + len(cl)]
+                if not traj_kw_re.search(ctx):
+                    findings.append(
+                        LintFinding(
+                            severity="WARNING",
+                            code="F-DIR-VECTOR-MISSING",
+                            message=f"Motion/projectile action '{m_act.group(1)}' lacks explicit screen/trajectory direction vector.",
+                            evidence=cl.strip()[:90],
+                            fix_hint="State Initial -> Trajectory -> Final vector (e.g., 从画面左上方五菱后斗向画面右下方抛物线颠落).",
+                        )
+                    )
+
     # 18. Structural coverage info (prose & timed multi-shot shapes are equally valid)
     present = [sec for sec, pat in SECTION_HEADER_PATTERNS.items() if re.search(rf"(?im)^{pat}\b", stripped)]
     findings.append(
