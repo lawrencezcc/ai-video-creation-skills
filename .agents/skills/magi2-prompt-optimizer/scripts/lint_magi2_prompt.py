@@ -753,6 +753,28 @@ def lint_magi2_prompt(text: str) -> List[LintFinding]:
                 )
             )
 
+    # S10: Spatial-constraint overload check (M2-SPATIAL-OVERLOAD)
+    zh_total_s10 = len(re.findall(r"[\u4e00-\u9fff]", stripped))
+    spatial_tokens = len(
+        re.findall(
+            r"画面左|画面右|画面中左|画面中右|物理左|物理右|左侧|右侧|中左|中右|(?<![A-Za-z])x\s*\d{1,2}%|Z1|Z2|Z3|-Z|\+Z|180\s*[°度]|轴线|投影",
+            stripped,
+        )
+    )
+    x_pct_count = len(re.findall(r"(?<![A-Za-z])x\s*\d{1,2}%", stripped))
+    if spatial_tokens > 38 or x_pct_count > 6 or (len(shot_lines) >= 2 and zh_total_s10 > 1750 and len(stripped) > 2450):
+        findings.append(
+            LintFinding(
+                severity="WARNING",
+                code="M2-SPATIAL-OVERLOAD",
+                message=(
+                    f"Spatial/geometry constraint density (spatial_tokens={spatial_tokens}, x%={x_pct_count}, "
+                    f"chars={len(stripped)}/{zh_total_s10} ZH) risks squeezing motion, physics, and acting tokens."
+                ),
+                fix_hint="State global GEO once and let orientation-matched refs carry geometry; cut repeated x%/Z1-Z3 tags from timeline/physics/locks so >=70% of tokens direct motion, physics, and acting.",
+            )
+        )
+
     # 15. Info summary
     findings.append(
         LintFinding(

@@ -864,6 +864,27 @@ def lint_prompt(
                 )
             )
 
+    # S10: Spatial-constraint overload check (F-SPATIAL-OVERLOAD)
+    spatial_tokens = len(
+        re.findall(
+            r"画面左|画面右|画面中左|画面中右|物理左|物理右|左侧|右侧|中左|中右|(?<![A-Za-z])x\s*\d{1,2}%|Z1|Z2|Z3|-Z|\+Z|180\s*[°度]|轴线|投影",
+            stripped,
+        )
+    )
+    x_pct_count = len(re.findall(r"(?<![A-Za-z])x\s*\d{1,2}%", stripped))
+    if spatial_tokens > 38 or x_pct_count > 6 or (len(shot_lines) >= 2 and zh_total > 1750 and len(stripped) > 2450):
+        findings.append(
+            LintFinding(
+                severity="WARNING",
+                code="F-SPATIAL-OVERLOAD",
+                message=(
+                    f"Spatial/geometry constraint density (spatial_tokens={spatial_tokens}, x%={x_pct_count}, "
+                    f"chars={len(stripped)}/{zh_total} ZH) risks squeezing motion, physics, and acting tokens."
+                ),
+                fix_hint="State global GEO once and let orientation-matched refs carry geometry; cut repeated x%/Z1-Z3 tags from timeline/physics/locks so >=70% of tokens direct motion, physics, and acting.",
+            )
+        )
+
     # 18. Structural coverage info (prose & timed multi-shot shapes are equally valid)
     present = [sec for sec, pat in SECTION_HEADER_PATTERNS.items() if re.search(rf"(?im)^{pat}\b", stripped)]
     findings.append(

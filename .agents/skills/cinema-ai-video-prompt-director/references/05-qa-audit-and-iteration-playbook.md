@@ -136,6 +136,10 @@ When a user brings a failed generation or weak prompt (Mode C), diagnose the **r
 | `F-CHRONO-AV-SYNC` | SFX/Foley timestamp in `AUDIO` falls outside its owning audio block or conflicts with visual timing | **Chronology (Stage 3.5)** | File every Foley timestamp inside its exact temporal audio window and align 1:1 with visual beat. |
 | `F-CHRONO-GAP-OVERLAP` | Sub-shot windows have gaps, overlaps, or fail to sum to declared clip duration | **Chronology (Stage 3.5)** | Make sub-shot intervals strictly contiguous `[t0–t1], [t1–t2], ...` summing to `T`. |
 | `F-REF-ID-MISMATCH` | Prompt `{{Node ...}}` / `@TAG` swapped or mismatched against Asset Bible | **Chronology (Stage 3.5)** | Cross-verify every Node ID & `@TAG` verbatim against the project Asset Bible before linting/rendering. |
+| `F-SPATIAL-OVERLOAD` | Repeated `x %`, `Z1/Z2/Z3`, or L/R tags across multiple blocks starve action, velocity, and acting tokens | **Prompt** | State global `GEO` once and let orientation-matched refs carry geometry; cut repeated spatial tags from timeline/physics/locks so `≥70%` of tokens direct motion & acting. |
+| `F-STATIC-TREADMILL` | Mid-climax side-by-side `@kf_start` freezes overtaking/chasing vehicles in place like a treadmill | **Asset / Shot Contract** | Replace mid-pass standoff `@kf_start` with a **kinetic onset** keyframe (`1.5–2` lengths behind) and script clear speed differential & pass-through exit. |
+| `F-CAST-GHOST` | Scripted car/room occupants vanish on cut because an empty-seat interior ref was attached | **Asset / Shot Contract** | Lock a permanent Seating/Occupancy Matrix; ensure all scripted occupants appear in frame (or use tight OTS framing that doesn't expose empty seats). |
+| `F-STATE-SNAPBACK` | Post-crash vehicle tilt (`~20°`) or mud-streaked glass snaps back to `0°` level spotless interior on next cut | **Asset / Contract** | Attach a tilted/muddy post-impact interior anchor (`@kf_*_tilted`) and script canted horizon, braced belts, and external ditch bank through the window. |
 
 ---
 
@@ -156,7 +160,7 @@ When a user brings a failed generation or weak prompt (Mode C), diagnose the **r
 
 ## 5. Fresh Full-Scope Video Audit Protocol (全新全量盲审协议)
 
-Never perform an incremental "old-bug-only" check. On every rendered video take, extract a 1fps contact sheet, hero stills for **every sub-shot**, **1:1 zoomed crops** of faces/phones/small props, and the full `.mp3` audio track, then inspect all 7 dimensions fresh with strict skepticism:
+Never perform an incremental "old-bug-only" check. On every rendered video take, extract a 1fps contact sheet, hero stills for **every sub-shot**, **1:1 zoomed crops** of faces/phones/small props, and the full `.mp3` audio track, then inspect all 8 dimensions fresh with strict skepticism:
 
 1. **画质锐度与电影质感**：对比前版检查是否因提示词膨胀或景别拉远而变平、变糙、变糊。
 2. **方向性光影塑形**：检查是否退化成无反差数码平光；确认主光方向、轮廓光与阴影立体感。
@@ -165,3 +169,4 @@ Never perform an incremental "old-bug-only" check. On every rendered video take,
 5. **UI 真实性与边界**：检查手机界面是否贴合屏幕边框（无漂出边框）、无新旧需求缝合冲突、删除后画布干净。
 6. **3D 物理几何、跨镜空间拓扑三检与穿模**：放大检查手/腿/座椅/中控台/车门/玻璃倒影，并**强制将同场景全部切镜并排拼图做跨镜空间拓扑三检**：① 所有外景切镜山体/建筑/道路边线左右是否一致（严禁山体跨镜瞬移）；② 车内方向盘/主驾左右是否严格符合 `+Z`（在左）/ `-Z`（在右）左舵物理；③ 后排特写是否具备 `Z1` 前景前排椅背虚化遮挡与 `Z3` 后挡玻璃边界（绝无多余排次）。
 7. **叙事节奏与连续性**：检查是否存在为修旧 Bug 硬塞的无意义废镜，以及镜头间动作/道具/情绪的连贯度。
+8. **电影常识、物理完成度与全员在场终审（反“只勾 Gate”盲区）**：跳出技术检查清单，用普通观众与导演常识终审：① 运动事件是否真正发生（如超车是否真实从后方加速超过并甩开，而非并排“跑步机”）；② 物理触发是否有肉眼可见的地形依据（如陷坑前路面上必须有清晰深沟/暗渠，而非平地无故歪车）；③ 全车/全场应到人员是否全部在场（绝不因用了空座底图而凭空“蒸发”乘客）；④ 撞击/倾斜后的车体倾角、泥污与车外环境是否延续到下一镜内景（绝不切回 `0°` 水平洁净棚拍感）。
