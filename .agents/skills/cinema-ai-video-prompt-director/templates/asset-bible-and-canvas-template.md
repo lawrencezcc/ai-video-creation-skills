@@ -13,6 +13,17 @@ Use this template in **Mode B (Studio Multi-Shot Mode)** to manage characters, s
 - **Color Hierarchy (Optional 60:30:10)**: `60% [dominant world tone] / 30% [secondary separation] / 10% [narrative accent]`
 - **Audio Baseline**: `Diegetic SFX and locked character voices only. No generated music. No subtitles.`
 
+### 1.2 Global Visual Style, Period DNA Lock & Material/Color DAG (`全局统一画风、母版锚点与时代禁令`)
+- **Copy-Ready Global Style & Period DNA Prefix** *(Prepend verbatim to EVERY `Template B / C / H / I / J` prompt)*:
+  ```text
+  [Camera/lens stock, restrained 60/30/10 palette, motivated single light logic, authentic matte surface patina, ZERO game-engine fog glare/studio cyclorama, ZERO period anachronisms: <explicit ban-list>.]
+  ```
+- **Style Master Anchors** *(Chained as `@image1`/`@image2` on all new locations & in-situ props)*:
+  - `@style_anchor_day` (`i-xxxx`): `[Approved daytime cinema still anchor]`
+  - `@style_anchor_night` (`i-yyyy`): `[Approved night cinema still anchor]`
+- **Forensic Clue & Prop Material/Color Dependency DAG**:
+  - `[e.g., @prop_mud_clue -> @prop_seal -> @prop_mold_intact -> @prop_mold_slashed -> @prop_forged_doc (100% locked clay/ink color)]`
+
 ---
 
 ## 1.5 Script Breakdown & Plot-Beat Coverage (`服化道与 UI 状态机 100% 双向覆盖`)
@@ -33,11 +44,11 @@ Use this template in **Mode B (Studio Multi-Shot Mode)** to manage characters, s
 > 2. **Generate-Don't-Placeholder**: Whenever an image-generation tool or canvas is available (unless user opts out), generate every missing `P0/P1` or invalidated asset into a real verified image so every `carousel` slide shows a real image.
 > 3. **Zero-Prompt-Wall Decoupling**: Never paste `Template A–K1` prompts here; link each row via `Prompt ID` (`P-C01`, `P-L01`, etc.) to the separate Companion Prompt-Bank.
 
-### 2.1 Character Base Sheets *(Detachable-Prop Hygiene Verified)*
-| `@TAG` | Role / State | Asset / Node ID | Referenced By Shots | Detachable Props Excluded? | Status | `inherit` Scope | `exclude` Scope | Prompt ID |
+### 2.1 Character Base Sheets *(Headless Panel-1 & Detachable-Prop Hygiene Verified)*
+| `@TAG` | Role / State | Asset / Node ID | Referenced By Shots | Headless Panel-1 & Prop Hygiene | Status | `inherit` Scope | `exclude` Scope | Prompt ID |
 |---|---|---|---|---|---|---|---|---|
-| `@char_a_v1` | Lead base (Headless-Front 3-Panel) | `i-xxxx` | `S01, S02` | ✅ No sunglasses/phone/tags baked | `approved` | Face, build, hair, base jacket | Grey studio backdrop, standing pose | `P-C01` |
-| `@char_a_wet` | Rain-soaked, smudged cheek | `i-yyyy` | `S03` | ✅ Clean state variant | `approved` | Same identity + soaked cloth/hair | Studio backdrop, pose | `P-C02` |
+| `@char_a_v1` | Lead base (Headless-Front 3-Panel) | `i-xxxx` | `S01, S02` | ✅ Panel-1 headless; no props baked | `approved` | Face, build, hair, base jacket | Grey studio backdrop, standing pose | `P-C01` |
+| `@char_a_wet` | Rain-soaked, smudged cheek | `i-yyyy` | `S03` | ✅ Panel-1 headless; clean state variant | `approved` | Same identity + soaked cloth/hair | Studio backdrop, pose | `P-C02` |
 
 ````carousel
 ![@char_a_v1 | i-xxxx](./images/char_a_v1.png)
