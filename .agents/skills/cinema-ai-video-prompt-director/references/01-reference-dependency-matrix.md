@@ -15,12 +15,12 @@ Evaluate every shot against these 8 reference types and assign priority:
 
 | # | Reference Type | Tag Pattern | When P0 (Mandatory) | When P1 / P2 | Target Aspect & Routing |
 |---|---|---|---|---|---|
-| 1 | **Character Identity Base** (Headless-Front 3-Panel Sheet) | `@char_<name>_v1` | Any character appearing in ≥2 shots or needing facial/costume consistency | P1 even for 1-shot hero close-ups | `16:9`, 2k · Soul 2.0 / AI Cast / Flux / GPT Image |
-| 2 | **Character State Variant** (Wet / Bloodied / Injured / Outfit / Mid-Shot Transform) | `@char_<name>_wet`<br>`@char_<name>_before`<br>`@char_<name>_after` | Any costume change, injury, rain/wetness, or mid-shot transformation (attach BOTH `before` + `after`) | P1 if subtle dirt/sweat accumulates across scene | `16:9`, 2k–4k · Surgical Edit (`NBP` / `GPT Image 2`) + Mask onto Base |
-| 3 | **Location 3/4 Spatial Plate** (+ Reverse Angle) | `@loc_<place>_main`<br>`@loc_<place>_rev` | Any recurring interior/exterior location, or any shot with moving camera / reverse angles | P1 for one-off establishing shots; split Day/Night/Rain as separate tags | `21:9` (scope) or `16:9`, 2k · Soul Cinema (main) + GPT Image 2 / NBP (reverse) |
-| 4 | **Prop Multi-State Sheet** | `@prop_<item>_intact`<br>`@prop_<item>_damaged` | Any hero object held, inspected, broken, or glowing across ≥2 shots (e.g., weapon, key, device) | P2 for background set dressing | `1:1` or `3:4`, 2k–4k · NBP / GPT Image 2 (product context) |
-| 5 | **Crowd Variety Lineup Sheet** | `@crowd_<group>` | Any shot with `>3` background people (prevents clone-army faces) | Skip if `≤3` total people | `16:9`, 2k · Soul 2.0 / GPT Image 2 |
-| 6 | **First / Last Keyframe Still** | `@kf_start` / `@kf_end` | Pure I2V models (Runway, Veo I2V, Wan I2V), complex opening symmetry, or exact in-frame text/signage | P1 when opening pose is physically delicate | Match delivery aspect (`16:9` / `21:9` / `9:16`), 2k · Soul Cinema / NBP |
+| 1 | **Character Identity Base** (Headless-Front 3-Panel Sheet) | `@char_<name>_v1` | Any character appearing in ≥2 shots or needing facial/costume consistency | P1 even for 1-shot hero close-ups | `16:9`, 2k · **Seedream 5.5** (`doubao-seedream-5-5`, default) / `General image Pro` / `Soul 2.0` |
+| 2 | **Character State Variant** (Wet / Bloodied / Injured / Outfit / Mid-Shot Transform) | `@char_<name>_wet`<br>`@char_<name>_before`<br>`@char_<name>_after` | Any costume change, injury, rain/wetness, or mid-shot transformation (attach BOTH `before` + `after`) | P1 if subtle dirt/sweat accumulates across scene | `16:9`, 2k–4k · **Seedream 5.5** (`doubao-seedream-5-5`, default) / Surgical Edit (`NBP` / `GPT Image 2`) onto Base |
+| 3 | **Location 3/4 Spatial Plate** (+ Reverse Angle) | `@loc_<place>_main`<br>`@loc_<place>_rev` | Any recurring interior/exterior location, or any shot with moving camera / reverse angles | P1 for one-off establishing shots; split Day/Night/Rain as separate tags | `21:9` (scope) or `16:9`, 2k · **Seedream 5.5** (`doubao-seedream-5-5`, default) / `Soul Cinema` / `NBP` |
+| 4 | **Prop Multi-State Sheet** | `@prop_<item>_intact`<br>`@prop_<item>_damaged` | Any hero object held, inspected, broken, or glowing across ≥2 shots (e.g., weapon, key, device) | P2 for background set dressing | `1:1` or `3:4`, 2k–4k · **Seedream 5.5** (`doubao-seedream-5-5`, default) / `NBP` / `GPT Image 2` |
+| 5 | **Crowd Variety Lineup Sheet** | `@crowd_<group>` | Any shot with `>3` background people (prevents clone-army faces) | Skip if `≤3` total people | `16:9`, 2k · **Seedream 5.5** (`doubao-seedream-5-5`, default) / `Soul 2.0` / `GPT Image 2` |
+| 6 | **First / Last Keyframe Still** | `@kf_start` / `@kf_end` | Pure I2V models (Runway, Veo I2V, Wan I2V), complex opening symmetry, or exact in-frame text/signage | P1 when opening pose is physically delicate | Match delivery aspect (`16:9` / `21:9` / `9:16`), 2k · **Seedream 5.5** (`doubao-seedream-5-5`, default) / `Soul Cinema` / `NBP` |
 | 7 | **Motion / Camera Reference Clip** | `@vid_cam_<style>` | Repeatable signature camera moves (music video whip-pan, fight orbit) across ≥3 shots | P2 for standard narrative cuts | 3–10s clip · Video Ref slot |
 | 8 | **Palette / Mood Board** | `@mood_<seq>` | Strict high-stylization grade (noir, neon-cyberpunk, period tint) across a whole sequence | P2 when Location Sheet already carries look | `16:9` / `21:9` · Style/Mood ref slot |
 | 9 | **Character Voiceprint Audio** *(Voice-Design-First, Non-Blocking)* | `@audio_voice_<name>` | **Default P1** via **`音色生成 / Voice Design`** FIRST (`seed-audio-1.5` with `force_instrumental=0` on LibTV/Dreamina, or `Voice Design`) alongside Character Base Sheet (never preset TTS cards). **Skip without blocking** if user opts out or `@Audio` is unavailable (fall back to text `Voice Lock`). | P2 / Skip if user opts out or silent character | `5–10s` dry film-sync speech · `seed-audio-1.5` / `Voice Design` |
@@ -56,13 +56,14 @@ Never mix states in one description or one asset. Create separate `@tags`:
 
 ## 2.5 Asset-Class Model Routing, Creature Sheets, Size-Ref Frames & Stylized 3D Rules
 
-### Model routing per asset class (no single "best" image model per project)
-| Asset class | Preferred model | Reason |
-|---|---|---|
-| Human character sheets, face match, surgical fixes | `Nano Banana Pro` / `Nano Banana 2` | Strongest face match; holds input images best for one-line edits |
-| Fantasy creatures; atmospheric or stylized 3D scene plates | `Seedream 5.0 Pro` | Strong creature and cinematic-register plates |
-| Wardrobe, wardrobe swaps, bulk plates | `GPT Image 2.0` / `2.5` | Handles clothing and typography well; may skew warm-yellow on locations |
-| Live-action cinematic locations and cast | `Soul Cinema` / `Soul Location` / `Soul Cast` | Most cinematic frames; batch cheaply and select by light |
+### Model routing per asset class (default first-choice: `Seedream 5.5` / `doubao-seedream-5-5`)
+| Asset class | Default first-choice | Secondary fallback | Reason |
+|---|---|---|---|
+| **All image generation & multi-ref sheets** (characters, locations, props, scale lineups, keyframes, surgical edits) | **`Seedream 5.5` (`doubao-seedream-5-5`)** | See class fallbacks below | Default first-choice across all asset classes: crisp 2K–3K detail, strong multi-reference (`{{Node ...}}`) spatial/identity lock, and zero baked-text bleed when clean-sheet negatives are enforced |
+| Human character sheets, face match, surgical fixes | `Seedream 5.5` (`doubao-seedream-5-5`) | `General image Pro` / `Nano Banana Pro` / `Nano Banana 2` | Fallback when ultra-tight one-line surgical face-lock is needed |
+| Fantasy creatures; atmospheric or stylized 3D scene plates | `Seedream 5.5` (`doubao-seedream-5-5`) | `Seedream 5.0 Pro` | Fallback for stylized or creature-heavy plates |
+| Wardrobe, wardrobe swaps, bulk plates, in-frame typography | `Seedream 5.5` (`doubao-seedream-5-5`) | `GPT Image 2.0` / `2.5` | Fallback when complex typography or wardrobe swaps need another roll |
+| Live-action cinematic locations and cast | `Seedream 5.5` (`doubao-seedream-5-5`) | `Soul Cinema` / `Soul Location` / `Soul Cast` | Fallback for 21:9 atmospheric location lighting variations |
 
 ### Creature dual close-up sheet
 Three panels: full body in action, head with mouth closed, head with mouth open (roar or speech). Two matching head angles pin both extremes so the jaw cannot reshape the skull mid-shot.
@@ -155,31 +156,31 @@ Never write `"use image 1 as reference"`. Every attached reference must declare 
 
 Whenever a required `P0` or `P1` asset is missing, generate the exact prompt from these templates (set Aspect Ratio & Quality in platform UI, never inside prose):
 
-### Template A — Headless-Front 3-Panel Character Identity Base (`Soul 2.0` / `Flux` / `GPT Image 2`)
+### Template A — Headless-Front 3-Panel Character Identity Base (**`Seedream 5.5` (`doubao-seedream-5-5`) default** / `Soul 2.0` / `Flux` / `GPT Image 2`)
 *UI Params: `16:9`, `2k`, neutral studio*
 ```text
 Three studio reference photographs of the exact same [observable build/type, NO numeric age] person arranged side by side on a flat, seamless neutral mid-grey studio backdrop, a film casting character sheet: on the left, a full-body front standing figure from collar to shoes with the head cleanly omitted above the neckline; in the center, a full-body back view of the exact same standing pose from head to heels showing back hair and rear garment structure; on the right, a large head-and-shoulders portrait in a slight three-quarter angle. The same real person in all three panels, identical body proportions and wardrobe consistent across all panels. Soft, even, neutral studio lighting with gentle natural shadow falloff, zero heavy film grain, zero color grading, real skin texture with visible pores, subtle asymmetries, no beauty retouching, and subtle natural off-center light reflections in living dark eyes (no bright centered pupil dots). [Subject physical descriptors: hair, facial structure, distinctive marks]. [Simple iconic wardrobe silhouette, minimal hardware, consistent in all panels]. Photorealistic studio photography, ARRI Alexa Mini LF clean digital capture, 50mm normal lens, crisp natural detail.
 ```
 
-### Template B — 3/4 Location Spatial Plate (`Soul Cinema` / `Midjourney` / `Flux`)
+### Template B — 3/4 Location Spatial Plate (**`Seedream 5.5` (`doubao-seedream-5-5`) default** / `Soul Cinema` / `Midjourney` / `Flux`)
 *UI Params: `21:9` (or `16:9`), `2k`*
 ```text
 High three-quarter wide architectural view looking diagonally across [location identity], camera positioned near a corner to reveal three walls, floor depth, ceiling height, and clear exit doorways. [Key spatial anchor object at specific side, e.g., worn steel workbench at left wall; tall rain-streaked window at far right]. [Empty deserted interior / street, still air, zero people if base plate]. Single motivated primary light source: [light source + exact direction + color temperature, e.g., cold overcast daylight from the right window casting soft directional shadows left]. Real weathered materials: [concrete, oxidized metal, damp wood, fabric finish]. Restrained naturalistic color palette of [60% dominant hue, 30% secondary hue, 10% practical accent]. Cinematic film still, grounded realistic textures, deep readable spatial geometry.
 ```
 
-### Template C — Prop Multi-State Product Sheet (`NBP` / `GPT Image 2`)
+### Template C — Prop Multi-State Product Sheet (**`Seedream 5.5` (`doubao-seedream-5-5`) default** / `NBP` / `GPT Image 2`)
 *UI Params: `1:1` or `16:9` multi-angle, `2k–4k`*
 ```text
 Photorealistic multi-angle studio product photographs of [prop name] arranged cleanly on a flat neutral mid-grey matte surface under soft even directional lighting: front view, side profile, three-quarter view, and material close-up. [Exact shape, dimensions relative to a human hand, core materials, surface wear, scratches, or active state details]. Plain unbranded surfaces with zero unintended text or logos [OR: exact quote in bold crisp lettering if story-critical]. Sharp focus front-to-back, 100mm macro photographic realism, true material speculars, clean isolated background with subtle natural contact shadows only.
 ```
 
-### Template D — Crowd Variety Lineup Sheet (`Soul 2.0` / `GPT Image 2`)
+### Template D — Crowd Variety Lineup Sheet (**`Seedream 5.5` (`doubao-seedream-5-5`) default** / `Soul 2.0` / `GPT Image 2`)
 *UI Params: `16:9`, `2k`*
 ```text
 Horizontal lineup photograph of [5–6] visibly distinct ordinary people standing spaced apart on a neutral mid-grey studio backdrop, full-body front views. Deliberately varied heights, body builds, hairstyles, ages in appearance (from young adult to weathered senior, no numeric tags), and grounded everyday variations of [era/setting wardrobe]. Natural realistic skin, imperfect postures, flat neutral studio lighting, zero stylization, photographic casting pool.
 ```
 
-### Template E — Surgical State Variant / Point Edit (`NBP` first, `GPT Image 2` fallback)
+### Template E — Surgical State Variant / Point Edit (**`Seedream 5.5` (`doubao-seedream-5-5`) default** / `NBP` / `GPT Image 2` fallback)
 *Use ONLY on an existing approved asset; mask only the edited zone back onto the original if preserving skin base.*
 ```text
 Edit this image with one targeted modification: [one-line goal, e.g., add rain wetness and a torn right sleeve to the character / add a glowing fracture to the prop].
@@ -196,7 +197,7 @@ PRESERVE EXACTLY:
 ONLY CHANGE: [restate the single modification]. Everything else preserved 100% identically.
 ```
 
-### Template F — Reverse-Angle Location Edit (`GPT Image 2` / `NBP`)
+### Template F — Reverse-Angle Location Edit (**`Seedream 5.5` (`doubao-seedream-5-5`) default** / `GPT Image 2` / `NBP`)
 ```text
 Generate the reverse-angle view of the exact same room shown in the reference image, looking 180 degrees back toward the side behind the original camera.
 
@@ -209,7 +210,7 @@ PRESERVE EXACTLY:
 - Architectural proportions, material textures, color palette, atmospheric haze, and realistic film still aesthetic.
 ```
 
-### Template G — Strict Single-Frame Retouch & Wardrobe-Swap Contract (`Nano Banana Pro` / `Nano Banana 2`)
+### Template G — Strict Single-Frame Retouch & Wardrobe-Swap Contract (**`Seedream 5.5` (`doubao-seedream-5-5`) default** / `Nano Banana Pro` / `Nano Banana 2`)
 *Use for one-point edits on an approved asset. Two shapes:*
 ```text
 SOURCE
@@ -237,31 +238,31 @@ LOCKS
 Same framing and camera distance, same even neutral lighting, no grade, no grain, nothing added that the reference does not have.
 ```
 
-### Template H — Vehicle / Container Open & Loaded State Plate (`NBP` / `GPT Image 2` / `General image Pro`)
+### Template H — Vehicle / Container Open & Loaded State Plate (**`Seedream 5.5` (`doubao-seedream-5-5`) default** / `NBP` / `GPT Image 2` / `General image Pro`)
 *UI Params: `16:9`, `2k`*
 ```text
 Exterior three-quarter [front-left / rear] photograph of the exact [vehicle/container] from @image1 on neutral light-grey ground under soft overcast daylight, with its [driver door / side-hinged tailgate] swung wide open (~75 degrees). Inside the [cabin / cargo bay], clearly show [exact loaded state: e.g., plastic-wrapped steering wheel, white folded towel on floor mat / two suitcases, camera bag, regional specialty snack pouches and gift cartons stacked snugly, with two white taped plastic tubs partially glimpsed beneath a propped floor flap]. Authentic real-world scale and everyday travel clutter, zero people, photorealistic.
 ```
 
-### Template I — Small-Prop True-Scale-in-Context Sheet (`NBP` / `General image Pro`)
+### Template I — Small-Prop True-Scale-in-Context Sheet (**`Seedream 5.5` (`doubao-seedream-5-5`) default** / `NBP` / `General image Pro`)
 *UI Params: `16:9`, `2k`*
 ```text
 True-to-life human-scale medium-close studio photograph of [tiny prop <20cm] resting naturally in context on/beside [anatomical or garment landmark, e.g., peeking just 5cm out beneath the back collar seam of the jacket from @image1 / held casually beside an adult hand on a neutral mid-grey table]. Keep the prop strictly at authentic real-world dimensions ([e.g., 4cm x 7.5cm], narrower than one-sixth of shoulder width), natural matte paper/plastic texture, subtle gravity drape, soft even studio daylight, photorealistic 50mm capture.
 ```
 
-### Template I2 — Metric-Scaled Cast / Vehicle / Creature Lineup Harmonization (`General image Pro` / `NBP` Layer 3A)
+### Template I2 — Metric-Scaled Cast / Vehicle / Creature Lineup Harmonization (**`Seedream 5.5` (`doubao-seedream-5-5`) default** / `General image Pro` / `NBP` Layer 3A)
 *First assemble a metric-scaled PIL rough collage (`@image1`) on one shared horizontal ground baseline; then harmonize lighting and contact shadows ONLY:*
 ```text
 Telephoto 100mm flat orthographic side-by-side studio lineup photograph on a seamless neutral mid-grey backdrop with ONE flat horizontal floor baseline (zero depth stagger, zero perspective tilt). Strictly preserve the exact horizontal order, exact pixel positions, and exact relative height/width ratios of every subject in @image1 ([list subjects & meter heights, e.g., left-to-right: matte-black G-Class 1.97m, Person A 1.78m, Person B 1.63m, plateau yak shoulder 1.50m, narrow silver mini-van 1.85m tall and ~25% narrower than G-Class]), pulling exact appearance details from @image2..@imageN. ONLY unify soft even studio daylight, realistic floor contact shadows, and clean edge integration. ZERO text, ZERO labels, ZERO borders.
 ```
 
-### Template J — Authentic Everyday Phone UI / Dense Document Anchor (`NBP` / `General image Pro`)
+### Template J — Authentic Everyday Phone UI / Dense Document Anchor (**`Seedream 5.5` (`doubao-seedream-5-5`) default** / `NBP` / `General image Pro`)
 *UI Params: `16:9`, `2k` (or composite real screenshot locally)*
 ```text
 Photorealistic close-up over-the-hand photograph of a [subject description] hand holding a smartphone tilted naturally at a 30-degree reading angle in cool overcast outdoor light (muted coat sleeve background, shallow depth of field). The screen displays a completely authentic, mundanely cluttered [WeChat / marketplace / map] mobile interface—NOT a blank white placard: top phone status bar (time, 5G, battery), standard app header (< [Contact Name] and avatar), light-grey chat canvas with small timestamp, normal-sized chat bubbles with crisp small legible text reading "[exact short realistic message — strictly within current plot knowledge]", and bottom input toolbar. Subtle natural sky reflection across the glass.
 ```
 
-### Template J2 — UI Micro-Interaction Operation State Anchor (`NBP` / `General image Pro`)
+### Template J2 — UI Micro-Interaction Operation State Anchor (**`Seedream 5.5` (`doubao-seedream-5-5`) default** / `NBP` / `General image Pro`)
 *Use when a character deletes a message, taps confirm, or interacts with a popup menu.*
 ```text
 Photorealistic close-up over-the-hand photograph of a [subject description] hand holding a smartphone at a natural 30-degree angle in cool overcast outdoor light, thumb hovering directly over a live [WeChat / app] micro-interaction menu on screen: the exact chat thread from @image1 is visible underneath, with a crisp native dark-grey context popup / bottom action sheet showing "复制 / 转发 / 删除" or red "确认删除" button cleanly highlighted under the thumb. Authentic everyday phone UI proportions, subtle outdoor sky reflection on glass, zero giant billboard text.

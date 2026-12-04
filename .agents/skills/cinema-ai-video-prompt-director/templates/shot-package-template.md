@@ -29,7 +29,7 @@ Use this template for every single-shot output (Modes A, B, and C). Explain clea
 *(Output one block per missing P0/P1 asset, specifying recommended image model + UI Aspect & Resolution)*
 
 ### 3.1 `[资产 @TAG]` — [资产名称与类型]
-- **推荐模型**：`Soul 2.0 / AI Cast / Flux` *(角色)* 或 `Soul Cinema` *(场景)* 或 `Nano Banana Pro / GPT Image 2` *(道具/局部状态修图)*
+- **推荐模型**：默认首选 `Seedream 5.5` (`doubao-seedream-5-5`) *(角色 / 场景 / 道具 / 修图统一首选)*；备选 `General image Pro / Nano Banana Pro` *(局部微创修图)*、`Soul Cinema` *(21:9 电影感场景)*、`GPT Image 2` *(复杂文字/换装)*
 - **UI 参数**：画幅 `[16:9 / 21:9 / 1:1]` · 分辨率 `[2k / 4k]`（请勿写入提示词正文）
 ```text
 [Complete, ready-to-paste T2I or Surgical-Edit prompt]
