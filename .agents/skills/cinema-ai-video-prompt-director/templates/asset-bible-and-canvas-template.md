@@ -1,6 +1,8 @@
 # Portable Asset Bible & Production Canvas Template
 
-Use this template in **Mode B (Studio Multi-Shot Mode)** to manage characters, locations, props, state splits, pure-space GEO maps, and continuity across an entire short film, series, or multi-shot sequence. It works across any AI agent or local folder without platform lock-in.
+Use this template in **Mode B (Studio Multi-Shot Mode)** to manage characters, scale anchors, locations, props, state splits, pure-space GEO maps, and continuity across an entire short film, series, or multi-shot sequence. It works across any AI agent or local folder without platform lock-in.
+
+> **Companion Prompt-Bank Link**: `[<Project>-Prompt-Bank.md](./<Project>-Prompt-Bank.md)` *(REQUIRED companion file. This main Asset Bible MUST contain **ZERO** image-generation, surgical-edit, or voice-design prompt blocks; all Asset/Node IDs, parent `@image1` chains, model/UI params, and `Template A–K1` prompts live in the Companion Prompt-Bank.)*
 
 ---
 
@@ -15,29 +17,58 @@ Use this template in **Mode B (Studio Multi-Shot Mode)** to manage characters, l
 
 ## 2. Unified `@tag` Asset Registry & Operational State Matrix
 
-> Rule: **Consistency & accuracy first—do NOT artificially limit reference image count.** Never mix dry/wet, closed/open, empty/packed, static-UI/operation-UI, or day/night inside one asset. Every operational state gets its own `@tag`. **Inline Per-Category Visual Gallery Rule**: Immediately beneath EACH registry table (`2.1` Characters / `2.2` Vehicles & Interiors / `2.3` Locations / `2.4` Props, Creatures & UI), embed a `carousel` displaying ALL active assets in that category (both `♻️ Reused` and `🆕 New`) in exact table row order—never dump only new assets in a disconnected gallery at the bottom.
+> **3 Mandatory Asset Bible Laws**:
+> 1. **Compact Table + Inline `carousel` (Anti-Bloat)**: Keep each category as a compact metadata table (`2.1` Characters / `2.2` Locations, Vehicles & Scale / `2.3` Props & UI) followed **immediately beneath the table** by ONE fenced ````carousel` (`<!-- slide -->` between slides) displaying ALL active assets in that category (both `♻️ Reused` and `🆕 New`) in exact table row order—never stack dozens of vertical full-width per-asset image cards, and never dump images at the bottom.
+> 2. **Generate-Don't-Placeholder**: Whenever an image-generation tool or canvas is available (unless user opts out), generate every missing `P0/P1` or invalidated asset into a real verified image so every `carousel` slide shows a real image.
+> 3. **Zero-Prompt-Wall Decoupling**: Never paste `Template A–K1` prompts here; link each row via `Prompt ID` (`P-C01`, `P-L01`, etc.) to the separate Companion Prompt-Bank.
 
 ### 2.1 Character Base Sheets *(Detachable-Prop Hygiene Verified)*
-| `@TAG` | Role / State | Detachable Props Excluded? | Status | `inherit` Scope | `exclude` Scope |
-|---|---|---|---|---|---|
-| `@char_a_v1` | Lead base (Headless-Front 3-Panel) | ✅ No sunglasses/phone/tags baked | `approved` | Face, build, hair, base jacket | Grey studio backdrop, standing pose |
-| `@char_a_wet` | Rain-soaked, smudged cheek | ✅ Clean state variant | `approved` | Same identity + soaked cloth/hair | Studio backdrop, pose |
+| `@TAG` | Role / State | Asset / Node ID | Detachable Props Excluded? | Status | `inherit` Scope | `exclude` Scope | Prompt ID |
+|---|---|---|---|---|---|---|---|
+| `@char_a_v1` | Lead base (Headless-Front 3-Panel) | `i-xxxx` | ✅ No sunglasses/phone/tags baked | `approved` | Face, build, hair, base jacket | Grey studio backdrop, standing pose | `P-C01` |
+| `@char_a_wet` | Rain-soaked, smudged cheek | `i-yyyy` | ✅ Clean state variant | `approved` | Same identity + soaked cloth/hair | Studio backdrop, pose | `P-C02` |
 
-### 2.2 Hero Vehicle & Location Operational State Matrix
-| `@TAG` | Category & Operational State | Priority | Status | What This State Locks | `exclude` Scope |
-|---|---|---|---|---|---|
-| `@loc_alley_night` | Location 3/4 wet alley, sodium lamp | P0 | `approved` | Architecture, wet asphalt, lamp side | **DO NOT use as start frame**, angle, grade |
-| `@prop_suv_ext` | Vehicle closed 3-view exterior | P0 | `approved` | Paint, grille badge, body lines | Grey studio ground, 3-panel layout |
-| `@prop_suv_door_open` | Vehicle driver-door open + cabin threshold | P0 | `approved` | Open door angle, sill, wrapped wheel, floor towel | Studio ground |
-| `@prop_suv_trunk_loaded` | Vehicle tailgate open + luggage/snacks/hidden items | P0 | `approved` | Open tailgate, packed bags, regional snacks, taped tubs | Studio ground |
+````carousel
+![@char_a_v1 | i-xxxx](./images/char_a_v1.png)
+<!-- slide -->
+![@char_a_wet | i-yyyy](./images/char_a_wet.png)
+````
+
+### 2.2 Hero Vehicle, Scale Anchor & Location Operational State Matrix
+| `@TAG` | Category & Operational State | Asset / Node ID | Priority | Status | What This State Locks | `exclude` Scope | Prompt ID |
+|---|---|---|---|---|---|---|---|
+| `@loc_alley_night` | Location 3/4 wet alley, sodium lamp | `i-aaaa` | P0 | `approved` | Architecture, wet asphalt, lamp side | **DO NOT use as start frame**, angle, grade | `P-L01` |
+| `@prop_suv_ext` | Vehicle closed 3-view exterior | `i-bbbb` | P0 | `approved` | Paint, grille badge, body lines | Grey studio ground, 3-panel layout | `P-L02` |
+| `@prop_suv_door_open` | Vehicle driver-door open + cabin threshold | `i-cccc` | P0 | `approved` | Open door angle, sill, wrapped wheel, floor towel | Studio ground | `P-L03` |
+| `@prop_suv_trunk_loaded` | Vehicle tailgate open + luggage/snacks/hidden items | `i-dddd` | P0 | `approved` | Open tailgate, packed bags, regional snacks, taped tubs | Studio ground | `P-L04` |
+
+````carousel
+![@loc_alley_night | i-aaaa](./images/loc_alley_night.png)
+<!-- slide -->
+![@prop_suv_ext | i-bbbb](./images/prop_suv_ext.png)
+<!-- slide -->
+![@prop_suv_door_open | i-cccc](./images/prop_suv_door_open.png)
+<!-- slide -->
+![@prop_suv_trunk_loaded | i-dddd](./images/prop_suv_trunk_loaded.png)
+````
 
 ### 2.3 Core Props, Regional Snacks & Observable UI / Document Anchors *(Timeline-Verified)*
-| `@TAG` | Prop / UI / Document | Scale, Density & Timeline Check | Viewing Angle (`1.0–1.8s` Flash Insert / Natural Hold) | Status |
-|---|---|---|---|---|
-| `@prop_hangtag_scale` | Garment hangtag on back collar | True retail scale (`~4×7.5cm` beside collar seam) | Subtle rear/side discovery during lean | `approved` |
-| `@prop_snacks_tubs` | Regional snacks + taped mash tubs | Hand-scale studio table sheet | Packed inside trunk & handheld | `approved` |
-| `@prop_phone_chat_ui` | Authentic WeChat / Marketplace UI | Full status bar, header, avatars, dense bubbles; **zero future-plot spoilers** | Natural 30° chest-height glance or `1.0–1.8s` OTS flash insert | `approved` |
-| `@prop_ui_wechat_delete` | UI Micro-Interaction Operation State | Live WeChat long-press popup / red `删除` confirmation under thumb | `1.0–1.5s` close-up flash insert before pocketing phone | `approved` |
+| `@TAG` | Prop / UI / Document | Asset / Node ID | Scale, Density & Timeline Check | Viewing Angle (`1.0–1.8s` Flash Insert / Natural Hold) | Status | Prompt ID |
+|---|---|---|---|---|---|---|
+| `@prop_hangtag_scale` | Garment hangtag on back collar | `i-eeee` | True retail scale (`~4×7.5cm` beside collar seam) | Subtle rear/side discovery during lean | `approved` | `P-P01` |
+| `@prop_snacks_tubs` | Regional snacks + taped mash tubs | `i-ffff` | Hand-scale studio table sheet | Packed inside trunk & handheld | `approved` | `P-P02` |
+| `@prop_phone_chat_ui` | Authentic WeChat / Marketplace UI | `i-gggg` | Full status bar, header, avatars, dense bubbles; **zero future-plot spoilers** | Natural 30° chest-height glance or `1.0–1.8s` OTS flash insert | `approved` | `P-P03` |
+| `@prop_ui_wechat_delete` | UI Micro-Interaction Operation State | `i-hhhh` | Live WeChat long-press popup / red `删除` confirmation under thumb | `1.0–1.5s` close-up flash insert before pocketing phone | `approved` | `P-P04` |
+
+````carousel
+![@prop_hangtag_scale | i-eeee](./images/prop_hangtag_scale.png)
+<!-- slide -->
+![@prop_snacks_tubs | i-ffff](./images/prop_snacks_tubs.png)
+<!-- slide -->
+![@prop_phone_chat_ui | i-gggg](./images/prop_phone_chat_ui.png)
+<!-- slide -->
+![@prop_ui_wechat_delete | i-hhhh](./images/prop_ui_wechat_delete.png)
+````
 
 ### 2.4 Character Voiceprint Audio Registry *(Default Non-Blocking — `@Audio` + Text `Voice Lock` Dual-Layer)*
 *(Generate one `5–10s` dry neutral speech sample per recurring speaking character unless user opts out; attach `≤2` active speakers per clip.)*
@@ -56,6 +87,12 @@ Scenes/       generated shots by sequence
 Approved/     promoted takes only
 ```
 Rule: generate each element once, then reference it in every shot that needs it.
+
+### 2.6 Companion Prompt-Bank Contract *(Separate File — NEVER Inline Here)*
+Create a dedicated companion file `<Project>-Prompt-Bank.md` containing:
+1. **Master ID & Prompt Index Table**: `Prompt ID | @TAG | Asset / Node ID | Local Image File | Status | Parent @image1 | Model & UI Params`
+2. **Copy-Ready `Template A–J2` Image/Edit Prompts** (organized by `Prompt ID`, e.g., `P-C01`, `P-L01`, `P-P01`)
+3. **Copy-Ready `Template K1` Voiceprint Prompts** (`P-V01`, etc., `60–120` chars pure acoustic)
 
 ---
 

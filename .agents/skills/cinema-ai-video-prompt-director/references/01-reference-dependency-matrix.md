@@ -151,6 +151,8 @@ Never write `"use image 1 as reference"`. Every attached reference must declare 
 
 ## 5. Ready-to-Use Reference Generation & Surgical-Edit Prompt Templates
 
+> **Mode B Placement & Execution Rule**: In Mode B (Multi-Shot / Series Asset Bible), generate missing `P0`/`P1` assets into real verified images whenever generation tools or a canvas are available (never leave text-only placeholders when generation is available), present them in per-category ````carousel` galleries directly under compact registry tables, and store these `Template A–K1` prompts + Asset/Node IDs strictly in the **separate Companion Prompt-Bank file** (`*-prompt-bank.md` / `*-资产提示词库.md`)—never inline inside the main Asset Bible.
+
 Whenever a required `P0` or `P1` asset is missing, generate the exact prompt from these templates (set Aspect Ratio & Quality in platform UI, never inside prose):
 
 ### Template A — Headless-Front 3-Panel Character Identity Base (`Soul 2.0` / `Flux` / `GPT Image 2`)
