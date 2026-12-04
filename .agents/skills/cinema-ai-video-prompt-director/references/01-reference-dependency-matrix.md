@@ -27,6 +27,24 @@ Evaluate every shot against these 8 reference types and assign priority:
 
 ---
 
+## 1.1 Mandatory 5-Step Production Order & 7-Column Script Breakdown (`服化道与 UI 状态机 100% 双向覆盖铁律`)
+
+Never guess an Asset Bible from memory before breaking down shots, and never compile final video prompts before assets pass Stage 2.5. Enforce this exact **5-Step Breakdown-First Order** in Mode B:
+1. **Story Outline & Director's Screenplay** → **Plot-Beat Coverage Check**: Map every outline beat, character secret/reveal, and Chekhov's gun explicitly to a `Shot ID` so zero story beats are silently dropped.
+2. **Text Shotlist (No Node IDs yet)**: Break each scene into clean `10–20s` shot units specifying framing, physical action, vehicle doors/trunks, props, and UI interactions.
+3. **7-Column Script Breakdown (`服化道顺场拆戏表`)**: Scan every shot in scope and extract all required assets into 7 columns:
+   - `(1) Cast & Costume/Makeup States` (clean, wet, muddy, oxygen-tube, stripped-jacket)
+   - `(2) Vehicles & Operational States` (closed 3-view, driver-door open, tailgate open & loaded, glovebox open, damaged/muddy)
+   - `(3) Locations & `+Z/-Z` Plates` (exterior 3/4, mirrored `-Z` reverse, `+Z/-Z` cabin, tilted post-impact cabin)
+   - `(4) True-Scale Physical Props` (`<20cm` hangtags, flasks, towels, snacks, ropes)
+   - `(5) Screen UI State Machines`: Any phone read/tap/delete sequence MUST split into **`BEFORE` (reading) → `ACTION` (long-press/confirm modal) → `AFTER` (empty/updated screen)**—never omit intermediate operation states
+   - `(6) Dense Print Documents & Signage` (multi-clause contracts with seals, invitations, road signs, QR stickers)
+   - `(7) Active Speaker Voiceprints`
+4. **Build Asset Bible + Stage 2.5 QA Gate (`F-ASSET-BREAKDOWN-GAP`, `F-ASSET-EMPTY-PROP`)**: Enforce **100% bidirectional coverage (`Shot ID ↔ @TAG`)** for all in-scope shots (list deferred future-episode scenes in an explicit queue), and reject sparse "4-line billboard" documents/UIs.
+5. **Compile Final Video Prompts**: Wire verified `@TAG` / `{{Node ...}}` IDs back into each shot and run `lint_video_prompt.py`.
+
+---
+
 ## 2. Character Sheet Engineering (Solving Identity Drift)
 
 ### 2.1 The Headless-Front 3-Panel Architecture
@@ -295,5 +313,5 @@ Photorealistic close-up over-the-hand photograph of a [subject description] hand
    - Multi-prop sets must show real functional differentiation (e.g., batch numbers `壹/貳/叁`) rather than unmotivated Ctrl+C clones;
    - Pressed clay seal molds must show **sunken intaglio grooves** (not raised ridges); candles sit on tables, never inside porcelain brush-washers.
 3. **Axis 3 — Pairwise Cross-Asset Cluster, Object-Count & Look-Dev Consistency (`F-ASSET-CROSS-CONFLICT`, `F-ASSET-COUNT-DRIFT`, `F-ASSET-STYLE-SPLIT`, `F-ASSET-TWIN-CAST`)**: Inspect sibling plates side-by-side (`Exterior ↔ Interior ↔ Reverse ↔ Night ↔ Open-Cabinet`, `Room Table ↔ Dish Set ↔ Prop Macro`, `Seal ↔ Clay Mold Before/After ↔ Hand-Scale`, `Char Base ↔ Wardrobe/Same-Gender Cast`)—wall openings, window count, candle count, table joinery, **exact object-inventory counts** (dishes/bowls/cups/teapots), daytime-vs-night film-still cinematography (`35mm` lens, motivated light, 60/30/10 cinema grade), and distinct non-cloned facial bone structures must match 100%.
-4. **Axis 4 — Typography Proofreading, Internal Math & Historical Hygiene (`F-ASSET-ERA-SELFNAME`, `F-ASSET-TYPO-DUP`, `F-ASSET-DOC-CONTRADICTION`)**: Proofread EVERY calligraphy/document prop character-by-character at 100% zoom (reject duplicated/garbled glyphs such as `臨臨安` or `陸陸拾畝`), zero historical self-naming anachronisms (`南宋/西汉/公元前`), zero internal math contradictions across columns, and zero future-plot spoilers.
+4. **Axis 4 — Typography Proofreading, Commercial/UI Density, Internal Math & Historical Hygiene (`F-ASSET-EMPTY-PROP`, `F-ASSET-ERA-SELFNAME`, `F-ASSET-TYPO-DUP`, `F-ASSET-DOC-CONTRADICTION`)**: Reject sparse "4-line billboard" paper/screen props (`>60%` empty whitespace); require authentic real-world commercial/app typography density (headers, multi-clause legal tables/seals, or full phone status bar + chat bubbles + native modal) anchored in real hand/in-context scale. Proofread EVERY calligraphy/document prop character-by-character at 100% zoom (reject duplicated/garbled glyphs such as `臨臨安` or `陸陸拾畝`), zero historical self-naming anachronisms (`南宋/西汉/公元前`), zero internal math contradictions across columns, and zero future-plot spoilers. Also enforce **`F-ASSET-BREAKDOWN-GAP`**: 100% bidirectional `@TAG ↔ Shot ID` coverage against the 7-column Script Breakdown.
 5. **Axis 5 — Acoustic Anti-Template & Pronunciation Ear-Audit (`F-ASSET-VOICE-TEMPLATE`)**: Listen to every generated voiceprint clip via `read_file`/playback; reject any audiobook/announcer cadence (`播音腔/有声书腔`), exaggerated radio-drama delivery, BGM bleed, or homophone mispronunciations. Always use dedicated `音色生成 / Voice Design` FIRST—never substitute preset TTS cards or music models.
