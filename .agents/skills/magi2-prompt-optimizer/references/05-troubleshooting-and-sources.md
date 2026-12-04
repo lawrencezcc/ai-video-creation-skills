@@ -66,6 +66,9 @@ Change **one variable per iteration** to isolate root causes cleanly:
 | Exterior cut drops background landmark or door state (`M2-SPATIAL-LANDMARK-DROP`) | Background building vanishes into bare hillside or adjacent door pops open | Re-anchor foreground screen zone + background architectural/terrain landmark + closed adjacent portal state in every exterior cut | `[T2·实测]` |
 | Projectile/overtaking lacks trajectory vector (`M2-DIR-VECTOR-MISSING`) | Bare `颠落/砸在/强超` without `Initial → Trajectory → Final` direction vector | State screen/parabolic trajectory (`从画面左上方五菱后斗向画面右下方抛物线颠落`) | `[T2·实测]` |
 | Co-frame vehicles/animals/props lack relative scale anchor (`M2-SCALE-UNANCHORED`) | Model normalizes multi-ref scales or inflates medium props/vehicles | Anchor visible-part fraction (`约与大灯直径相当，窄于引擎盖1/6` / `窄约四分之一`) + attach `@scale_hero_lineup` or `@kf_start` | `[T2·实测]` |
+| `-Z` backward cabin puts LHD driver/wheel on screen-left (`M2-SPATIAL-CABIN-MIRROR`) | Forward `+Z` coords applied to `-Z` windshield backward shot | In `-Z` backward cabin shots, lock LHD driver & steering wheel on **screen-RIGHT** and rear-right seat on **screen-LEFT**, paired with `@int_*_rev` | `[T2·实测]` |
+| Rear-row close-up collapses into front row (`M2-SPATIAL-ROW-COLLAPSE`) | Missing `Z1` foreground seatback occlusion and `Z3` rear glass boundary | Explicitly script `Z1` blurred front headrest/seatback + `Z2` rear subject + `Z3` rear tailgate glass directly behind | `[T2·实测]` |
+| Conflicting `+Z` and `-Z` terrain plates in one clip (`M2-SPATIAL-PLATE-CONFLICT`) | Opposite-facing `@loc` plates cause mountains/buildings to teleport across cuts | Purge opposite-facing `@loc` plate and bind ONLY matching `@loc_*_rev` | `[T2·实测]` |
 
 ---
 

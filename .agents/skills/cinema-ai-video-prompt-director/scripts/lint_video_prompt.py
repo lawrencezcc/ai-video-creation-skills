@@ -817,6 +817,53 @@ def lint_prompt(
                         )
                     )
 
+    # S7: -Z backward-looking LHD cabin left/right mirror check (F-SPATIAL-CABIN-MIRROR)
+    for sline in shot_lines:
+        if re.search(r"(?:前风挡|车头|中控|由前向后)[^\n，。；|]{0,12}(?:回拍|向内拍|向后拍)|-Z[^\n，。；|]{0,12}(?:座舱|车内|回拍)", sline, re.I):
+            if re.search(r"画面左(?:侧|前)?[^\n，。；|]{0,10}(?:主驾|方向盘)|画面右(?:侧|后)?[^\n，。；|]{0,8}右后", sline):
+                findings.append(
+                    LintFinding(
+                        severity="ERROR",
+                        code="F-SPATIAL-CABIN-MIRROR",
+                        message="-Z backward-looking cabin shot places LHD driver/wheel on screen-LEFT or rear-right seat on screen-RIGHT.",
+                        evidence=sline[:110],
+                        fix_hint="In -Z backward cabin shots, lock LHD driver & steering wheel on 画面右侧 and rear-right seat on 画面左侧.",
+                    )
+                )
+
+    # S8: Rear-row close-up Z1/Z3 depth-occlusion check (F-SPATIAL-ROW-COLLAPSE)
+    for sline in shot_lines:
+        if re.search(r"后排[^\n，。；|]{0,10}(?:特写|近景)", sline):
+            if not re.search(r"前排(?:椅背|座椅|头枕)|前景[^\n，。；|]{0,12}虚化|后挡(?:风)?玻璃|尾门|D柱|C柱", sline):
+                findings.append(
+                    LintFinding(
+                        severity="WARNING",
+                        code="F-SPATIAL-ROW-COLLAPSE",
+                        message="Rear-row close-up lacks Z1 foreground front-seatback occlusion or Z3 rear glass boundary.",
+                        evidence=sline[:100],
+                        fix_hint="Specify Z1 blurred front headrest/seatback in foreground + Z3 rear tailgate glass directly behind.",
+                    )
+                )
+
+    # S9: Conflicting-orientation exterior plates in ACTIVE REFERENCES (F-SPATIAL-PLATE-CONFLICT)
+    ref_sec = _extract_section(stripped, "ACTIVE REFERENCES")
+    if ref_sec:
+        ref_lines = ref_sec.splitlines()
+        has_pos_slope = any(
+            re.search(r"物理右侧[^\n]{0,16}(?:泥草坡|山坡)", rl) and not re.search(r"反向|迎面|山在左", rl)
+            for rl in ref_lines
+        )
+        has_neg_plate = any(re.search(r"迎面[^\n]{0,16}(?:锚点|底板|构图)|山在左", rl) for rl in ref_lines)
+        if has_pos_slope and has_neg_plate:
+            findings.append(
+                LintFinding(
+                    severity="WARNING",
+                    code="F-SPATIAL-PLATE-CONFLICT",
+                    message="ACTIVE REFERENCES mixes +Z (mountain-RIGHT) and -Z (oncoming mountain-LEFT) exterior plates.",
+                    fix_hint="Purge the opposite-facing @loc plate and bind ONLY a matching-orientation @loc_*_rev plate.",
+                )
+            )
+
     # 18. Structural coverage info (prose & timed multi-shot shapes are equally valid)
     present = [sec for sec, pat in SECTION_HEADER_PATTERNS.items() if re.search(rf"(?im)^{pat}\b", stripped)]
     findings.append(

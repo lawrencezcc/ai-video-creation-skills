@@ -154,6 +154,14 @@ A single global `GEO` paragraph is not enough for multi-shot vehicle, exterior, 
    - **L1 (Standard Multi-Shot, ~65% shots)**: Layers 1–4 text dual-coordinates + 3-state direction chain + state/reverse refs.
    - **L2 (High-Risk Geometry Start Frame, ~15% shots)**: Complex multi-vehicle/multi-subject initial geometry or steep slope offsets (e.g., oncoming overtaking) → pre-lock initial pose, relative scale, and portal position in a static **`@kf_start`** image first, then drive motion in video.
    - **L3 (3D White-Model Previs, ~5% — OPTIONAL, NOT Mandatory)**: Only for extreme 3D multi-room one-takes, `180°–360°` continuous orbits, multi-vehicle cross-weaving, or after 3 failed geometry takes → route to Blender 1:1 metric white-model previs (`libtv-blender-live-action`).
+6. **5 Hard Spatial-Topology Laws (`实测反推五大空间拓扑铁律 · 像素先验大于文字翻转`)**:
+   - **Law A — Plate-Frustum Orientation Lock (`底图朝向匹配律`)**: Video diffusion models cannot mirror an opposite-facing `@loc_*` or `@int_*` reference image via text alone. Any exterior or interior cut rotating `>90°` (`-Z` oncoming or backward-looking cabin) MUST bind a matching-orientation reverse plate (`@loc_*_rev` / `@int_*_rev`).
+   - **Law B — Conflicting-Orientation Plate Exclusion (`同支视频底图朝向互斥律`)**: NEVER attach two location plates with opposite terrain L/R topology (e.g., `+Z` mountain-RIGHT + `-Z` mountain-LEFT) in the same generation's `referenceImageNodes`—purge the opposite-facing plate.
+   - **Law C — Per-Shot Camera Look-Direction Vector (`+Z / -Z`) × LHD Cabin Projection Law**:
+     - `+Z` (rear-to-front forward view): LHD driver & steering wheel = **Screen-LEFT**, passenger/rear-right = **Screen-RIGHT**.
+     - `-Z` (front windshield backward-looking view showing faces): LHD driver & steering wheel = **Screen-RIGHT**, passenger/rear-right = **Screen-LEFT**. Never place an LHD driver on `画面左` or rear-right seat on `画面右` in a `-Z` cabin cut.
+   - **Law D — Multi-Row `Z1 / Z2 / Z3` Depth-Occlusion Proof (`多排纵深三层遮挡锁定法`)**: Any rear-row close-up or two-row cabin shot MUST specify `Z1` foreground blurred front-row headrest/seatback occlusion + `Z2` sharp rear-row subject + `Z3` rear tailgate glass/D-pillar boundary directly behind the subject (zero extra seat row behind).
+   - **Law E — Cross-Cut Spatial Topology Blind-Audit Gate (`跨镜空间拓扑三检`)**: Inspect all exterior cuts side-by-side (terrain/building L/R consistency), interior cuts (`+Z/-Z` LHD steering wheel alignment), and multi-row cuts (`Z1` + `Z3`).
 
 ---
 
