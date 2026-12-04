@@ -49,9 +49,9 @@ Use this template in **Mode B (Studio Multi-Shot Mode)** to manage characters, s
 | `@TAG` | Category & Operational State | Asset / Node ID | Referenced By Shots | Priority | Status | What This State Locks | `exclude` Scope | Prompt ID |
 |---|---|---|---|---|---|---|---|---|
 | `@loc_alley_night` | Location 3/4 wet alley, sodium lamp | `i-aaaa` | `S01, S02` | P0 | `approved` | Architecture, wet asphalt, lamp side | **DO NOT use as start frame**, angle, grade | `P-L01` |
-| `@prop_suv_ext` | Vehicle closed 3-view exterior | `i-bbbb` | `S01` | P0 | `approved` | Paint, grille badge, body lines | Grey studio ground, 3-panel layout | `P-L02` |
-| `@prop_suv_door_open` | Vehicle driver-door open + cabin threshold | `i-cccc` | `S01` | P0 | `approved` | Open door angle, sill, wrapped wheel, floor towel | Studio ground | `P-L03` |
-| `@prop_suv_trunk_loaded` | Vehicle tailgate open + luggage/snacks/hidden items | `i-dddd` | `S02` | P0 | `approved` | Open tailgate, packed bags, regional snacks, taped tubs | Studio ground | `P-L04` |
+| `@prop_suv_ext` | Vehicle closed 3/4 exterior (real outdoor ground) | `i-bbbb` | `S01` | P0 | `approved` | Paint, authentic OEM grille badge/plate, body lines, sky reflection | Real outdoor courtyard/asphalt ground, eye-level 35mm | `P-L02` |
+| `@prop_suv_door_open` | Vehicle driver-door open + cabin threshold | `i-cccc` | `S01` | P0 | `approved` | Open door angle, sill, wrapped wheel, floor towel | Real outdoor ground, eye-level 35mm | `P-L03` |
+| `@prop_suv_trunk_loaded` | Vehicle tailgate open + luggage/snacks/hidden items | `i-dddd` | `S02` | P0 | `approved` | Open tailgate, packed bags, regional snacks, taped tubs (optional `@prop_suv_all_open` + `-Z` rear-shell wheel lock) | Real outdoor ground, eye-level 35mm | `P-L04` |
 
 ````carousel
 ![@loc_alley_night | i-aaaa](./images/loc_alley_night.png)
@@ -67,7 +67,7 @@ Use this template in **Mode B (Studio Multi-Shot Mode)** to manage characters, s
 | `@TAG` | Prop / UI / Document | Asset / Node ID | Referenced By Shots | Scale, Density & Timeline Check | Viewing Angle (`1.0–1.8s` Flash Insert / Natural Hold) | Status | Prompt ID |
 |---|---|---|---|---|---|---|---|
 | `@prop_hangtag_scale` | Garment hangtag on back collar | `i-eeee` | `S01` | True retail scale (`~4×7.5cm` beside collar seam) | Subtle rear/side discovery during lean | `approved` | `P-P01` |
-| `@prop_snacks_tubs` | Regional snacks + taped mash tubs | `i-ffff` | `S02` | Hand-scale studio table sheet | Packed inside trunk & handheld | `approved` | `P-P02` |
+| `@prop_snacks_tubs` | Regional snacks + taped mash tubs | `i-ffff` | `S02` | In-situ natural surface / active hand scale still, 35–50mm tactile wear | Packed inside trunk & handheld | `approved` | `P-P02` |
 | `@prop_phone_chat_ui` | Authentic WeChat / Marketplace UI | `i-gggg` | `S02` | Full status bar, header, avatars, dense bubbles; **zero future-plot spoilers** | Natural 30° chest-height glance or `1.0–1.8s` OTS flash insert | `approved` | `P-P03` |
 | `@prop_ui_wechat_delete` | UI Micro-Interaction Operation State | `i-hhhh` | `S02` | Live WeChat long-press popup / red `删除` confirmation under thumb | `1.0–1.5s` close-up flash insert before pocketing phone | `approved` | `P-P04` |
 
