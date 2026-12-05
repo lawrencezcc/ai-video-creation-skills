@@ -41,12 +41,13 @@ Verified directly from `SandAI-org/MAGI-2-preview` (`inference/prompt_enhancemen
 Timed multi-shot sequences (`2–5` hard cuts across `10–30s`) are a proven core strength of MAGI-2 (`T1-D`, `T1-E`, `T1-G`, `T2-B`)—**do NOT dogmatically split every scene into isolated 5–6s single shots**. Instead, enforce **honest per-shot action budgets, state-matched anchors, and lean positive direction**. Empirical measurements show MAGI-2 achieves **`0.03–0.16s` average timestamp cut accuracy** on explicit timecodes `[T2·热门原词]`.
 
 ### Industrial Multi-Shot Section Order (Flexible — Lean Prose or Dual-Layer)
-1. **Specs Header**: Duration, aspect ratio, `25fps`, cut count or one-take, overall film look & lens feel.
-2. **`ACTIVE REFERENCES` (Lean & Positive)**: 1–2 crisp lines per `@Image N` / `{{Node ...}}` / `@Audio N` declaring what it locks and brief exclusions. Avoid 2,000-char `严禁/绝不` checklists.
-3. **`LOCATION MAP & AXIS LOCK`**: Lock left/right positions (never cross the 180° axis), travel direction, and **subject-environment light integration** (light wrap, shared shadow floor, contact shadows, cold air/haze).
-4. **Timecoded `TIMELINE` (Honest Per-Shot Action Budget)**:
-   - Format: `[00.0–04.5s] Shot N | Framing & Camera | Action & Causal Result | Cut Type (Hard Cut)`
-   - **Main action/comedy shots `3.5–7.0s`** (`1` primary continuous physical beat, max `2` naturally linked actions if `≥5.5s`); **quick POV/OTS UI flash-inserts `1.0–1.8s`** (showing authentic chat text or a WeChat delete tap before cutting back to reaction); reaction/detail inserts **`1.2–3.0s`** `[T1·官方]`.
+1. **Specs Header**: Duration, aspect ratio (`16:9`), `1920x1080`, `25fps`, cut count or one-take, overall film look & lens feel.
+2. **`ACTIVE REFERENCES` (Lean, Positive & Scoped)**: 1–2 crisp lines per `@Image N` / `{{Node ...}}` / `@Audio N` declaring what it locks AND explicit `exclude` bounds (`排除棚拍灰底/地面/院景`, `不作为首帧且排除构图机位`). Keep `1-Prop-1-Asset` (`M2-MULTIPROP-OVERLOAD`). Avoid 2,000-char `严禁/绝不` checklists.
+3. **`LOCATION MAP & AXIS LOCK`**: Lock visible screen left/right positions, travel direction, and **subject-environment light integration** (keep `+Z/-Z`, `Z1/Z2/Z3`, and `x %` math inside X-Sheet/`asset-manifest.json`—do not leak engineering acronyms into the prompt).
+4. **Timecoded `TIMELINE` (One-Cut-One-Scale & Honest Action Budget)**:
+   - Format: `[00.0–04.5s] Shot N | Framing & Camera start->end | Action & Causal Result | Cut Type (Hard Cut)`
+   - **One Cut = One Scale (`M2-MIXED-SHOT-SCALE`)**: Never mix `"中近景接手机微距"` or `"微距稳拉至中景"` inside one cut; give UI/macro inserts their own `1.5–3.0s` hard cut. Vary static frontal cabin angles (`M2-DUPLICATE-STATIC-CUT`).
+   - **Main action/comedy shots `3.5–7.0s`** (`1` primary continuous physical beat, max `2` naturally linked actions if `≥5.5s`); **quick POV/OTS UI flash-inserts `1.5–2.2s`**; reaction/detail inserts **`1.2–3.0s`** `[T1·官方]`.
    - **Targeted Action, Addressed Dialogue & Dramatic Feedback Circuit (`给球—接球回弹闭环`)**: Give every prop interaction real tactile weight/intent; bind every spoken line to a concrete addressee & eye-line; and whenever Character A touches/intervenes on or addresses Character B (on-screen or off-screen), close the circuit with either (1) `0.6–1.2s` on-screen reaction, (2) off-screen muffled reply, (3) mechanical/environmental proxy feedback (e.g., brake lights flashing + impatient double-honk), or (4) active listening posture through the tail—never cutting on dead air.
    - **Subtext-Matched Micro-Expressions & Restrained Corneal Reflection**: Distinguish opportunistic smirks (`narrowed calculating eyes, asymmetric corner twitch`) from naive warmth, and keep corneal reflection subtle, off-center, and stated **once globally** in lighting (never repeat per shot, never use `bright/crisp/清亮/明亮/双眸骤睁`, and allow faint reflection in dim/backlit interiors to prevent glowing sci-fi eyes).
    - **Visual Restraint, Timeline Hygiene & Silent Comedy Timing**: End any preceding voiceover **before** a physical-comedy cut so Foley and silent acting get `2–4s` of clean breathing room; verify in-frame UI/dialogue never spoils unhappened future plot events.
@@ -69,6 +70,7 @@ Never butcher colloquial lines or witty rhetorical comebacks (`反问句`) into 
 |---|---|---|---|
 | **4–10s** | 1 continuous action (or 2 short cuts) | Natural short exchange (`~15–35` ZH chars / `10–22` EN words) | Static OR 1 slow move / 2 cuts |
 | **10–15s** | 1–2 connected actions / 2–4 cuts | Natural multi-beat dialogue + reaction pauses (`~30–55` ZH chars / `20–35` EN words) | 1 steady move OR 2–4 timed hard cuts |
-| **15–30s** | 3–5 stages / 3–6 cuts (incl. `1.0–1.8s` UI flash inserts) | Full colloquial lines & rhetorical comebacks with natural breath (`~50–110+` ZH chars) | 1 continuous long take OR timed multi-shot |
+| **15–30s** | 3–5 stages / 3–6 cuts (incl. `1.0–1.8s` UI flash inserts) | Full colloquial lines & rhetorical comebacks with natural breath (`~50–110+` ZH chars) | 1 continuous long take OR `no_tc` / hard-cue multi-shot |
 
+- **Default `no_tc` for Narrative Multi-Shot**: Keep exact per-shot second budgets in the Stage 3.5 X-Sheet, and write MAGI-2 narrative multi-shot prompts in **`no_tc` mode (numbered `镜头1 / 镜头2 / ...` + physical causality)** by default, using inline timestamps only for hard audio/lip-sync cues (never `>=16` micro-timestamps in one clip).
 - **Cost-Saving Workflow**: Since MAGI-2 bills every run at 1080p (no 720p draft), always test new ideas at **4–6s** first to lock identity, lighting, and lip-sync before scaling to 15–30s. Change **one variable per iteration** (action OR lighting OR camera OR audio).

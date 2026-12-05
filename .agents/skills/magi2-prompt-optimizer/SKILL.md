@@ -45,7 +45,7 @@ Every rule in this skill carries a lightweight provenance tag. Whenever recommen
 7. *Patch-Accumulation Bloat, VO Lip-Pull, 3D Occlusion, UI Overflow & Near-Field Audio*: Refactor cleanly on re-iterations (never stack patches past `~1800` ZH / `~6200` total chars); never pair `>4s` VO with a static front-facing face; verify interior camera sightlines against center consoles; never overlay floating UI banners onto full-screen UI refs; specify `6–8dB` lower volume + cab muffle + outdoor decay for distant off-screen replies.
 8. *Defensive Negative Bloat & Action Overload*: Replace 2,000-char `严禁/绝不` checklists with lean positive choreography; give each cut honest physical seconds (`1` primary beat per `3.5–5s` cut).
 9. *Spatial Mirroring, Plate-Orientation Lock, `+Z/-Z` LHD Cabin Projection & Full-Scale Ratio*: Always audit `@loc_*` plates pixel-by-pixel and match plate orientation to camera look-direction (`+Z` vs `-Z`, never mixing opposite-facing terrain plates or relying on text to flip an opposite plate); lock `+Z/-Z` LHD cabin coords (`+Z` driver/wheel = screen-LEFT; `-Z` backward windshield = driver/wheel = screen-RIGHT, rear-right = screen-LEFT) + `Z1/Z2/Z3` multi-row occlusion; state `Initial → Trajectory → Final` 3-state direction chains; match exterior door/camera side to boarding seat side; pin exact window/door/hinge side; preserve background landmarks beyond Shot 1; use `@kf_start` / `@loc_*_rev` / `@int_*_rev` (L2) or optional Blender white-model (L3); and anchor cross-scale objects with visible-part relative ratios.
-10. *Spatial-Constraint Overload, Static-Treadmill Keyframes, Ghost Passengers & Post-Impact Snapback (`M2-SPATIAL-OVERLOAD`)*: State global `GEO` ONCE and let orientation-matched refs carry geometry instead of repeating `x %` / `Z1/Z2/Z3` tags across multiple blocks (reserve `≥70%` of tokens for velocity, inertia, acting, and timing); use **kinetic onset** `@kf_start` (`1.5–2` lengths behind) rather than mid-pass side-by-side standoffs; enforce permanent per-scene cast occupancy so passengers never vanish; carry post-impact vehicle tilt/mud into the following interior cut; and split `≥3` heavy rigid-body physics beats into lean `10–18s` clips.
+10. *Two-Layer Separation, One-Cut-One-Scale, Anti-Static-Box & Canary-First (`设计校验层 vs 提示词表达层`)*: Keep `+Z/-Z`, `Z1/Z2/Z3`, `x %`, and pixel ground truth inside `asset-manifest.json` & X-Sheet (`M2-COORD-JARGON-LEAK` / `M2-BOILERPLATE-NOISE` warn on leaked acronyms or pasted clichés); write plain visual direction in the final prompt. Enforce **One Cut = One Scale** (`M2-MIXED-SHOT-SCALE` blocks `"中近景接手机微距"` / `"微距稳拉至中景"`), mandatory per-ref `inherit`/`exclude` bounds, `1-Prop-1-Asset`, `16:9，1920x1080，25fps` format headers on timed multi-shot runs, kinetic-onset `@kf_start`, cast occupancy, tilted post-impact persistence, anti-static-box variety (`M2-INTERCLIP-STATIC-BOX`), and **Canary-First (2–4 key clips)** before batch generation.
 
 ---
 
@@ -75,7 +75,7 @@ Consult [03-audio-omni-ref-and-keyframes.md](./references/03-audio-omni-ref-and-
 ### Step 3: Build Tiered MAGI-2 Prompt (Multi-Shot First-Class + 9 Core Paradigms)
 Consult [02-prompt-architecture-and-pe-rules.md](./references/02-prompt-architecture-and-pe-rules.md) & [04-benchmark-patterns-library.md](./references/04-benchmark-patterns-library.md):
 - **Short Single-Shot (`4–10s`)**: Use **6-Part + `POSITIVE LOCKS`** (`Subject` → `Scene` → `Action` → `Light` → `Camera` with start & end point → `Sound` → `POSITIVE LOCKS`), ~60–150 words.
-- **Timed Multi-Shot (`10–30s`, 2–5 cuts) or Hidden-Wipe One-Take**: Multi-shot scripts are a core MAGI-2 strength (`T1-D/E/G`, `T2-B`)—never force dogmatic 5–6s single-shot splitting. Enforce:
+- **Timed Multi-Shot (`10–30s`, 2–5 cuts) or Hidden-Wipe One-Take**: Multi-shot scripts are a core MAGI-2 strength (`T1-D/E/G`, `T2-B`)—never force dogmatic 5–6s single-shot splitting. **Default narrative multi-shot prompts to `no_tc` (shot-order + physical causality)** while keeping exact second budgets in Stage 3.5 X-Sheet; reserve inline timestamps for hard audio/lip-sync cue points (`>=16` tokens per clip triggers `M2-MICRO-TIMECODE-SPAM`). Enforce:
   - **Bottom-Up Sub-Shot Duration Coarse-Math**: After adding sub-shots, UI flash inserts, pivot steps, or longer lines, compute every sub-shot bottom-up (`T_shot ≥ max(T_physical, T_speech + 0.5s) + 0.3s`; headroom floor ZH `~3.5–4.2 chars/s`, EN `~2.2–2.6 words/s`—**never forcing uniform speech speed**, preserving slow pauses and urgent emotional bursts) and sum them to set total clip duration (`4–30s`), or split into 2 clips.
   - **Dialogue-First Duration Flexibility**: Extend clip/shot duration (`4–30s`) rather than gutting natural colloquial lines & rhetorical comebacks (`反问句`).
   - **Brief `1.0–1.8s` Close-Up Flash Inserts** for readable phone content & delete actions.
@@ -90,7 +90,9 @@ Before delivering or rendering any multi-shot prompt (`≥2` cuts or `≥10s`), 
 
 If shell access is available, run:
 ```bash
-python3 .agents/skills/magi2-prompt-optimizer/scripts/lint_magi2_prompt.py --file <prompt_path>
+python3 .agents/skills/magi2-prompt-optimizer/scripts/lint_magi2_prompt.py --file <prompt_path> --manifest <asset-manifest.json>
+# Or lint an entire storyboard + cross-clip sequence:
+python3 .agents/skills/magi2-prompt-optimizer/scripts/lint_magi2_prompt.py --storyboard <storyboard.md> --manifest <asset-manifest.json>
 ```
 
 ### Step 5: Deliver Standardized Package

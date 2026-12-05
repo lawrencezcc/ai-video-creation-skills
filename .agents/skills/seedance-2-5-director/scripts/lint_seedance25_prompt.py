@@ -37,7 +37,7 @@ class Finding:
 MODES = ("t2v", "omni_reference", "video_edit", "video_extension")
 
 NUMERIC_AGE_RE = re.compile(
-    r"(?i)(?:\b\d{1,3}\s*(?:-|–)?\s*(?:yo|y/o|years?(?:\s+|-)old)\b|\b\d{1,3}\s*岁)"
+    r"(?i)(?:\b\d{1,3}\s*(?:-|–)?\s*(?:yo|y/o|years?(?:\s+|-)old)\b|(?<!\d)\d{1,3}\s*岁)"
 )
 
 SCENE_NUMBER_RE = re.compile(r"(?i)\bscene\s+\d+\b")
@@ -65,6 +65,14 @@ FOV_RE = re.compile(
 )
 
 GENRE_HINT_RE = re.compile(r"(?i)\bgenre\s*[=:]")
+
+MIXED_SHOT_SCALE_PATTERNS = [
+    re.compile(r"(?:中近景|中景|全景|远景|近景)[^\n|]{0,14}(?:接|转|闪过|切入|推至|拉至)[^\n|]{0,12}(?:手机微距|手机特写|屏幕特写|界面特写|微距)"),
+    re.compile(r"(?:手机|屏幕)?(?:微距|特写)[^\n|]{0,12}(?:稳拉至|拉至|转至|转)[^\n|]{0,8}(?:中景|中近景|全景|近景)"),
+    re.compile(r"(?i)(?:medium(?:-close)?|wide)[^\n|]{0,20}(?:zoom|pull|flash|cut)[^\n|]{0,15}(?:phone|screen)\s*(?:macro|close-up)"),
+    re.compile(r"(?i)(?:phone|screen)\s*(?:macro|close-up)[^\n|]{0,20}(?:pull|zoom)\s*out\s*to\s*(?:medium|wide)"),
+]
+COORD_JARGON_RE = re.compile(r"(?<![A-Za-z0-9])[+-]Z(?![A-Za-z0-9])|\bZ[123]\b")
 
 
 def lint(
@@ -290,6 +298,37 @@ def lint(
                     fix_hint="Set resolution and aspect ratio as run parameters. 24fps and shutter angle are fine.",
                 )
             )
+
+    # --- Shot-grammar & anti-jargon ----------------------------------------
+    _cut_boundary_re = re.compile(r"(?:(?:无|不|没|非|no\s+|without\s+|zero\s+)?(?:硬切|hard\s*cuts?))", re.I)
+    _s25_norm = _cut_boundary_re.sub(
+        lambda m: m.group(0) if re.match(r"(?i)^(?:无|不|没|非|no\s|without\s|zero\s)", m.group(0)) else " | ",
+        stripped,
+    )
+    for pat in MIXED_SHOT_SCALE_PATTERNS:
+        m_mix = pat.search(_s25_norm)
+        if m_mix:
+            f.append(
+                Finding(
+                    "ERROR",
+                    "S25-MIXED-SHOT-SCALE",
+                    f"Single cut mixes incompatible shot scales/UI macro ('{m_mix.group(0)}').",
+                    evidence=m_mix.group(0),
+                    fix_hint="Split into a dedicated 1.5-3.0s UI/macro hard-cut insert and a separate medium/portrait cut.",
+                )
+            )
+            break
+
+    jargon_hits = COORD_JARGON_RE.findall(stripped)
+    if jargon_hits:
+        f.append(
+            Finding(
+                "WARNING",
+                "S25-COORD-JARGON-LEAK",
+                f"Engineering coordinate jargon ({', '.join(sorted(set(jargon_hits)))}) leaked into prompt prose.",
+                fix_hint="Keep +Z/-Z and Z1/Z2/Z3 inside X-Sheet & Asset Manifest; write plain visual direction in prose.",
+            )
+        )
 
     f.append(Finding("INFO", "MODE", f"Linted as mode={mode}, audio_syntax={audio_syntax}, json={is_json}."))
     return f
